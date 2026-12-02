@@ -1,0 +1,128 @@
+{
+  "gpu": "NVIDIA H20",
+  "torch_version": "2.10.0+cu130",
+  "pillars": {
+    "wowii_133": {
+      "manifold_runs": [
+        {
+          "n": 6,
+          "trajectories": 256,
+          "crystallized_c4_free": 190,
+          "max_edges_c4_free": 6.0
+        },
+        {
+          "n": 10,
+          "trajectories": 256,
+          "crystallized_c4_free": 186,
+          "max_edges_c4_free": 14.0
+        },
+        {
+          "n": 15,
+          "trajectories": 256,
+          "crystallized_c4_free": 255,
+          "max_edges_c4_free": 12.0
+        },
+        {
+          "n": 20,
+          "trajectories": 256,
+          "crystallized_c4_free": 256,
+          "max_edges_c4_free": 2.0
+        }
+      ],
+      "exact_rational_ldlt_pivots_n6": [
+        "6",
+        "35/6",
+        "28/5",
+        "21/4",
+        "14/3",
+        "7/2"
+      ],
+      "tight_equality_locus": [
+        "K_2",
+        "K_3",
+        "C_4",
+        "C_5",
+        "C_6",
+        "Petersen(10,15)"
+      ]
+    },
+    "wowii_189": {
+      "c7_clique_blowup_family": [
+        {
+          "t": 1,
+          "n": 7,
+          "d_2": 2,
+          "max_distEven": 3,
+          "satisfies_hyp": true,
+          "vertex_excess_n_minus_2d2": 3
+        },
+        {
+          "t": 2,
+          "n": 14,
+          "d_2": 5,
+          "max_distEven": 5,
+          "satisfies_hyp": true,
+          "vertex_excess_n_minus_2d2": 4
+        },
+        {
+          "t": 4,
+          "n": 28,
+          "d_2": 11,
+          "max_distEven": 9,
+          "satisfies_hyp": true,
+          "vertex_excess_n_minus_2d2": 6
+        },
+        {
+          "t": 8,
+          "n": 56,
+          "d_2": 23,
+          "max_distEven": 17,
+          "satisfies_hyp": true,
+          "vertex_excess_n_minus_2d2": 10
+        },
+        {
+          "t": 16,
+          "n": 112,
+          "d_2": 47,
+          "max_distEven": 33,
+          "satisfies_hyp": true,
+          "vertex_excess_n_minus_2d2": 18
+        }
+      ]
+    },
+    "erdos_561": [
+      {
+        "s": 3,
+        "t": 3,
+        "l_k": [
+          8,
+          7,
+          5,
+          4,
+          2
+        ],
+        "upper_bound_edges": 26,
+        "adversarial_trajectories": 1024,
+        "ramsey_forcing_rate": 1.0
+      },
+      {
+        "s": 4,
+        "t": 5,
+        "l_k": [
+          14,
+          12,
+          11,
+          9,
+          8,
+          6,
+          4,
+          2
+        ],
+        "upper_bound_edges": 66,
+        "adversarial_trajectories": 1024,
+        "ramsey_forcing_rate": 1.0
+      }
+    ]
+  },
+  "elapsed_sec": 9.419
+}

@@ -1,0 +1,28 @@
+'WrittenOnTheWallII.GraphConjecture133.conjecture133.variants.hasC4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture133.conjecture133.variants.c4Free_sos_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture133.conjecture133.variants.radius_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture133.conjecture133.variants.isTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.ore_traceable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.ediam_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.isBipartite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.isTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.blowup_C7_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos561.erdos_561.variants.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
