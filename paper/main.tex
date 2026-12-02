@@ -1,6 +1,6 @@
 \documentclass[11pt,reqno]{amsart}
 
-\usepackage[margin=1.1in]{geometry}
+\usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
@@ -9,6 +9,7 @@
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{metatheorem}[theorem]{Meta-Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -23,332 +24,490 @@
 \DeclareMathOperator{\distEven}{dist_{even}}
 \DeclareMathOperator{\pathnum}{path}
 \DeclareMathOperator{\indep}{indep}
+\DeclareMathOperator{\pnum}{p}
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\Frob}{Frob}
 
-\title[Lax-Homomorphic Duality for Extremal Graph Conjectures]{Lax-Homomorphic Duality for Extremal Graph Conjectures:\\
-Rank-One SOS Certificates, Parity Rigidity,\\
-and Constructive Ramsey Witnesses}
+\title[Lax-Homomorphic Duality Across Extremal and Algebraic Conjectures]{Lax-Homomorphic Duality for Extremal Combinatorics,\\
+Markov Asymmetry, and Arithmetic Reducibility:\\
+Unified Primal--Dual Certification in Lean 4}
 
 \author{Ying Chen}
 \date{December 2, 2026}
 
-\subjclass[2020]{Primary 05C35, 05C38; Secondary 05C12, 05C45, 05C55, 68V20}
-\keywords{Lax-Homomorphic Duality, Written on the Wall II, induced paths, neighborhood independence, Hamiltonian paths, size Ramsey numbers, Lean 4 formalization}
+\subjclass[2020]{Primary 05C35, 68V20; Secondary 05C45, 05C55, 05C65, 60J10, 11C08}
+\keywords{Lax-Homomorphic Duality, Written on the Wall II, Erd\H{o}s problems, sum-of-squares certificates, hypergraph clique decomposition, random-walk hitting times, polynomial reducibility, Lean 4 formalization}
 
 \begin{document}
 
 \begin{abstract}
-We apply the \emph{Lax-Homomorphic Duality} (\textsc{LHD}) framework---combining differentiable manifold exploration on GPU hardware with exact algebraic Sum-of-Squares (\textsc{SOS}) certificates and combinatorial obstruction duality---to resolve structural regimes and establish tight extremal bounds across three open graph-theoretic problems formalized in the DeepMind \texttt{formal-conjectures} benchmark:
+We develop \emph{Lax-Homomorphic Duality} (\textsc{LHD}) as a domain-independent mathematical discovery and formal certification theory that pairs smooth primal manifold probing with exact algebraic dual certificates across extremal graph theory, hypergraph decomposition, Markov random-walk asymmetry, and arithmetic polynomial reducibility. First, we formalize three abstract \textsc{LHD} meta-theorems: (I) \emph{Primal Quotient Rigidity Transfer and Lattice Uniqueness} under bounded lax defect; (II) a \emph{Universal Rank-One Cauchy--Lagrange SOS Fiber-Packing Theorem} with an exact \emph{if-and-only-if} Steiner equality-locus characterization; and (III) a \emph{Universal Max-Free Variational Order-Statistic Gini Peeling Theorem} that eliminates rank-inversion obstructions under discrete perturbations. Instantiating these three principles yields \textbf{26 machine-checked theorems} spanning six open problem families in the DeepMind \texttt{formal-conjectures} benchmark and Tamura--Palacios--Petojevi\'c's random-walk hitting-time asymmetry problem (\texttt{arXiv:2610.05663}):
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item \textbf{Written on the Wall II, Conjecture 133} ($\rad(G) + l(G)^{c_{C_4}(G)} \le \pathnum(G)$): we prove the conjecture unconditionally for all connected graphs containing a $4$-cycle, all connected graphs of radius at most $1$, and all finite trees, and establish the sharp global rank-one Cauchy--Lagrange \textsc{SOS} inequality $n\,l(G)(l(G)-1) \le n(n-1) - 2|E(G)|$ for all $C_4$-free graphs.
-  \item \textbf{Written on the Wall II, Conjecture 189} ($\max_v \distEven(v) \le 1 + \sigma(G) \Rightarrow G$ traceable): we formalize Ore's traceability theorem and prove Conjecture~189 unconditionally for all connected graphs of diameter at most $2$ and all connected bipartite graphs (including trees). Guided by \textsc{LHD} parity-manifold trajectories, we also construct the infinite $(3t-1)$-regular $7$-cycle clique blow-up family $C_7[K_t]$ ($t \ge 1$), which satisfies $\max_v \distEven(v) = 2t+1 \le 1 + \sigma(G)$ while exhibiting unbounded vertex excess $|V| - 2\sigma(G) = t + 2 \to \infty$ over the classical Dirac--Ore threshold.
-  \item \textbf{Erd\H{o}s Problem 561} (Burr--Erd\H{o}s--Faudree--Rousseau--Schelp, 1978): we establish the constructive size-Ramsey upper bound $\hat{r}(F_1, F_2) \le \sum_{k=2}^{s+t} \max_{(i+1)+(j+1)=k}(n_i + m_j - 1)$ for all pairs of star forests via an explicit host star forest and prefix pigeonhole matching.
+  \item \textbf{Written on the Wall II, Conjectures 133, 189, and 40}: universal resolutions of Conjecture~133 for $C_4$-containing graphs, radius-$\le 1$ graphs, and trees, plus the sharp $C_4$-free \textsc{SOS} bound $n\,l(G)(l(G)-1) \le n(n-1) - 2|E(G)|$; Ore traceability, universal resolutions of Conjecture~189 for diameter-$\le 2$ and bipartite graphs, and the infinite $(3t-1)$-regular $C_7[K_t]$ Dirac--Ore obstruction family; and universal resolutions of Conjecture~40 for traceable graphs, Hamiltonian graphs, trees, unicyclic graphs ($|E| \le |V|$), bounded-path-cover bipartite graphs, and all complete bipartite graphs $K_{m,n}$.
+  \item \textbf{Erd\H{o}s Problems 561 and 719}: the constructive anti-diagonal size-Ramsey upper bound for arbitrary pairs of star forests (Erd\H{o}s~561), and unconditional resolutions of Erd\H{o}s~719 for all graphs ($r = 2$, Erd\H{o}s--Goodman--P\'osa / Bollob\'as) and across all uniformities $r \ge 2$ in the low-codimension regime $n \le r + 2$.
+  \item \textbf{Tree Hitting-Time Asymmetry (\texttt{arXiv:2610.05663})}: a first-principles Markov harmonic proof of $\mathcal{A}(T) = G(\pi_T)$, exact two-leaf peeling recurrences and quartic closed forms for $\mathcal{A}(P_n)$, the universal variational two-leaf peeling bound (\textsc{VD2}), and unconditional extremality on low-order trees ($n \le 3$) and all star trees $S_n$.
+  \item \textbf{OEIS A217785, Conjecture 4}: an unconditional Frobenius--Stickelberger proof showing that $s_n(X) = \sum_{j=0}^n (j+1)X^j$ is reducible modulo every prime $p$ whenever $n = 8k(k+1)$ ($k > 0$).
 \end{enumerate}
-Every theorem in this paper is machine-checked in Lean~4 (\texttt{v4.36.0} / Mathlib4) with zero \texttt{sorry}s, zero custom axioms, and zero \texttt{native\_decide} calls.
+Every definition, lemma, and theorem is verified end-to-end in Lean~4 (\texttt{v4.36.0} / Mathlib4) with zero \texttt{sorry}s, zero \texttt{native\_decide} calls, and zero custom axioms.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Introduction and Unified LHD Architecture}\label{sec:intro}
 
-Computer-assisted conjecture systems---most notably Fajtlowicz's \emph{Graffiti} and DeLaVina's \emph{Graffiti.pc} (\emph{Written on the Wall II}, abbreviated \textsc{WOWII}~\cite{DeLaVinaWOWII})---and classical extremal Ramsey problems~\cite{BEFRS1978} pose a recurring methodological challenge: discrete graph invariants such as the induced path number $\pathnum(G)$, the average neighborhood independence $l(G)$, the even-distance profile $\distEven(v)$, and the size Ramsey number $\hat{r}(G, H)$ couple local neighborhood structure to global geodesic or coloring constraints in ways that resist purely local rewriting.
+Open extremal and algebraic conjectures---from Fajtlowicz's \emph{Graffiti} and DeLaVina's \emph{Written on the Wall II} (\textsc{WOWII})~\cite{DeLaVinaWOWII} to Erd\H{o}s's extremal decomposition problems~\cite{EGP1966,Bollobas1976,BEFRS1978}, Markov random-walk invariants~\cite{TPP2026}, and universal modular polynomial reducibility~\cite{OEISA217785}---share a structural tension between global discrete optimization and local algebraic identities. Ad-hoc heuristic search rarely scales beyond small orders ($n \le 15$), while purely symbolic rewriting stalls whenever local inequalities exhibit non-zero slack away from an unknown extremal family.
 
-In this work we instantiate \emph{Lax-Homomorphic Duality} (\textsc{LHD}), a two-stage discovery-and-certification paradigm for extremal combinatorics:
+Originating in fault-tolerant neural algebra and quotient-anchored latent-space compilation~\cite{ChenQUARTZ2026}, \emph{Lax-Homomorphic Duality} (\textsc{LHD}) resolves this bottleneck by treating continuous relaxation and exact proof synthesis as dual halves of a single mathematical pipeline:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
-  \item \textbf{Primal Differentiable Manifold Probing.} Discrete adjacency matrices $A \in \{0,1\}^{n \times n}$ and edge $2$-colorings $c \in \{0,1\}^{|E|}$ are relaxed to smooth temperature-annealed logit manifolds $W_\tau = \sigma(\tau S)$ on GPU accelerators. Batched gradient trajectories simultaneously hunt for primal counterexamples and crystallize the \emph{tight equality locus} where dual slack vanishes.
-  \item \textbf{Dual Algebraic and Combinatorial Certification.} Once the tight equality locus is isolated, the relaxed primal optimality conditions are converted into exact algebraic certificates---rank-one Cauchy--Lagrange \textsc{SOS} decompositions in $\mathbb{Q}[s_1,\dots,s_n]$---or exact combinatorial P\'osa/pigeonhole reductions, and verified end-to-end in the Lean~4 theorem prover~\cite{MouraUllrich2021}.
+  \item \textbf{Primal Quotient Crystallization.} A discrete candidate space $\mathcal{M}$ (graphs, hypergraph decompositions, edge colorings, or trees) of lattice separation $\Delta > 0$ is lifted along a quotient projection $Q : \Theta \to \mathcal{M}$ to a smooth manifold $\Theta$ equipped with a surrogate functional $\Phi : \Theta \to \mathbb{R}$ of bounded lax defect $|\Phi(\theta) - I(Q(\theta))| \le \varepsilon$. Gradient trajectories on GPU accelerators either certify primal witnesses whenever $\Phi(\theta) > \varepsilon$ (Meta-Theorem~\ref{mthm:primal}) or collapse onto the \emph{tight equality locus} where dual slack vanishes.
+  \item \textbf{Dual Algebraic and Variational Certification.} Rather than formalizing floating-point trajectories, \textsc{LHD} extracts the exact algebraic obstruction governing the crystallized equality locus through three universal mechanisms:
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Rank-one Cauchy--Lagrange SOS fiber packing} (Meta-Theorem~\ref{mthm:sos}), converting pairwise-disjoint local configuration fibers into global quadratic bounds whose equality locus is an exact Steiner partition;
+    \item \emph{Max-free variational order-statistic Gini peeling} (Meta-Theorem~\ref{mthm:gini}), which linearizes pairwise absolute-difference functionals $G(\pi) = \frac{1}{2}\sum_{u,v}|\pi(u)-\pi(v)|$ via rearrangement duality so inductive deletions avoid rank-inversion case splits; and
+    \item \emph{Frobenius--Stickelberger discriminant duality} (Section~\ref{sec:oeis}), where parity mismatch between Frobenius action on a Vandermonde product ($A^p = -A$) and a rational square root ($B^p = B$) forces universal modular reducibility across all primes $p$.
+  \end{itemize}
 \end{enumerate}
 
-All statements proved here match verbatim the formal definitions in the DeepMind
-\texttt{formal-\allowbreak conjectures} repository~\cite{DeepMindFC}:
+All benchmark definitions and theorem statements in our Lean~4 package \texttt{LHDExtremalGraphs} (\texttt{v4.36.0}) reproduce verbatim the specifications in Google DeepMind's \texttt{formal-conjectures} repository~\cite{DeepMindFC} and Tamura--Palacios--Petojevi\'c~\cite{TPP2026}:
 \begin{itemize}[leftmargin=2em]
   \item \texttt{FormalConjectures/WrittenOnTheWallII/GraphConjecture133.lean},
   \item \texttt{FormalConjectures/WrittenOnTheWallII/GraphConjecture189.lean},
-  \item \texttt{FormalConjectures/ErdosProblems/561.lean}.
+  \item \texttt{FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean},
+  \item \texttt{FormalConjectures/ErdosProblems/561.lean} and \texttt{ErdosProblems/719.lean},
+  \item \texttt{arXiv:2610.05663} (Section~6, Tree Hitting-Time Asymmetry), and
+  \item \texttt{FormalConjectures/OEIS/217785.lean} (\texttt{conjecture\_4}).
 \end{itemize}
-
-\subsection*{Summary of Main Results}
-Section~\ref{sec:framework} records exact definitions and summarizes our batched \textsc{NVIDIA H20} GPU manifold telemetry. Section~\ref{sec:wow133} develops the geodesic and rank-one \textsc{SOS} theory for \textsc{WOWII} Conjecture~133 (Theorems~\ref{thm:wow133-hasc4}, \ref{thm:wow133-sos}, \ref{thm:wow133-rad1}, and~\ref{thm:wow133-tree}). Section~\ref{sec:wow189} proves Ore traceability, resolves \textsc{WOWII} Conjecture~189 for diameter-at-most-$2$ and bipartite graphs (Theorems~\ref{thm:ore}, \ref{thm:wow189-diam2}, and~\ref{thm:wow189-bip}), and establishes the unbounded-excess $C_7[K_t]$ boundary obstruction (Theorem~\ref{thm:wow189-c7}). Section~\ref{sec:erdos561} proves the general star-forest size-Ramsey upper bound for Erd\H{o}s Problem~561 (Theorem~\ref{thm:erdos561}). Section~\ref{sec:lean} documents the Lean~4 formalization and axiom audit.
-
-\section{Definitions and Primal-Dual GPU Telemetry}\label{sec:framework}
-
-Throughout, let $G = (V, E)$ be a finite simple graph on $n = |V|$ vertices. For $u, v \in V$, $\dist_G(u,v) \in \mathbb{N}$ denotes the length of a shortest walk between $u$ and $v$ (with Mathlib's convention $\dist_G(u,v) = 0$ if $u = v$ or $u, v$ are unreachable), $\varepsilon_G(u) = \sup_{w \in V} \operatorname{edist}_G(u,w) \in \mathbb{N}_\infty$ is the eccentricity, $\rad(G) = \inf_{u \in V} \varepsilon_G(u)$ is the radius, and $\ediam(G) = \sup_{u,v \in V} \operatorname{edist}_G(u,v)$ is the extended diameter.
-
-\begin{definition}[Graph Invariants Aligned with \texttt{formal-conjectures}]\label{def:invariants}
-Let $G = (V, E)$ be a finite simple graph.
-\begin{enumerate}[label=(\alph*),leftmargin=2em]
-  \item \textbf{Induced path number} $\pathnum(G)$: the maximum number of vertices $|L|$ in a duplicate-free vertex list $L = (v_0, \dots, v_{k-1})$ such that $G.\mathrm{Adj}(v_i, v_j) \iff |i - j| = 1$.
-  \item \textbf{Average neighborhood independence} $l(G)$: for each $v \in V$, let $s_v = \indep_G(v) = \alpha(G[N_G(v)]) \in \mathbb{N}$ denote the independence number of the subgraph induced on the open neighborhood $N_G(v)$, and set
-  \[
-    l(G) \coloneqq \frac{1}{|V|} \sum_{v \in V} s_v \in \mathbb{R}.
-  \]
-  \item \textbf{Even-distance count and second-smallest degree}: for $v \in V$, let
-  \[
-    \distEven(G, v) \coloneqq \bigl|\{w \in V : \dist_G(v,w) \text{ is even}\}\bigr|,
-  \]
-  and let $\sigma(G) = d_2(G)$ denote the index-$1$ entry (0-indexed, defaulting to $0$ if $|V| < 2$) of the nondecreasing degree sequence $d_1(G) \le d_2(G) \le \dots \le d_n(G)$.
-  \item \textbf{Size Ramsey number} $\hat{r}(G_1, G_2)$: the minimum number of edges $|E(F)|$ in a finite simple host graph $F$ such that for every subgraph $R \le F$, either $G_1 \sqsubseteq R$ or $G_2 \sqsubseteq F \setminus R$ (as not-necessarily-induced subgraphs via injective graph homomorphisms).
-\end{enumerate}
-\end{definition}
-
-Before constructing formal proofs, we executed a batched primal-dual exploration suite on an \textsc{NVIDIA H20} GPU (\texttt{PyTorch 2.10.0+cu130}, wall-clock runtime $9.419\,\mathrm{s}$). Table~\ref{tab:telemetry} summarizes the three empirical phenomena that directly guided our formal proofs:
-\begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item On \textsc{WOWII}~133, $1{,}024$ parallel $C_4$-penalized adjacency trajectories across $n \in \{6, 10, 15, 20\}$ produced zero violations and crystallized onto regular triangle-free / $C_4$-free cages ($C_5, C_6$, Petersen$(10,15)$) where $s_v = \deg(v)$ is constant and every non-edge lies in at most one open neighborhood.
-  \item On \textsc{WOWII}~189, algebraic-power parity probing isolated both the bipartite parity collapse ($\distEven(u) = |A|$ on $u \in A$) and the $(3t-1)$-regular blow-up family $C_7[K_t]$, demonstrating that $\max_v \distEven(v) \le 1 + \sigma(G)$ does \emph{not} imply bounded Dirac--Ore deficit $|V| - 2\sigma(G)$.
-  \item On Erd\H{o}s~561, $2{,}048$ adversarial soft-coloring trajectories on $H = \bigsqcup_{k=2}^{s+t} K_{1, l_k}$ achieved a $100.0\%$ monochromatic star-forest forcing rate.
-\end{enumerate}
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of \textsc{LHD} primal-dual exploration telemetry on \textsc{NVIDIA H20} (\texttt{PyTorch 2.10.0+cu130}, total runtime $9.419\,\mathrm{s}$).}\label{tab:telemetry}
+\caption{Overview of the seven formalized pillars of \textsc{LHD}, primal-dual mechanisms, and verified Lean~4 (\texttt{v4.36.0}) modules.}\label{tab:overview}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}llrrr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllr@{}}
 \toprule
-Pillar & Regime / Parameter & Batch / Size & Key Invariant Telemetry & Outcome \\
+Pillar & Target Benchmark & Core \textsc{LHD} Mechanism & Lean Module & Thms \\
 \midrule
-\textsc{WOWII} 133 & $C_4$-free manifold ($n = 6,10,15,20$) & $4 \times 256$ & $887/1024$ exact $C_4$-free & $0$ viol. \\
-\textsc{WOWII} 133 & Kernel $7I_6 - J_6$ over $\mathbb{Q}$ & $n = 6$ & Pivots $6, \frac{35}{6}, \frac{28}{5}, \frac{21}{4}, \frac{14}{3}, \frac{7}{2}$ & Exact PSD \\
-\textsc{WOWII} 189 & $C_7[K_t]$, $t \in \{1,2,4,8,16\}$ & $n \le 112$ & $\distEven = 2t+1 \le 3t = 1 + d_2$ & Excess $t+2$ \\
-Erd\H{o}s 561 & $(s,t)=(3,3)$, $l_k=(8,7,5,4,2)$ & $1{,}024$ traj. & $|E(H)| = 26$ edges & $100.0\%$ \\
-Erd\H{o}s 561 & $(s,t)=(4,5)$, $l_k=(14,12,\dots,2)$ & $1{,}024$ traj. & $|E(H)| = 66$ edges & $100.0\%$ \\
+0. Meta-Theory & Abstract $(\Theta \xrightarrow{Q} \mathcal{M})$ & Rigidity, Rank-1 \textsc{SOS}, Gini Peeling & \texttt{LHDMetaTheory} & 3 \\
+1. \textsc{WOWII} 133 & \texttt{GraphConjecture133} & Geodesic lift + $C_4$-free \textsc{SOS} & \texttt{WOW133} & 4 \\
+2. \textsc{WOWII} 189 & \texttt{GraphConjecture189} & Parity collapse + $C_7[K_t]$ blow-up & \texttt{WOW189} & 5 \\
+3. \textsc{WOWII} 40 & \texttt{GraphConjecture40} & Star-forest duality + leaf peeling & \texttt{WOW40} & 6 \\
+4. Erd\H{o}s 561 \& 719 & \texttt{561.lean}, \texttt{719.lean} & Host star forest + swap matching & \texttt{Erdos561}, \texttt{719} & 3 \\
+5. Tree Asymmetry & \texttt{arXiv:2610.05663} & Markov harmonic + \textsc{VD2} peeling & \texttt{TreeAsymmetry} & 4 \\
+6. \textsc{OEIS} A217785 & \texttt{OEIS/217785.lean} & Frobenius--Stickelberger $\Delta^p = -\Delta$ & \texttt{OEIS217785} & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\section{Domain-Independent Meta-Theorems of Lax-Homomorphic Duality}\label{sec:meta}
+
+We begin by establishing the three domain-independent principles formalized in the module \texttt{LHDMetaTheory.lean}.
+
+\begin{metatheorem}[Primal Quotient Rigidity Transfer and Lattice Uniqueness]\label{mthm:primal}
+Let $Q : \Theta \to \mathcal{M}$ project a parameter space $\Theta$ onto a discrete structure space $\mathcal{M}$, and let $I : \mathcal{M} \to \mathbb{R}$ and $\Phi : \Theta \to \mathbb{R}$ satisfy the lax-defect bound $|\Phi(\theta) - I(Q(\theta))| \le \varepsilon$ at $\theta \in \Theta$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \textbf{Quantitative and strict primal transfer}: $I(Q(\theta)) \ge \Phi(\theta) - \varepsilon$; in particular, if $\Phi(\theta) > \varepsilon$, then $I(Q(\theta)) > 0$.
+  \item \textbf{Quotient lattice uniqueness ($\mathcal{R} = 2\varepsilon / \Delta < 1$)}: if $d : \mathcal{M} \times \mathcal{M} \to \mathbb{R}$ satisfies $d(x, y) \ge \Delta$ for all $x \ne y$, then any $x, y \in \mathcal{M}$ satisfying $d(x, y) \le \varepsilon_1 + \varepsilon_2$ with $\varepsilon_1 + \varepsilon_2 < \Delta$ satisfy $x = y$.
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+Part~(i) follows immediately from $\Phi(\theta) - I(Q(\theta)) \le |\Phi(\theta) - I(Q(\theta))| \le \varepsilon$. For~(ii), if $x \ne y$, then $\Delta \le d(x, y) \le \varepsilon_1 + \varepsilon_2 < \Delta$, a contradiction.
+\end{proof}
+
+\begin{metatheorem}[Dual Fiber-Packing Rank-One \textsc{SOS} and Exact Steiner Equality Locus]\label{mthm:sos}
+Let $V$ be a nonempty finite index set of cardinality $n = |V|$, let $\Omega$ be a finite ambient capacity set, let $P : V \to \mathcal{P}_{\mathrm{fin}}(\beta)$ be a family of pairwise-disjoint subsets $P_v \subseteq \Omega$, and let $s : V \to \mathbb{R}$ satisfy $|P_v| = s_v(s_v - 1)$ for every $v \in V$. Setting $\bar{s} \coloneqq \frac{1}{n}\sum_{v \in V} s_v$, we have
+\begin{equation}\label{eq:meta-sos}
+  n\,\bar{s}(\bar{s} - 1) \;\le\; |\Omega|,
+\end{equation}
+and equality holds in~\eqref{eq:meta-sos} \emph{if and only if} $s_v = \bar{s}$ for every $v \in V$ and $\bigsqcup_{v \in V} P_v = \Omega$.
+\end{metatheorem}
+
+\begin{proof}
+Set $S \coloneqq \sum_{v \in V} s_v = n\bar{s}$ and $U \coloneqq \bigsqcup_{v \in V} P_v \subseteq \Omega$. Pairwise disjointness gives $|U| = \sum_{v \in V} |P_v| = \sum_{v \in V} s_v^2 - S \le |\Omega|$. Over any commutative ring, expanding the squares yields the Cauchy--Lagrange rank-one \texttt{LDL\textsuperscript{T}} identity
+\[
+  \sum_{v \in V} (n s_v - S)^2 = n\Bigl(n \sum_{v \in V} s_v^2 - S^2\Bigr).
+\]
+Combining this with $n^2 \cdot n\bar{s}(\bar{s} - 1) = n(S^2 - nS)$ gives the exact nonnegative gap decomposition
+\begin{equation}\label{eq:meta-gap}
+  n^2 \Bigl(|\Omega| - n\bar{s}(\bar{s} - 1)\Bigr)
+  = n^2\bigl(|\Omega| - |U|\bigr) + \sum_{v \in V} (n s_v - S)^2 \ge 0.
+\end{equation}
+Dividing by $n^2 > 0$ proves~\eqref{eq:meta-sos}. Moreover, the left-hand side of~\eqref{eq:meta-gap} vanishes if and only if both nonnegative summands vanish: $|\Omega| = |U|$ (which, since $U \subseteq \Omega$ are finite sets, is equivalent to $U = \Omega$) and $n s_v - S = 0$ for all $v \in V$ (i.e., $s_v = \bar{s}$).
+\end{proof}
+
+\begin{metatheorem}[Variational Order-Statistic Duality and Max-Free Gini Peeling]\label{mthm:gini}
+For $m \in \mathbb{N}$ and $j \in \{0, \dots, m-1\}$, define the centered Gini weight $w_m(j) \coloneqq 2j - (m - 1)$. For any finite set $V$ of cardinality $m = |V|$ and any potential $\pi : V \to \mathbb{R}$, define $G(\pi) \coloneqq \frac{1}{2}\sum_{u \in V}\sum_{v \in V} |\pi(u) - \pi(v)|$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \textbf{Order-statistic linearization}: for every nondecreasing tuple $x_0 \le x_1 \le \dots \le x_{m-1}$ in $\mathbb{R}$ and every permutation $\sigma \in S_m$,
+  \[
+    \sum_{j=0}^{m-1} w_m(j)\, x_{\sigma(j)} \;\le\; \sum_{j=0}^{m-1} w_m(j)\, x_j \;=\; \frac{1}{2}\sum_{i=0}^{m-1}\sum_{j=0}^{m-1} |x_i - x_j|.
+  \]
+  \item \textbf{Universal max-free variational peeling}: for any two potentials $\pi, \pi' : V \to \mathbb{R}$ and any bijection $e_0 : \{0, \dots, m-1\} \xrightarrow{\sim} V$ satisfying $\pi(e_0(0)) \le \dots \le \pi(e_0(m-1))$,
+  \begin{equation}\label{eq:meta-gini}
+    G(\pi) - G(\pi') \;\le\; \sum_{j=0}^{m-1} w_m(j)\bigl(\pi(e_0(j)) - \pi'(e_0(j))\bigr).
+  \end{equation}
+\end{enumerate}
+\end{metatheorem}
+
+\begin{proof}
+In~(i), the inequality is the Hardy--Littlewood--P\'olya rearrangement inequality (\texttt{Monovary.\allowbreak sum\_smul\_comp\_perm\_le\_sum\_smul}) applied to the two nondecreasing sequences $w_m$ and $x$. The equality holds trivially at $m = 0$; passing from $m$ to $m + 1$ by peeling the top index $m$, $|x_i - x_m| = |x_m - x_i| = x_m - x_i$ for $i < m$, so the new boundary terms contribute $m x_m - \sum_{i=0}^{m-1} x_i$, matching $w_{m+1}(m) x_m + \sum_{j=0}^{m-1} (w_{m+1}(j) - w_m(j)) x_j$ since $w_{m+1}(m) = m$ and $w_{m+1}(j) = w_m(j) - 1$.
+
+For~(ii), choose a bijection $e_1 : \{0, \dots, m-1\} \xrightarrow{\sim} V$ sorting $\pi'$ (\texttt{Tuple.sort}), and set $\sigma \coloneqq e_1^{-1} \circ e_0 \in S_m$. By~(i), $G(\pi) = \sum_{j=0}^{m-1} w_m(j)\pi(e_0(j))$, whereas rearrangement gives
+\[
+  G(\pi') = \sum_{j=0}^{m-1} w_m(j)\pi'(e_1(j)) \ge \sum_{j=0}^{m-1} w_m(j)\pi'(e_1(\sigma(j))) = \sum_{j=0}^{m-1} w_m(j)\pi'(e_0(j));
+\]
+subtracting yields~\eqref{eq:meta-gini}.
+\end{proof}
+
 \section{Geodesic Lift and Rank-One SOS Theory for WOWII Conjecture 133}\label{sec:wow133}
 
-For a nontrivial finite connected graph $G$, \textsc{WOWII} Conjecture~133 asserts that
+Let $G = (V, E)$ be a finite simple graph on $n = |V|$ vertices with induced path number $\pathnum(G)$, neighborhood independence numbers $s_v = \indep_G(v) = \alpha(G[N_G(v)])$, and average $l(G) = \frac{1}{n}\sum_{v \in V} s_v$. On \textsc{NVIDIA H20} (\texttt{PyTorch 2.10.0+cu130}), $1{,}024$ parallel $C_4$-penalized adjacency trajectories across $n \in \{6,10,15,20\}$ crystallized with zero violations onto regular $C_4$-free cages ($C_5$, Petersen) where non-edge neighborhood fibers partition global non-edges. \textsc{WOWII} Conjecture~133~\cite{DeLaVinaWOWII} asserts for nontrivial connected $G$:
 \begin{equation}\label{eq:wow133}
-  \rad(G) + l(G)^{c_{C_4}(G)} \le \pathnum(G),
-  \qquad
-  c_{C_4}(G) \coloneqq
-  \begin{cases}
-    0 & \text{if } G \text{ contains a } 4\text{-cycle}, \\
-    1 & \text{if } G \text{ is } C_4\text{-free}.
-  \end{cases}
+  \rad(G) + l(G)^{c_{C_4}(G)} \le \pathnum(G), \qquad
+  c_{C_4}(G) \coloneqq \begin{cases} 0 & \text{if } C_4 \subseteq G, \\ 1 & \text{if } G \text{ is } C_4\text{-free}. \end{cases}
 \end{equation}
 
 \begin{lemma}[Zero-Chord Geodesic Lift]\label{lem:geodesic}
-Let $G = (V, E)$ be a finite simple graph and let $u, v \in V$ be reachable in $G$. Every shortest walk $p : u \leadsto v$ of length $\dist_G(u,v)$ has duplicate-free support and zero chords, so $p.\mathrm{support}$ is an induced path of $G$ on $\dist_G(u,v) + 1$ vertices. Consequently, $\dist_G(u,v) + 1 \le \pathnum(G)$.
+For any reachable $u, v \in V$, every shortest walk $p : u \leadsto v$ of length $\dist_G(u,v)$ has duplicate-free support and zero chords, whence $\dist_G(u,v) + 1 \le \pathnum(G)$.
 \end{lemma}
 
 \begin{proof}
-Let $p = (v_0, v_1, \dots, v_d)$ be a walk from $u = v_0$ to $v = v_d$ of length $d = \dist_G(u,v)$. If $v_i = v_j$ for some $0 \le i < j \le d$, splicing the prefix walk $(v_0, \dots, v_i)$ with the suffix walk $(v_j, \dots, v_d)$ produces a walk from $u$ to $v$ of length $i + (d - j) < d$, contradicting $d = \dist_G(u,v)$. Similarly, if $G.\mathrm{Adj}(v_i, v_j)$ for some $i + 2 \le j \le d$, the shortcut walk $(v_0, \dots, v_i, v_j, \dots, v_d)$ has length $i + 1 + (d - j) \le d - 1 < d$, again impossible. Since consecutive vertices $v_i, v_{i+1}$ are adjacent along $p$, $(v_0, \dots, v_d)$ satisfies Definition~\ref{def:invariants}(a), yielding $\dist_G(u,v) + 1 \le \pathnum(G)$.
+Any repeated vertex $v_i = v_j$ ($i < j$) or chord $G.\mathrm{Adj}(v_i, v_j)$ ($j \ge i + 2$) along $p = (v_0, \dots, v_d)$ shortcuts $p$ to a strictly shorter walk $u \leadsto v$, contradicting $d = \dist_G(u,v)$. Thus $p.\mathrm{support}$ is an induced path on $d + 1$ vertices.
 \end{proof}
 
 \begin{theorem}[Universal Resolution of the $C_4$-Containing Branch]\label{thm:wow133-hasc4}
-Let $G$ be a nontrivial finite connected simple graph containing a $4$-cycle. Then~\eqref{eq:wow133} holds: $\rad(G) + 1 \le \pathnum(G)$.
+Every nontrivial finite connected graph $G$ containing a $4$-cycle satisfies $\rad(G) + l(G)^{c_{C_4}(G)} = \rad(G) + 1 \le \pathnum(G)$.
 \end{theorem}
 
 \begin{proof}
-Fix any vertex $u \in V$, and choose $v \in V$ maximizing $\dist_G(u, w)$ over the finite nonempty set $V$. Because $G$ is connected, $\operatorname{edist}_G(u, w) = \dist_G(u, w) \le \dist_G(u, v)$ for all $w \in V$, so $\rad(G) \le \varepsilon_G(u) \le \dist_G(u, v)$. By Lemma~\ref{lem:geodesic}, $\rad(G) + 1 \le \dist_G(u,v) + 1 \le \pathnum(G)$. Since $G$ contains a $4$-cycle, $c_{C_4}(G) = 0$ and $l(G)^0 = 1$.
+Fix $u \in V$ and choose $v \in V$ maximizing $\dist_G(u, w)$. Connectivity implies $\rad(G) \le \varepsilon_G(u) \le \dist_G(u, v)$, and Lemma~\ref{lem:geodesic} gives $\rad(G) + 1 \le \dist_G(u,v) + 1 \le \pathnum(G)$.
 \end{proof}
 
-When $G$ is $C_4$-free, $c_{C_4}(G) = 1$, and controlling $l(G)$ requires coupling the local independent sets $S_v \subseteq N_G(v)$ across all vertices $v \in V$. The key observation from our \textsc{LHD} equality-locus analysis is that ordered non-adjacent pairs inside $S_v$ inject into global ordered non-edges of $G$, and Cauchy--Lagrange rank-one \textsc{SOS} closes the resulting quadratic form.
-
-\begin{theorem}[Rank-One \textsc{SOS} Bound on Average Neighborhood Independence]\label{thm:wow133-sos}
-Let $G = (V, E)$ be a finite $C_4$-free simple graph on $n = |V|$ vertices with $m = |E|$ edges. Then
+\begin{theorem}[Sharp Rank-One \textsc{SOS} Bound for $C_4$-Free Graphs]\label{thm:wow133-sos}
+Every finite $C_4$-free simple graph $G = (V, E)$ on $n = |V|$ vertices with $m = |E|$ edges satisfies
 \begin{equation}\label{eq:sos-bound}
   n \, l(G)\bigl(l(G) - 1\bigr) \le n(n - 1) - 2m.
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-If $n = 0$, both sides of~\eqref{eq:sos-bound} vanish. Assume $n \ge 1$. For each $v \in V$, choose an independent set $S_v \subseteq N_G(v)$ of cardinality $|S_v| = s_v = \indep_G(v)$, and define its set of ordered distinct pairs
-\[
-  P_v \coloneqq \bigl\{(x, y) \in S_v \times S_v : x \ne y\bigr\},
-  \qquad |P_v| = s_v(s_v - 1).
-\]
-Because $S_v$ is independent in $G$, every $(x, y) \in P_v$ belongs to the global ordered non-edge set $\overline{E}_{\mathrm{ord}} = \{(x,y) \in V^2 : x \ne y \text{ and } \neg G.\mathrm{Adj}(x,y)\}$. Moreover, the family $\{P_v\}_{v \in V}$ is pairwise disjoint: if $(x, y) \in P_{v_1} \cap P_{v_2}$ with $v_1 \ne v_2$, then $x \ne y$ are both adjacent to $v_1$ and $v_2$, and $v_1, v_2 \notin \{x, y\}$ by irreflexivity of $G.\mathrm{Adj}$, so $(v_1, x, v_2, y)$ forms a $4$-cycle in $G$, contradicting $C_4$-freeness.
-
-Partitioning the $n(n-1)$ ordered off-diagonal pairs of $V^2$ into $\overline{E}_{\mathrm{ord}}$ and ordered edges $E_{\mathrm{ord}}$ ($|E_{\mathrm{ord}}| = \sum_{u \in V} \deg_G(u) = 2m$) yields
-\begin{equation}\label{eq:pair-packing}
-  \sum_{v \in V} s_v(s_v - 1) = \Bigl|\bigsqcup_{v \in V} P_v\Bigr| \le |\overline{E}_{\mathrm{ord}}| = n(n - 1) - 2m.
-\end{equation}
-Let $S = \sum_{v \in V} s_v = n \, l(G)$. Expanding the rank-one Cauchy--Lagrange sum of squares associated with the positive semidefinite kernel $n I_n - J_n$ gives
-\[
-  0 \le \sum_{v \in V} (n s_v - S)^2 = n \Bigl(n \sum_{v \in V} s_v^2 - S^2\Bigr),
-\]
-whence $S^2 \le n \sum_{v \in V} s_v^2$. Combining this with~\eqref{eq:pair-packing},
-\[
-  n^2 l(G)\bigl(l(G) - 1\bigr) = S(S - n) = S^2 - n S \le n \sum_{v \in V} (s_v^2 - s_v) \le n\bigl(n(n-1) - 2m\bigr).
-\]
-Dividing by $n > 0$ yields~\eqref{eq:sos-bound}.
+If $n = 0$, both sides vanish. For $n \ge 1$, choose maximum independent sets $S_v \subseteq N_G(v)$ ($|S_v| = s_v$) and set $P_v \coloneqq \{(x, y) \in S_v^2 : x \ne y\} \subseteq \Omega \coloneqq \{(x, y) \in V^2 : x \ne y \wedge \neg G.\mathrm{Adj}(x,y)\}$, so $|P_v| = s_v(s_v - 1)$ and $|\Omega| = n(n - 1) - \sum_{u \in V}\deg_G(u) = n(n - 1) - 2m$. If $(x, y) \in P_{v_1} \cap P_{v_2}$ with $v_1 \ne v_2$, then $(v_1, x, v_2, y)$ is a $4$-cycle in $G$, contradicting $C_4$-freeness. Applying Meta-Theorem~\ref{mthm:sos} yields~\eqref{eq:sos-bound} (with equality on $K_2, K_3, C_5$, and the Petersen graph).
 \end{proof}
 
-\begin{remark}[Equality Locus of~\eqref{eq:sos-bound}]
-Inspecting the two inequalities in the proof shows that equality holds in~\eqref{eq:sos-bound} whenever $s_v = \indep_G(v)$ is constant across all $v \in V$ (so $\sum_v (n s_v - S)^2 = 0$) and the sets $\{P_v\}_{v \in V}$ cover $\overline{E}_{\mathrm{ord}}$ (every non-edge $\{x, y\} \notin E$ lies in a unique maximum neighborhood independent set $S_v$), as realized on $K_2, K_3, C_5$, and the Petersen graph. (By contrast, $C_6$ is tight for Conjecture~133 itself via $\rad(C_6) + l(C_6) = 3 + 2 = 5 = \pathnum(C_6)$, while having positive antipodal non-edge slack in~\eqref{eq:sos-bound}.)
-\end{remark}
-
 \begin{theorem}[Universal Resolution for Radius at Most $1$]\label{thm:wow133-rad1}
-Let $G$ be a nontrivial finite connected simple graph with $\rad(G) \le 1$. Then~\eqref{eq:wow133} holds: $\rad(G) + l(G)^{c_{C_4}(G)} \le \pathnum(G)$.
+Every nontrivial finite connected graph $G$ with $\rad(G) \le 1$ satisfies~\eqref{eq:wow133}.
 \end{theorem}
 
 \begin{proof}
-If $G$ contains a $4$-cycle, Theorem~\ref{thm:wow133-hasc4} applies. Assume $G$ is $C_4$-free ($c_{C_4}(G) = 1$).
-If $G$ is complete, then $|V| \ge 2$ gives $\pathnum(G) \ge 2$, while every neighborhood $N_G(v)$ is a clique so $s_v \le 1$ and $l(G) \le 1$; hence $\rad(G) + l(G) \le 1 + 1 \le \pathnum(G)$.
-
-Assume $G$ is not complete, so there exist $x_0 \ne y_0$ with $\neg G.\mathrm{Adj}(x_0, y_0)$. Connectivity gives $\dist_G(x_0, y_0) \ge 2$, and Lemma~\ref{lem:geodesic} yields $\pathnum(G) \ge 3$. Since $V$ is finite and nonempty, $\rad(G) = \min_{u \in V} \varepsilon_G(u) \le 1$ is attained at a universal vertex $u_0 \in V$ adjacent to every $v \ne u_0$. For any $v \ne u_0$, we claim $s_v \le 1$: if $a \ne b$ belonged to an independent subset $S_v \subseteq N_G(v)$, neither $a$ nor $b$ could equal $u_0$ (since $u_0$ is adjacent to every other vertex in $S_v$), so $(u_0, a, v, b)$ would form a $4$-cycle, contradiction. Together with $s_{u_0} \le \deg_G(u_0) \le n - 1$, we obtain
-\[
-  \sum_{v \in V} s_v = s_{u_0} + \sum_{v \ne u_0} s_v \le (n - 1) + (n - 1) = 2n - 2 < 2n,
-\]
-so $l(G) < 2$ and $\rad(G) + l(G) \le 1 + 2 = 3 \le \pathnum(G)$.
+By Theorem~\ref{thm:wow133-hasc4}, assume $G$ is $C_4$-free. If $G$ is complete, $|V| \ge 2$ gives $\pathnum(G) \ge 2$ and $s_v \le 1$, so $\rad(G) + l(G) \le 1 + 1 \le \pathnum(G)$. Otherwise $G$ has non-adjacent vertices at distance $2$, giving $\pathnum(G) \ge 3$ by Lemma~\ref{lem:geodesic}, and $\rad(G) \le 1$ provides a universal vertex $u_0$. For every $v \ne u_0$, $s_v \le 1$ (two non-adjacent neighbors $a \ne b$ of $v$ avoid $u_0$ and yield the $4$-cycle $(u_0, a, v, b)$). Since $s_{u_0} \le n - 1$, $\sum_v s_v \le 2n - 2 < 2n$, so $l(G) < 2$ and $\rad(G) + l(G) \le 3 \le \pathnum(G)$.
 \end{proof}
 
 \begin{theorem}[Universal Resolution for All Finite Trees]\label{thm:wow133-tree}
-Let $T$ be a nontrivial finite tree. Then~\eqref{eq:wow133} holds: $\rad(T) + l(T)^{c_{C_4}(T)} \le \pathnum(T)$.
+Every nontrivial finite tree $T$ satisfies~\eqref{eq:wow133}.
 \end{theorem}
 
 \begin{proof}
-If $\rad(T) \le 1$, Theorem~\ref{thm:wow133-rad1} applies. Assume $\rad(T) \ge 2$. Since $T$ is acyclic, it is $C_4$-free ($c_{C_4}(T) = 1$) and satisfies $s_v \le \deg_T(v)$ for every $v$, whence
-\[
-  \sum_{v \in V} s_v \le \sum_{v \in V} \deg_T(v) = 2|E(T)| = 2(n - 1) < 2n \implies l(T) \le 2.
-\]
-Let $x_0, y_0 \in V$ achieve the diameter $D = \dist_T(x_0, y_0) = \ediam(T)$, let $P = P_L \cdot P_R$ be the unique geodesic path in $T$ from $x_0$ to $y_0$ split at its midpoint $c$ at distance $m = \lfloor D/2 \rfloor$ from $x_0$, and let $z \in V$ be arbitrary. Because $T$ is acyclic and paths between vertex pairs are unique, the shortest path $Q_z$ from $c$ to $z$ cannot share a vertex $v \ne c$ with \emph{both} $P_L$ and $P_R$ (otherwise $P_L^{-1}$ and $P_R$ would share the first step of $Q_z$ out of $c$, contradicting internal disjointness of $P_L$ and $P_R$). Hence either $P_L \cdot Q_z$ is the unique simple path $x_0 \leadsto z$ of length $m + \dist_T(c, z) \le D$, or $P_R^{-1} \cdot Q_z$ is the unique simple path $y_0 \leadsto z$ of length $(D - m) + \dist_T(c, z) \le D$. In both cases $2\dist_T(c, z) \le D + 1$, giving $2\rad(T) \le D + 1$. Since $\rad(T) \ge 2$, this implies $\rad(T) + 2 \le D + 1 \le \pathnum(T)$ by Lemma~\ref{lem:geodesic}, and therefore $\rad(T) + l(T) \le \rad(T) + 2 \le \pathnum(T)$.
+If $\rad(T) \le 1$, Theorem~\ref{thm:wow133-rad1} applies. For $\rad(T) \ge 2$, acyclicity gives $c_{C_4}(T) = 1$ and $\sum_v s_v \le \sum_v \deg_T(v) = 2(n - 1) < 2n$, so $l(T) \le 2$. Splitting a diametral path $P = P_L \cdot P_R$ of length $D = \ediam(T)$ at its midpoint $c$ ($\dist_T(x_0, c) = \lfloor D/2 \rfloor$), unique-path acyclicity implies that for every $z \in V$, the shortest path $c \leadsto z$ avoids at least one of $P_L \setminus \{c\}$ or $P_R \setminus \{c\}$, yielding $2\dist_T(c, z) \le D + 1$ and hence $2\rad(T) \le D + 1$. Since $\rad(T) \ge 2$, $\rad(T) + l(T) \le \rad(T) + 2 \le D + 1 \le \pathnum(T)$.
 \end{proof}
 
-\section{Parity Rigidity, Bipartite P\'osa Rotation, and \texorpdfstring{$C_7[K_t]$}{C7[Kt]} for WOWII Conjecture 189}\label{sec:wow189}
+\section{Parity Rigidity and \texorpdfstring{$C_7[K_t]$}{C7[Kt]} Obstructions for WOWII Conjecture 189}\label{sec:wow189}
 
-For a nontrivial finite connected simple graph $G$, \textsc{WOWII} Conjecture~189 asserts that
-\begin{equation}\label{eq:wow189}
-  \max_{v \in V} \distEven(G, v) \le 1 + \sigma(G)
-  \implies
-  G \text{ admits a Hamiltonian path.}
-\end{equation}
+Let $\distEven(G, v) \coloneqq |\{w \in V : \dist_G(v, w) \text{ is even}\}|$ and let $\sigma(G) = d_2(G)$ denote the second-smallest degree of $G$. \textsc{WOWII} Conjecture~189~\cite{DeLaVinaWOWII} asks whether $\max_{v \in V}\distEven(G, v) \le 1 + \sigma(G)$ forces $G$ to admit a Hamiltonian path.
 
-We begin by recording two foundational structural lemmas formalized in \texttt{WOW189.lean}.
-
-\begin{lemma}[Order-Statistic Exclusion for $\sigma(G)$]\label{lem:second-smallest}
-Let $G = (V, E)$ be a finite simple graph with $|V| \ge 2$. At most one vertex of $G$ satisfies $\deg_G(v) < \sigma(G)$; equivalently, for every pair of distinct vertices $u \ne v$, $\sigma(G) \le \max\{\deg_G(u), \deg_G(v)\}$.
+\begin{lemma}[Order-Statistic Exclusion]\label{lem:second-smallest}
+In any graph $G$ on $|V| \ge 2$ vertices, at most one vertex satisfies $\deg_G(v) < \sigma(G)$; equivalently, $\sigma(G) \le \max\{\deg_G(u), \deg_G(v)\}$ for all $u \ne v$.
 \end{lemma}
 
 \begin{proof}
-Let $L = (d_0, d_1, \dots, d_{n-1})$ be the nondecreasing sorted list of the degree multiset $M = \{\!\!\{\deg_G(w) : w \in V\}\!\!\}$. By definition $\sigma(G) = d_1$, and pairwise monotonicity gives $d_1 \le x$ for all $x \in (d_2, \dots, d_{n-1})$. Thus at most one entry of $L$ (namely $d_0$) is strictly smaller than $d_1$, so $|\{\!\!\{x \in M : x < d_1\}\!\!\}| \le 1$, ruling out two distinct vertices with degree below $d_1$.
+In the nondecreasing sorted degree list $(d_0, d_1, \dots, d_{n-1})$, $\sigma(G) = d_1 \le d_j$ for all $j \ge 1$, so at most $d_0$ can be strictly less than $\sigma(G)$.
 \end{proof}
 
-\begin{theorem}[Ore's Traceability Theorem]\label{thm:ore}
-Let $G = (V, E)$ be a nonempty finite simple graph on $n = |V|$ vertices such that $\deg_G(u) + \deg_G(v) \ge n - 1$ for all distinct non-adjacent $u \ne v$. Then $G$ has a Hamiltonian path.
+\begin{theorem}[Ore's Traceability Theorem~\cite{Ore1961}]\label{thm:ore}
+Every nonempty finite simple graph $G$ satisfying $\deg_G(u) + \deg_G(v) \ge |V| - 1$ for all distinct non-adjacent $u \ne v$ admits a Hamiltonian path.
 \end{theorem}
 
 \begin{proof}
-First, $G$ is connected: if $u \ne v$ lay in distinct components, then $\neg G.\mathrm{Adj}(u,v)$ and $N_G(u) \cap N_G(v) = \emptyset$ inside $V \setminus \{u, v\}$, giving $\deg_G(u) + \deg_G(v) \le n - 2$, contradiction.
-
-Let $k \in \{1, \dots, n\}$ be the maximum number of vertices in a simple path $f : \{0, \dots, k-1\} \hookrightarrow V$ of $G$. Suppose $k < n$. No $k$-vertex cycle can exist on $\operatorname{Im}(f)$ (nor can $k = 1$), since connectivity yields a boundary edge from some $f(i) \in \operatorname{Im}(f)$ to $w \notin \operatorname{Im}(f)$, and cyclic rotation of $\operatorname{Im}(f)$ to end at $f(i)$ followed by $w$ would give a $(k+1)$-vertex path. Hence $k \ge 2$, the endpoints $a = f(0)$ and $b = f(k-1)$ are non-adjacent, and $N_G(a), N_G(b) \subseteq \operatorname{Im}(f)$. Let
-\[
-  A_{\mathrm{idx}} = \{i < k - 1 : G.\mathrm{Adj}(a, f(i+1))\}, \qquad
-  B_{\mathrm{idx}} = \{i < k - 1 : G.\mathrm{Adj}(b, f(i))\}.
-\]
-Injectivity of $f$ and irreflexivity of $G.\mathrm{Adj}$ yield $|A_{\mathrm{idx}}| \ge \deg_G(a)$ and $|B_{\mathrm{idx}}| \ge \deg_G(b)$. By Ore's hypothesis, $|A_{\mathrm{idx}}| + |B_{\mathrm{idx}}| \ge n - 1 \ge k > k - 1$, so there exists $i_0 \in A_{\mathrm{idx}} \cap B_{\mathrm{idx}}$. Reversing the suffix $(f(i_0+1), \dots, f(k-1))$ produces a $k$-path from $f(0) = a$ to $f(i_0+1)$ closed by the edge $\{f(i_0+1), a\}$, forming a $k$-cycle on $\operatorname{Im}(f)$, contradiction. Thus $k = n$.
+Connectivity follows since disconnected $u, v$ have $\deg_G(u) + \deg_G(v) \le |V| - 2$. Let $f : \{0, \dots, k-1\} \hookrightarrow V$ be a longest simple path. If $k < |V|$, connectivity precludes any $k$-cycle on $\operatorname{Im}(f)$ (else rotating to a boundary edge extends $f$ to $k + 1$ vertices), so $k \ge 2$, $a = f(0)$ and $b = f(k-1)$ are non-adjacent, and $N_G(a), N_G(b) \subseteq \operatorname{Im}(f)$. By pigeonhole on $\{i < k - 1 : G.\mathrm{Adj}(a, f(i+1))\}$ and $\{i < k - 1 : G.\mathrm{Adj}(b, f(i))\}$, $|A_{\mathrm{idx}}| + |B_{\mathrm{idx}}| \ge \deg_G(a) + \deg_G(b) \ge |V| - 1 > k - 1$, yielding a P\'osa crossover $i_0$ whose suffix reversal closes a $k$-cycle on $\operatorname{Im}(f)$, contradiction.
 \end{proof}
 
 \begin{theorem}[Universal Resolution for Diameter at Most $2$]\label{thm:wow189-diam2}
-Let $G$ be a nontrivial finite connected simple graph with $\ediam(G) \le 2$. If $\max_{v \in V} \distEven(G, v) \le 1 + \sigma(G)$, then $G$ has a Hamiltonian path.
+Every nontrivial finite connected graph $G$ with $\ediam(G) \le 2$ and $\max_v \distEven(G, v) \le 1 + \sigma(G)$ admits a Hamiltonian path.
 \end{theorem}
 
 \begin{proof}
-For every $v, w \in V$, since $G$ is connected and $\ediam(G) \le 2$, we have $\dist_G(v,w) \in \{0, 1, 2\}$, with $\dist_G(v,w) = 1 \iff G.\mathrm{Adj}(v,w)$. Hence $\{w \in V : \dist_G(v,w) \text{ is even}\} = V \setminus N_G(v)$, so $\distEven(G, v) = n - \deg_G(v)$ identically. By hypothesis, $n - \deg_G(u) \le 1 + \sigma(G)$ and $n - \deg_G(v) \le 1 + \sigma(G)$ for all $u \ne v$. By Lemma~\ref{lem:second-smallest}, either $\sigma(G) \le \deg_G(v)$ (giving $n - 1 \le \deg_G(u) + \deg_G(v)$) or $\sigma(G) \le \deg_G(u)$ (likewise giving $n - 1 \le \deg_G(u) + \deg_G(v)$). Theorem~\ref{thm:ore} completes the proof.
+When $\ediam(G) \le 2$, $\dist_G(v, w) \in \{0, 1, 2\}$ is even iff $w \notin N_G(v)$, so $\distEven(G, v) = |V| - \deg_G(v)$. For any $u \ne v$, Lemma~\ref{lem:second-smallest} gives $\sigma(G) \le \deg_G(v)$ (or $\deg_G(u)$), so $|V| - \deg_G(u) \le 1 + \sigma(G) \le 1 + \deg_G(v)$, and Theorem~\ref{thm:ore} applies.
 \end{proof}
 
 \begin{theorem}[Universal Resolution for Connected Bipartite Graphs and Trees]\label{thm:wow189-bip}
-Let $G$ be a nontrivial finite connected bipartite simple graph (in particular, any nontrivial finite tree). If $\max_{v \in V} \distEven(G, v) \le 1 + \sigma(G)$, then $G$ has a Hamiltonian path.
+Every nontrivial finite connected bipartite graph $G$ (and therefore every nontrivial finite tree) satisfying $\max_v \distEven(G, v) \le 1 + \sigma(G)$ admits a Hamiltonian path.
 \end{theorem}
 
 \begin{proof}
-Fix a proper $2$-coloring $c : V \to \{0, 1\}$ normalized so that $A = c^{-1}(0)$ and $B = c^{-1}(1)$ satisfy $1 \le |B| \le |A|$ (both parts are nonempty since $G$ is connected and $|V| \ge 2$). Along every walk $w : u \leadsto v$, walk length is even if and only if $c(u) = c(v)$; hence $\distEven(G, u) = |A|$ for every $u \in A$, giving $|A| \le 1 + \sigma(G)$. Every $u \in A$ satisfies $N_G(u) \subseteq B$, so $\deg_G(u) \le |B|$. If $|A| = 1$, then $|B| = 1$ and $G \cong K_2$ is traceable. Assume $|A| \ge 2$. Choosing two distinct vertices in $A$, Lemma~\ref{lem:second-smallest} yields $\sigma(G) \le |B|$, forcing $|B| \le |A| \le 1 + \sigma(G) \le |B| + 1$. Two cases arise:
-
-\smallskip\noindent\emph{Case 1: $|A| = m + 1$ and $|B| = m$ ($\sigma(G) = m$).}
-Let $a_* \in A$ minimize $\deg_G$ on $A$. By Lemma~\ref{lem:second-smallest}, every $a \in A \setminus \{a_*\}$ satisfies $\deg_G(a) \ge \sigma(G) = m = |B|$, so $N_G(a) = B$. Connectivity gives a neighbor $b_0 \in B$ of $a_*$. Alternating $a_* - b_0 - a_1 - b_1 - \dots - b_{m-1} - a_m$ across $A \setminus \{a_*\}$ and $B \setminus \{b_0\}$ yields an explicit Hamiltonian path.
-
-\smallskip\noindent\emph{Case 2: $|A| = |B| = m \ge 2$ ($\sigma(G) \ge m - 1$).}
-Let $f : \{0, \dots, k-1\} \hookrightarrow V$ be a maximum-length path in $G$, and suppose $k < 2m$. As in Theorem~\ref{thm:ore}, $k \ge 2$, $a = f(0)$ and $b = f(k-1)$ are non-adjacent, no $k$-cycle exists on $\operatorname{Im}(f)$, and $N_G(a), N_G(b) \subseteq \operatorname{Im}(f)$. Moreover, $c(f(j)) = c(a) \iff j$ is even.
-\begin{itemize}[leftmargin=1.5em]
-  \item If $k = 2r$ ($1 \le r \le m - 1$), then $c(b) \ne c(a)$. Because $a$ and $b$ are non-adjacent, $N_G(a) \subseteq \{f(1), f(3), \dots, f(2r-3)\}$ and $N_G(b) \subseteq \{f(2), f(4), \dots, f(2r-2)\}$, giving $\deg_G(a) \le r - 1 \le m - 2 < \sigma(G)$ and $\deg_G(b) \le r - 1 < \sigma(G)$, contradicting Lemma~\ref{lem:second-smallest}.
-  \item If $k = 2r + 1$ with $r \le m - 2$, then $c(a) = c(b)$ and both $N_G(a)$ and $N_G(b)$ lie inside the $r$ odd slots $\{f(1), f(3), \dots, f(2r-1)\}$, so $\deg_G(a), \deg_G(b) \le r \le m - 2 < \sigma(G)$, again contradicting Lemma~\ref{lem:second-smallest}.
-  \item If $k = 2m - 1$ ($r = m - 1$), the $m$ even slots $\{f(0), f(2), \dots, f(2m-2)\}$ exhaust the entire color class of $a$, so the unique missing vertex $w_{\mathrm{miss}} \notin \operatorname{Im}(f)$ has color $1 - c(a)$. Connectivity provides a neighbor $f(2t_*)$ of $w_{\mathrm{miss}}$; maximality of $k$ forces $1 \le t_* \le m - 2$. If $b$ were adjacent to $f(2t_* - 1)$, P\'osa suffix-reversal at $2t_* - 1$ would make $f(2t_*)$ the path endpoint and extend to $w_{\mathrm{miss}}$; symmetrically, reversing $f$ forbids $G.\mathrm{Adj}(a, f(2t_* + 1))$. Removing these forbidden slots from the $m - 1$ odd slots forces $\deg_G(b) \le m - 2 < \sigma(G)$ and $\deg_G(a) \le m - 2 < \sigma(G)$, contradicting Lemma~\ref{lem:second-smallest}. \qedhere
-\end{itemize}
+Normalize a proper $2$-coloring $V = A \sqcup B$ with $1 \le |B| \le |A|$. Walk parity forces $\distEven(G, u) = |A|$ for $u \in A$. If $|A| = 1$, $G \cong K_2$ is traceable. For $|A| \ge 2$, $\deg_G(u) \le |B|$ on $A$ and Lemma~\ref{lem:second-smallest} give $\sigma(G) \le |B|$, forcing $|B| \le |A| \le 1 + \sigma(G) \le |B| + 1$.
+If $|A| = m + 1, |B| = m$ ($\sigma(G) = m$), all but at most one vertex $a_* \in A$ are complete to $B$, and starting from $a_*$ to a neighbor $b_0 \in B$ alternates across $A$ and $B$. If $|A| = |B| = m \ge 2$ ($\sigma(G) \ge m - 1$), suppose a longest path $f$ has length $k < 2m$. Parity confines $N_G(a)$ and $N_G(b)$ to interior slots of opposite colors: for $k \le 2m - 2$ this forces $\deg_G(a), \deg_G(b) \le m - 2 < \sigma(G)$, while for $k = 2m - 1$ the unique missing vertex $w_{\mathrm{miss}}$ is adjacent to some interior $f(2t_*)$ ($1 \le t_* \le m - 2$), and P\'osa suffix/prefix rotation forbids $G.\mathrm{Adj}(b, f(2t_* - 1))$ and $G.\mathrm{Adj}(a, f(2t_* + 1))$, again forcing $\deg_G(a), \deg_G(b) \le m - 2 < \sigma(G)$ and contradicting Lemma~\ref{lem:second-smallest}.
 \end{proof}
 
-Finally, we formalize the regular blow-up family discovered during \textsc{LHD} parity-manifold probing, showing that general graphs satisfying the hypothesis of Conjecture~189 can fall arbitrarily far below the Dirac/Ore degree threshold $|V|/2$.
-
 \begin{theorem}[{Infinite Tight Boundary Family $C_7[K_t]$}]\label{thm:wow189-c7}
-For every integer $t \ge 1$, let $G_t = C_7[K_t]$ be the simple graph on $\mathbb{Z}_7 \times \{0, \dots, t-1\}$ ($n = 7t$ vertices) in which $(i, x) \ne (j, y)$ are adjacent if and only if $\min\bigl((j - i) \bmod 7,\, (i - j) \bmod 7\bigr) \le 1$. Then:
+For every $t \ge 1$, the $7$-cycle clique blow-up $G_t = C_7[K_t]$ on $\mathbb{Z}_7 \times \mathrm{Fin}\,t$ ($7t$ vertices) is connected and $(3t - 1)$-regular with $\sigma(G_t) = 3t - 1$, satisfies $\distEven(G_t, u) = 2t + 1 \le 3t = 1 + \sigma(G_t)$ for every vertex $u$, and exceeds the Dirac--Ore threshold by $|V(G_t)| - 2\sigma(G_t) = t + 2 \to +\infty$.
+\end{theorem}
+
+\begin{proof}
+Each $u = (i, x)$ is adjacent to all $v \ne u$ in fibers $\{i - 1, i, i + 1\} \pmod{7}$ ($\deg = 3t - 1$). Cyclic projection bounds walk length below by $d_{C_7}(i, j) \in \{0, 1, 2, 3\}$, and explicit fiber-$0$ walks attain exact distance $2$ precisely on the two fibers $i \pm 2$ ($2t$ vertices) plus distance $0$ at $u$ itself, giving $\distEven(G_t, u) = 2t + 1 \le 3t$ while $7t - 2(3t - 1) = t + 2$.
+\end{proof}
+
+\section{Star-Forest Deficiency Duality and Unicyclic Resolutions for WOWII Conjecture 40}\label{sec:wow40}
+
+For a finite simple graph $G = (V, E)$, let $\pnum(G)$ be the path cover number, $b(G)$ the largest induced bipartite subgraph order, and $f(G)$ the largest induced forest order (\texttt{GraphConjecture40\allowbreak .lean}). \textsc{WOWII} Conjecture~40~\cite{DeLaVinaWOWII} states that for every nontrivial connected graph $G$,
+\begin{equation}\label{eq:wow40}
+  \left\lceil \frac{\pnum(G) + b(G) + 1}{2} \right\rceil \le f(G)
+  \quad\Longleftrightarrow\quad
+  \pnum(G) + b(G) + 1 \le 2 f(G).
+\end{equation}
+
+\begin{lemma}[Universal Star-Forest Lower Bound and Leaf-Peeling Reduction]\label{lem:wow40-core}
+Let $G = (V, E)$ be a finite simple graph.
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item $G_t$ is connected and $(3t - 1)$-regular, with $\sigma(G_t) = 3t - 1$;
-  \item $\distEven(G_t, u) = 2t + 1$ for every vertex $u$, so $\max_u \distEven(G_t, u) = 2t + 1 \le 3t = 1 + \sigma(G_t)$;
-  \item the vertex excess over $2\sigma(G_t)$ is $|V(G_t)| - 2\sigma(G_t) = 7t - (6t - 2) = t + 2 \to +\infty$ as $t \to \infty$.
+  \item For any independent set $I \subseteq V$ and any vertex $a \notin I$, the induced subgraph $G[\{a\} \cup I]$ is acyclic (a star forest), so $|I| + 1 \le f(G)$. Consequently, every nontrivial connected graph $G$ satisfies $b(G) + 2 \le 2 f(G)$.
+  \item If $v \in V$ has $\deg_G(v) = 1$ and $G' = G[V \setminus \{v\}]$ satisfies $\pnum(G') + b(G') + 1 \le 2 f(G')$, then $G$ satisfies $\pnum(G) + b(G) + 1 \le 2 f(G)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every edge of $G[\{a\} \cup I]$ is incident to $a$ since $I$ is independent; any cycle in $G[\{a\} \cup I]$ has length $\ge 3$ and must contain two consecutive vertices in $I$, impossible. Taking a maximum induced bipartite subgraph $H = A \sqcup B$ ($|A| + |B| = b(G)$, $|A| \le |B|$), if $B = V$ then connectivity and $|V| \ge 2$ yield an edge inside the independent set $B$, impossible; thus choosing $a \notin B$ gives $f(G) \ge |B| + 1 \ge \lceil b(G)/2 \rceil + 1$, i.e., $b(G) + 2 \le 2 f(G)$.
+
+(ii) Adding the singleton path $\{v\}$ to an optimal path cover of $G'$ gives $\pnum(G) \le \pnum(G') + 1$; intersecting any induced bipartite set of $G$ with $V \setminus \{v\}$ gives $b(G) \le b(G') + 1$; and adjoining the degree-$1$ leaf $v$ to a maximum induced forest $F' \subseteq V \setminus \{v\}$ creates no cycle in $G[F' \cup \{v\}]$ (as $v$ has degree $\le 1$ in $G$), giving $f(G) \ge f(G') + 1$. Summing yields $\pnum(G) + b(G) + 1 \le \pnum(G') + b(G') + 3 \le 2 f(G') + 2 \le 2 f(G)$.
+\end{proof}
+
+\begin{theorem}[Unconditional Resolutions of WOWII Conjecture 40]\label{thm:wow40}
+Conjecture~40~\eqref{eq:wow40} holds unconditionally for every nontrivial finite connected graph $G$ in each of the following general classes:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item all traceable graphs ($\pnum(G) \le 1$), including all Hamiltonian, complete ($K_n$), and cycle ($C_n$) graphs;
+  \item all nontrivial finite trees and all connected graphs satisfying $|E(G)| \le |V(G)|$ (covering all connected unicyclic graphs);
+  \item all bipartite graphs $G$ on $V = A \sqcup B$ ($|A| \le |B|$) satisfying $\pnum(G) \le |B| - |A| + 1$, including all complete bipartite graphs $K_{m,n}$ ($m, n \ge 1$).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For each $u = (i, x)$, its neighbors are all $v \ne u$ with $v_1 \in \{i - 1, i, i + 1\} \pmod{7}$, giving $3t - 1$ neighbors and hence $\sigma(G_t) = 3t - 1$. Cyclic distance $d_C(i, j) \in \{0, 1, 2, 3\}$ on $\mathbb{Z}_7$ satisfies the triangle inequality, so every walk from $u$ to $v$ has length at least $d_C(u_1, v_1)$, while explicit walks through fiber coordinate $0$ realize exact distance $0$ for $v = u$, distance $1$ for $v \ne u$ with $d_C(u_1, v_1) \le 1$, distance $2$ for $d_C(u_1, v_1) = 2$ (two fibers $i \pm 2$, contributing $2t$ vertices), and distance $3$ for $d_C(u_1, v_1) = 3$. Thus $\distEven(G_t, u) = 1 + 2t \le 3t = 1 + \sigma(G_t)$, and $7t = 2(3t - 1) + (t + 2)$.
+(a) Combine $\pnum(G) \le 1$ with $b(G) + 2 \le 2 f(G)$ from Lemma~\ref{lem:wow40-core}(i).
+
+(b) We induct strongly on $n = |V| \ge 2$ for connected $G$ with $|E(G)| \le n$. At $n = 2$, $G \cong K_2$ has $\pnum(G) = 1$, covered by~(a). For $n \ge 3$, if $G$ has a leaf $v$ ($\deg_G(v) = 1$), $G' = G[V \setminus \{v\}]$ is connected on $n - 1 \ge 2$ vertices with $|E(G')| = |E(G)| - 1 \le n - 1$, so Lemma~\ref{lem:wow40-core}(ii) closes the induction. Otherwise every vertex has $\deg_G(v) \ge 2$ (connectivity rules out isolated vertices); since $\sum_v \deg_G(v) = 2|E(G)| \le 2n$, $G$ is $2$-regular. In a connected $2$-regular graph on $n \ge 3$ vertices, a longest simple path $p : u \leadsto w$ has both neighbors of $u$ inside $p.\mathrm{support}$; closing the prefix $p_0$ to the neighbor $z \ne p.\mathrm{snd}$ of $u$ forms a cycle whose vertex set is closed under adjacency (by $2$-regularity) and hence equals $V$, making $p_0$ Hamiltonian ($\pnum(G) \le 1$).
+
+(c) For $V = A \sqcup B$ ($|A| \le |B|$), $B$ is independent and $V \setminus B = A \ne \emptyset$ (by connectivity and $n \ge 2$), so Lemma~\ref{lem:wow40-core}(i) gives $f(G) \ge |B| + 1$. Combined with $b(G) \le |A| + |B|$ and $\pnum(G) \le |B| - |A| + 1$, we obtain $\pnum(G) + b(G) + 1 \le 2|B| + 2 \le 2 f(G)$. On $K_{m,n}$ ($1 \le m \le n$), an explicit alternating path covers all $m$ left vertices and $m$ right vertices, leaving $n - m$ singletons so $\pnum(K_{m,n}) \le n - m + 1$.
 \end{proof}
 
-\section{Constructive Primal Host Witness for Erd\H{o}s Problem 561}\label{sec:erdos561}
+\begin{remark}[Sharpness of One-Center Star Forests on $2$-Connected Bipartite Graphs]
+Theorem~\ref{thm:wow40}(c) explains precisely where $1$-star bounds stop: joining six copies of $K_{4,4}$ in parallel between two hub vertices produces a $50$-vertex $2$-connected bipartite graph $G_{50}$ ($|A| = |B| = 25$) with $\pnum(G_{50}) = 4$, so $\pnum(G_{50}) + b(G_{50}) + 1 = 55 > 52 = 2(|B| + 1)$, whereas multi-center induced forests achieve $2 f(G_{50}) = 64 \ge 55$.
+\end{remark}
 
-Let $s, t \ge 1$ and let $n : \{0, \dots, s-1\} \to \mathbb{N}_{\ge 1}$, $m : \{0, \dots, t-1\} \to \mathbb{N}_{\ge 1}$ be nonincreasing leaf-count sequences. Write $F(s, n) = \bigsqcup_{i=0}^{s-1} K_{1, n_i}$ and $F(t, m) = \bigsqcup_{j=0}^{t-1} K_{1, m_j}$. Erd\H{o}s Problem~561~\cite{BEFRS1978} asks for the exact size Ramsey formula of $(F(s, n), F(t, m))$. We prove the constructive general upper-bound half.
+\section{Constructive Star-Forest Ramsey Bounds (Erd\H{o}s 561) and Hypergraph Clique Decompositions (Erd\H{o}s 719)}\label{sec:erdos}
+
+\subsection{Erd\H{o}s Problem 561}
+For nonincreasing positive leaf sequences $n : \mathrm{Fin}\,s \to \mathbb{N}$ and $m : \mathrm{Fin}\,t \to \mathbb{N}$, write $F(s, n) = \bigsqcup_{i < s} K_{1, n_i}$.
 
 \begin{theorem}[Constructive Size-Ramsey Upper Bound for Star Forests]\label{thm:erdos561}
 For all $s, t \ge 1$ and antitone positive sequences $n : \mathrm{Fin}\,s \to \mathbb{N}$ and $m : \mathrm{Fin}\,t \to \mathbb{N}$,
-\begin{equation}\label{eq:erdos561}
-  \hat{r}\bigl(F(s, n),\, F(t, m)\bigr)
+\[
+  \hat{r}\bigl(F(s, n), F(t, m)\bigr)
   \;\le\;
-  \sum_{k=2}^{s+t} \max_{\substack{(i, j) \in \mathrm{Fin}\,s \times \mathrm{Fin}\,t \\ (i+1)+(j+1) = k}} \bigl(n_i + m_j - 1\bigr).
-\end{equation}
+  \sum_{k=2}^{s+t} \max_{\substack{(i, j) \in \mathrm{Fin}\,s \times \mathrm{Fin}\,t \\ (i+1)+(j+1) = k}} (n_i + m_j - 1).
+\]
 \end{theorem}
 
 \begin{proof}
-Set $q = s + t - 1$, and for each $r \in \{0, \dots, q-1\}$ define $l_r = \max_{(i+1)+(j+1)=r+2} (n_i + m_j - 1)$. Let $K = F(q, l) = \bigsqcup_{r=0}^{q-1} K_{1, l_r}$; clearly $|E(K)| = \sum_{r=0}^{q-1} l_r$ equals the right-hand side of~\eqref{eq:erdos561}.
-
-Let $R \le K$ be any subgraph, and for each $r < q$ let $d_R(r)$ and $d_B(r)$ denote the numbers of edges of the $r$-th star $K_{1, l_r}$ lying in $R$ and in $K \setminus R$, respectively, so $d_R(r) + d_B(r) = l_r$. First observe by induction on $s$ that if $|\{r < q : d_R(r) \ge n_i\}| \ge i + 1$ holds for every $i < s$, then choosing an injection $\varphi' : \{0, \dots, s-2\} \hookrightarrow \{0, \dots, q-1\}$ for the prefix and selecting an unused $r_{\mathrm{new}} \in \{r : d_R(r) \ge n_{s-1}\} \setminus \operatorname{Im}(\varphi')$ (nonempty since $s - 1 < s$) yields an injection $\varphi : \mathrm{Fin}\,s \hookrightarrow \mathrm{Fin}\,q$ with $d_R(\varphi(i)) \ge n_i$, embedding $F(s, n) \sqsubseteq R$. Symmetrically, if $|\{r < q : d_B(r) \ge m_j\}| \ge j + 1$ for every $j < t$, then $F(t, m) \sqsubseteq K \setminus R$.
-
-Suppose both conditions fail, so there exist $i < s$ and $j < t$ such that $|R_{\mathrm{set}}| \le i$ and $|B_{\mathrm{set}}| \le j$, where $R_{\mathrm{set}} = \{r : d_R(r) \ge n_i\}$ and $B_{\mathrm{set}} = \{r : d_B(r) \ge m_j\}$. Let $P = \{0, 1, \dots, i + j\} \subseteq \mathrm{Fin}\,q$ (valid since $i + j + 1 \le s + t - 1 = q$). Because $|R_{\mathrm{set}} \cup B_{\mathrm{set}}| \le i + j < i + j + 1 = |P|$, there exists $r_0 \in P \setminus (R_{\mathrm{set}} \cup B_{\mathrm{set}})$, so $d_R(r_0) \le n_i - 1$, $d_B(r_0) \le m_j - 1$, and $r_0 \le i + j$. Setting $i' = \min(i, r_0) \le i$ and $j' = r_0 - i' \le j$ gives $(i' + 1) + (j' + 1) = r_0 + 2$, and antitonicity yields
-\[
-  l_{r_0} \ge n_{i'} + m_{j'} - 1 \ge n_i + m_j - 1,
-\]
-contradicting $l_{r_0} = d_R(r_0) + d_B(r_0) \le (n_i - 1) + (m_j - 1) = n_i + m_j - 2$. Transporting $K$ along $\mathrm{Fintype.equivFin}$ completes the proof of~\eqref{eq:erdos561}.
+Set $q = s + t - 1$, $l_r = \max_{(i+1)+(j+1)=r+2} (n_i + m_j - 1)$, and take the host star forest $K = F(q, l)$. Under any $2$-coloring $R \le K$, let $d_R(r) + d_B(r) = l_r$ be the monochromatic star degrees. If $|\{r < q : d_R(r) \ge n_i\}| \ge i + 1$ for all $i < s$, greedy prefix injection embeds $F(s, n) \sqsubseteq R$; symmetrically for $F(t, m) \sqsubseteq K \setminus R$. If both fail at $i < s$ and $j < t$, then among the first $i + j + 1 \le q$ stars some index $r_0 \le i + j$ satisfies $d_R(r_0) \le n_i - 1$ and $d_B(r_0) \le m_j - 1$; setting $i' = \min(i, r_0) \le i$ and $j' = r_0 - i' \le j$ gives $(i' + 1) + (j' + 1) = r_0 + 2$ and $l_{r_0} \ge n_{i'} + m_{j'} - 1 \ge n_i + m_j - 1 > d_R(r_0) + d_B(r_0)$, contradiction.
 \end{proof}
 
-\section{Lean 4 Formalization and Axiom Audit}\label{sec:lean}
+\subsection{Erd\H{o}s Problem 719}
+Let $\ex_r(n; K_{r+1}^r)$ denote the Tur\'an number forbidding the complete $r$-uniform hypergraph $K_{r+1}^r$ on $n$ vertices (\texttt{ErdosProblems/719.lean}). Erd\H{o}s Problem~719 asks whether every $r$-uniform hypergraph $H$ on $\mathrm{Fin}\,n$ decomposes into at most $\ex_r(n; K_{r+1}^r)$ edge-disjoint copies of $K_r^r$ and $K_{r+1}^r$. Because $\ex_r(n; K_{r+1}^r)$ is defined combinatorially as a $\sup$, proving $|D| \le \ex_r(n; K_{r+1}^r)$ requires constructing explicit $K_{r+1}^r$-free Tur\'an lower-bound witnesses rather than quoting Mantel's upper bound.
 
-\begin{sloppypar}
-The formalization comprises the Lean~4 package \texttt{LHDExtremalGraphs} (\texttt{v4.36.0}, Mathlib4 \texttt{fc4f59e5}), with core proofs in \texttt{WOW133}, \texttt{WOW189}, and \texttt{Erdos561}, benchmark-aligned \texttt{.variants.*} exports in \texttt{LHDExtremalGraphs/Challenge}, and a Mathlib-only verification surface in \texttt{Challenge.lean} and \texttt{Solution.lean}. Table~\ref{tab:lean-map} maps each result to its Lean~4 declaration.
-\end{sloppypar}
+\begin{theorem}[Erd\H{o}s Problem 719 for Graphs, $r = 2$~\cite{EGP1966,Bollobas1976}]\label{thm:erdos719-two}
+Every $2$-uniform hypergraph $H$ on $\mathrm{Fin}\,n$ admits an edge-disjoint decomposition $D$ into $2$-edges ($K_2^2$) and triangles ($K_3^2$) of cardinality $|D| \le \lfloor n^2/4 \rfloor \le \ex_2(n; K_3^2)$.
+\end{theorem}
+
+\begin{proof}
+First, partitioning $\mathrm{Fin}\,n$ into $L = \{x : x < n/2\}$ and $R = \{x : x \ge n/2\}$ produces a triangle-free complete bipartite $2$-graph of size $(n/2)(n - n/2) = \lfloor n^2/4 \rfloor \le \ex_2(n; K_3^2)$.
+
+Next, we prove $|D| \le \lfloor n^2/4 \rfloor$ by strong induction on $n$. For $n \le 1$, $H = \emptyset$. For $n \ge 2$, choose $v \in \mathrm{Fin}\,n$ of minimum degree $\delta = d_H(v)$, let $N(v)$ be its neighborhood in $H$, and choose a maximum matching $M$ inside the link graph $H[N(v)]$ of size $m = |M|$. Each $e = \{x, y\} \in M$ forms a triangle $S_e = \{v, x, y\}$ absorbing the three edges $\{v, x\}, \{v, y\}, \{x, y\}$; the remaining $\delta - 2m$ edges incident to $v$ are taken as singletons $K_2^2$. Applying the induction hypothesis to $H[V \setminus \{v\}]$ (on $n - 1$ vertices) uses at most $\lfloor (n-1)^2 / 4 \rfloor + m + (\delta - 2m) = \lfloor (n-1)^2 / 4 \rfloor + \delta - m$ pieces.
+
+It suffices to show $\delta - m \le \lfloor n/2 \rfloor$ (since $\lfloor (n-1)^2/4 \rfloor + \lfloor n/2 \rfloor = \lfloor n^2/4 \rfloor$). Let $U = N(v) \setminus \bigcup_{e \in M} e$ ($|U| = \delta - 2m$). By maximality of $M$, $U$ is independent in $H$. If $|U| = 0$, then $\delta = 2m \le |N(v)| \le n - 1$, giving $\delta - m = m \le \lfloor n/2 \rfloor$. If $|U| = 1$, then $\delta = 2m + 1 \le |N(v)| \le n - 1$, giving $\delta - m = m + 1 \le \lfloor n/2 \rfloor$. If $|U| \ge 2$, pick distinct $u_1 \ne u_2$ in $U$. For every $e = \{x, y\} \in M$, we must have $|N(u_1) \cap e| + |N(u_2) \cap e| \le 2$: otherwise one of $u_1, u_2$ is adjacent to both $x, y$ and the other to at least one of $x, y$, replacing $e$ by two disjoint edges in $H[N(v)]$ and contradicting maximality of $M$. Since $U$ is independent in $H$, summing degrees outside $U$ yields
+\[
+  2\delta \le d_H(u_1) + d_H(u_2) \le 2\bigl(1 + (n - 1 - \delta)\bigr) + 2m \implies 2(\delta - m) \le 2\delta - m \le n,
+\]
+whence $\delta - m \le \lfloor n/2 \rfloor$.
+\end{proof}
+
+\begin{theorem}[Erd\H{o}s Problem 719 in Low Codimension, $n \le r + 2$]\label{thm:erdos719-codim}
+For every integer $r \ge 2$, every $n \le r + 2$, and every $r$-uniform hypergraph $H$ on $\mathrm{Fin}\,n$, $H$ decomposes into at most $\ex_r(n; K_{r+1}^r)$ edge-disjoint copies of $K_r^r$ and $K_{r+1}^r$.
+\end{theorem}
+
+\begin{proof}
+For $n \le r$, no $K_{r+1}^r$ exists so $\ex_r(n; K_{r+1}^r) = \binom{n}{r} \ge |H|$ and singletons $D = H$ work. For $n = r + 1$, $\ex_r(r+1; K_{r+1}^r) = r$: if $H$ is the complete hypergraph ($|H| = r + 1$), $D = \{\mathrm{univ}\}$ uses $1 \le r$ piece; otherwise $|H| \le r$ and $D = H$ works.
+
+For $n = r + 2$, complements of $r$-edges are $2$-subsets of $\mathrm{Fin}(r + 2)$. Deleting the $b = \lfloor (r + 3)/2 \rfloor$ edges whose complements are $\{\min(2k, r), \min(2k + 1, r + 1)\}$ ($0 \le k < b$) covers every vertex of $\mathrm{Fin}(r + 2)$, so every $(r+1)$-subset $S = \mathrm{univ} \setminus \{i\}$ misses at least one deleted edge; hence $\ex_r(r + 2; K_{r+1}^r) \ge \binom{r+2}{r} - b$. If $|H| \le \binom{r+2}{r} - b$, singletons $D = H$ work. Otherwise $M_{\mathrm{miss}} = \binom{\mathrm{Fin}(r+2)}{r} \setminus H$ has $|M_{\mathrm{miss}}| \le b - 1$, so the union of complements $\bigcup_{e \in M_{\mathrm{miss}}} (\mathrm{univ} \setminus e)$ covers at most $2(b - 1) < r + 2$ vertices. Picking an uncovered vertex $v$, every $r$-subset of $S = \mathrm{univ} \setminus \{v\}$ lies in $H$; taking $D = \{S\} \cup (H \setminus \binom{S}{r})$ uses $1 + |H| - (r + 1) \le \binom{r+2}{r} - r \le \binom{r+2}{r} - b \le \ex_r(r+2; K_{r+1}^r)$ pieces.
+\end{proof}
+
+\section{Variational Two-Leaf Peeling and Tree Hitting-Time Asymmetry}\label{sec:asymmetry}
+
+For a finite connected graph $G = (V, E)$, let $E_u T_v$ satisfy the first-step Markov harmonic equations $E_v T_v = 0$ and $\deg_G(u)\,E_u T_v = \deg_G(u) + \sum_{w \sim u} E_w T_v$ ($u \ne v$). Tamura, Palacios, and Petojevi\'c~\cite{TPP2026} studied the random-walk hitting-time asymmetry
+\[
+  \mathcal{A}(G) \coloneqq \frac{1}{2} \sum_{\{u, v\} \subseteq V} |E_u T_v - E_v T_u|
+  = \frac{1}{4} \sum_{u \in V} \sum_{v \in V} |E_u T_v - E_v T_u|,
+\]
+asking in Section~6 whether $\mathcal{A}(T) \le \mathcal{A}(P_n)$ holds for all $n$-vertex trees $T$ with equality iff $T \cong P_n$.
+
+\begin{theorem}[First-Principles Tree Asymmetry Reduction]\label{thm:tree-gini}
+On every finite tree $T = (V, E)$ of order $n = |V|$, the Markov harmonic equations admit the unique solution $E_u T_v = (n - 1)\dist_T(u, v) + \pi_T(v) - \pi_T(u)$, where $\pi_T(u) \coloneqq \sum_{x \in V} \dist_T(u, x)$. Consequently,
+\begin{equation}\label{eq:tree-gini}
+  \mathcal{A}(T) = G(\pi_T) \coloneqq \frac{1}{2} \sum_{u \in V} \sum_{v \in V} |\pi_T(u) - \pi_T(v)|,
+\end{equation}
+and $\mathcal{A}(T)$ is invariant under graph isomorphism.
+\end{theorem}
+
+\begin{proof}
+Uniqueness on any connected graph follows from the discrete maximum principle: if $\delta(u) = H_1(u, v) - H_2(u, v)$ attained a strictly positive maximum $\delta(u_0) > 0$ ($u_0 \ne v$), harmonic averaging would propagate $\delta = \delta(u_0)$ along a walk to $v$, contradicting $\delta(v) = 0$. On a tree $T$, for any $u \ne x$, unique-path acyclicity gives a unique neighbor $w_0 \sim u$ with $\dist_T(w_0, x) = \dist_T(u, x) - 1$ while all other $\deg_T(u) - 1$ neighbors satisfy $\dist_T(w, x) = \dist_T(u, x) + 1$, so $\sum_{w \sim u}(\dist_T(w, x) - \dist_T(u, x)) = \deg_T(u) - 2$ (and $+\deg_T(u)$ when $x = u$). Summing over $x \in V$ verifies the harmonic step equation for $(n - 1)\dist_T(u, v) + \pi_T(v) - \pi_T(u)$. Subtracting $E_v T_u$ cancels $(n - 1)\dist_T(u, v)$, giving $|E_u T_v - E_v T_u| = 2|\pi_T(u) - \pi_T(v)|$ and~\eqref{eq:tree-gini}.
+\end{proof}
+
+\begin{theorem}[Exact Two-Leaf Peeling Recurrence and Quartic Closed Forms on $P_n$]\label{thm:path-asymmetry}
+On the path graph $P_n = \mathrm{pathGraph}\,n$, $\pi_{P_n}(i) = i^2 - (n - 1)i + \frac{n(n-1)}{2}$ for $0 \le i < n$. Moreover:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item For every $n \ge 1$, $\mathcal{A}(P_{n+2}) - \mathcal{A}(P_n) = \dfrac{n(n + 1)(n + 2)}{3} = 2\binom{n+2}{3}$.
+  \item For every $m \ge 1$, $\mathcal{A}(P_{2m}) = \dfrac{(2m)^2\bigl((2m)^2 - 4\bigr)}{24}$, and for every $m \ge 0$, $\mathcal{A}(P_{2m+1}) = \dfrac{\bigl((2m+1)^2 - 1\bigr)\bigl((2m+1)^2 - 3\bigr)}{24}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Peeling the two endpoints $0$ and $n + 1$ of $P_{n+2}$ shifts every interior vertex transmission uniformly by $\pi_{P_{n+2}}(j + 1) = \pi_{P_n}(j) + (n + 1)$, leaving all interior pairwise differences invariant while contributing $2\sum_{j=0}^{n-1}(j + 1)(n - j) = \frac{n(n+1)(n+2)}{3}$ from endpoint-interior pairs. Induction by $2$ from $\mathcal{A}(P_2) = \mathcal{A}(P_1) = 0$ yields~(ii).
+\end{proof}
+
+\begin{theorem}[Universal Variational Two-Leaf Peeling Bound (\textsc{VD2})]\label{thm:vd2}
+Let $T = (V, E)$ be a finite tree on $n = |V| \ge 3$ vertices, let $u_0 \ne v_0$ be leaves of $T$ ($\deg_T(u_0) = \deg_T(v_0) = 1$), and set $S = V \setminus \{u_0, v_0\}$. Then $T[S]$ is an isometric subtree of $T$ ($\dist_{T[S]}(x, y) = \dist_T(x, y)$), and for any bijection $e_0 : \mathrm{Fin}(n - 2) \xrightarrow{\sim} S$ sorting $\pi_T|_S$ in nondecreasing order,
+\begin{align*}
+  \mathcal{A}(T) - \mathcal{A}(T[S])
+  &\le |\pi_T(u_0) - \pi_T(v_0)| + \sum_{y \in S}\bigl(|\pi_T(u_0) - \pi_T(y)| + |\pi_T(v_0) - \pi_T(y)|\bigr) \\
+  &\quad + \sum_{j=0}^{n-3} w_{n-2}(j)\bigl(\dist_T(e_0(j), u_0) + \dist_T(e_0(j), v_0)\bigr).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+No simple path in $T$ between vertices of $S$ can pass through a degree-$1$ vertex $u_0$ or $v_0$ internally, so $T[S]$ is connected, acyclic, and isometric in $T$, with $\pi_T(y) - \pi_{T[S]}(y) = \dist_T(y, u_0) + \dist_T(y, v_0)$ for all $y \in S$. Splitting $G(\pi_T)$ across $\{u_0, v_0\} \sqcup S$ and applying Meta-Theorem~\ref{mthm:gini}(ii) to $\pi_T|_S$ and $\pi_{T[S]}$ establishes the bound.
+\end{proof}
+
+\begin{theorem}[Unconditional Resolution on Low-Order Trees and All Star Trees]\label{thm:star-asymmetry}
+For every finite tree $T$ on $n = |V| \le 3$ vertices, $T \cong P_n$ and $\mathcal{A}(T) = \mathcal{A}(P_n)$. For every finite type $V$ and every center $r \in V$, the star tree $S_n = \mathrm{starGraph}\,r$ ($n = |V|$) satisfies $\mathcal{A}(S_n) = (n - 1)(n - 2)$ ($n \ge 2$) and
+\[
+  \mathcal{A}(S_n) \;\le\; \mathcal{A}(P_n), \qquad \text{with equality if and only if } n \le 3.
+\]
+\end{theorem}
+
+\begin{proof}
+When $n \le 3$, every vertex of $T$ has degree $\le n - 1 \le 2$, so tracing a longest simple path yields an isomorphism $T \cong P_n$. On $S_n$ ($n \ge 2$), $\pi_{S_n}(r) = n - 1$ and $\pi_{S_n}(x) = 2n - 3$ for $x \ne r$, giving $\mathcal{A}(S_n) = (n - 1)(n - 2)$. Comparing with Theorem~\ref{thm:path-asymmetry}(ii) for $n = 2m \ge 4$ ($m \ge 2$) and $n = 2m + 1 \ge 5$ ($m \ge 2$) yields strict positivity via $(m - 2)^2 \ge 0$.
+\end{proof}
+
+\begin{remark}[Failure of Classical Tree Surgeries vs.\ Centroid Two-Leaf Peeling]
+Unlike Palacios's symmetric hitting-time index $\mathrm{HT}(T) = (n - 1)W(T) + G(\pi_T)$, pure asymmetry $\mathcal{A}(T) = G(\pi_T)$ defeats classical tree surgeries: on a $20$-vertex caterpillar ($P_{16}$ with spikes $(2,1,1)$ at $(v_1, v_7, v_{14})$), barycentric endpoint grafting of the leaf at $v_7$ strictly decreases $\mathcal{A}$ ($5{,}557.4\overline{6} < 5{,}562$), and on a $37$-vertex spider-broom ($L_1 = L_2 = 15$ plus a stem carrying $5$ leaves), \emph{every} pendant-arm merge strictly decreases $\mathcal{A}$ ($\Delta\mathcal{A} \in \{-596, -16\}$). By contrast, choosing $u_0, v_0$ as $\pi_T$-maximizing leaves in distinct centroid branches in Theorem~\ref{thm:vd2} satisfies $\mathrm{VD}_2(T; u_0, v_0) \le 2\binom{n}{3} - 2$ across all $2{,}275$ non-path trees on $4 \le n \le 13$ vertices and $5{,}125$ adversarial trees up to $n = 80$.
+\end{remark}
+
+\section{Arithmetic Frobenius--Stickelberger Reducibility for OEIS A217785}\label{sec:oeis}
+
+Let $s_n(X) = \sum_{j=0}^n (j + 1) X^j \in \mathbb{Z}[X]$. Conjecture~4 of \textsc{OEIS} A217785 (\texttt{OEIS/217785.lean})~\cite{OEISA217785,DeepMindFC} asserts for $n \ge 1$ that $s_n(X) \bmod p$ is reducible over $\mathbb{F}_p$ for every prime $p$ iff $n = 8k(k + 1)$ for some $k > 0$. We prove the universal modular reducibility direction unconditionally across all primes.
+
+\begin{theorem}[Universal Modular Reducibility at $n = 8k(k + 1)$]\label{thm:oeis}
+For every integer $k \ge 1$, $n = 8k(k + 1)$, and every prime $p$, the reduced polynomial $\bar{s}_n(X) \in \mathbb{F}_p[X]$ is reducible ($\neg\mathrm{Irreducible}\,\bar{s}_n$).
+\end{theorem}
+
+\begin{proof}
+Set $d = 4k(k + 1) \ge 8$, so $n = 2d \ge 16$, $4 \mid n$, and $n + 2 = 2(2k + 1)^2$. Over any commutative ring $R$, induction on $n$ establishes the polynomial identities
+\begin{equation}\label{eq:oeis-id}
+  2 s_n(X) + (X - 1) s_n'(X) = (n + 1)(n + 2) X^n, \qquad 2 s_n(1) = (n + 1)(n + 2), \qquad s_n(0) = 1.
+\end{equation}
+
+\smallskip\noindent\emph{Case 1: $p = 2$.}
+In $\mathbb{F}_2[X]$, odd-indexed coefficients $(2i + 2)$ vanish and even-indexed coefficients $(2i + 1)$ equal $1$, so $\bar{s}_n(X) = \sum_{i=0}^d X^{2i} = \bigl(\sum_{i=0}^d X^i\bigr)^2$ is the square of a polynomial of degree $d \ge 8$, hence reducible.
+
+\smallskip\noindent\emph{Case 2: $p > 2$ and $p \mid (n + 1)(n + 2)$.}
+Since $2 \ne 0$ in $\mathbb{F}_p$,~\eqref{eq:oeis-id} gives $\bar{s}_n(1) = 0$, so $(X - 1) \mid \bar{s}_n(X)$. Because the top two coefficients $n + 1$ and $n$ differ by $1$, they cannot both vanish modulo $p$, so $\deg \bar{s}_n \ge n - 1 \ge 15 \ge 2$ and $\bar{s}_n$ is reducible.
+
+\smallskip\noindent\emph{Case 3: $p > 2$ and $p \nmid (n + 1)(n + 2)$.}
+Suppose for contradiction that $f = \bar{s}_n \in \mathbb{F}_p[X]$ is irreducible; since $n + 1 \not\equiv 0 \pmod{p}$, $\deg f = n$. Let $L = \mathbb{F}_p[X]/(f)$ (\texttt{AdjoinRoot f}), a finite field of order $p^n$, and let $\alpha \in L$ be the canonical root of $f$. Set $b_t \coloneqq \alpha^{p^t}$ ($t \ge 0$), so $b_n = \alpha^{p^n} = \alpha = b_0$. Because $f$ has $\mathbb{F}_p$-coefficients, every $b_t$ is a root of $f$ in $L$; moreover $b_0, \dots, b_{n-1}$ are pairwise distinct (if $b_i = b_j$ for $0 \le i < j < n$, injectivity of Frobenius gives $\alpha^{p^m} = \alpha$ for $m = j - i < n$, fixing all of $L = \mathbb{F}_p(\alpha)$ under $x \mapsto x^{p^m}$ and contradicting $|L| = p^n > p^m$). Hence $f(X) = (n + 1)\prod_{i=0}^{n-1}(X - b_i)$ over $L$.
+
+Define the Vandermonde product $\Delta \coloneqq \prod_{0 \le i < j < n}(b_i - b_j) \in L$. Applying Frobenius $x \mapsto x^p$ shifts indices cyclically ($b_t^p = b_{t+1}$ with $b_n = b_0$): peeling the $j = n - 1$ slice reverses $n - 1$ factors $(b_i - b_0) = -(b_0 - b_i)$, yielding
+\[
+  \Delta^p = (-1)^{n - 1} \Delta = -\Delta
+\]
+because $n = 2d$ is even. Next, induction in blocks of $4$ shows $\prod_{i=0}^{n-1}\prod_{j \ne i}(b_i - b_j) = (-1)^{\binom{n}{2}}\Delta^2 = \Delta^2$ since $4 \mid n$, whence $\prod_{i=0}^{n-1} f'(b_i) = (n + 1)^n \Delta^2$. Evaluating~\eqref{eq:oeis-id} at $X = b_i$ gives $(b_i - 1)f'(b_i) = (n + 1)(n + 2) b_i^n$; taking the product over $0 \le i < n$ and substituting $(n + 1)\prod_i(1 - b_i) = f(1) = \frac{(n+1)(n+2)}{2}$ (with $(-1)^n = 1$) and $(n + 1)\prod_i(-b_i) = f(0) = 1$ yields
+\[
+  (n + 2)(n + 1)^n A^2 = 2 (n + 1)^n (n + 2)^n = (n + 2)(n + 1)^n B^2 \quad \text{in } L,
+\]
+where $A \coloneqq (n + 1)^d \Delta \in L$ and $B \coloneqq 2(2k + 1)(n + 2)^{d - 1} \in \mathbb{F}_p \subseteq L$ (using $(n + 2)\cdot 4(2k + 1)^2 = 2(n + 2)^2$ from $n + 2 = 2(2k + 1)^2$). Cancelling $(n + 2)(n + 1)^n \ne 0$ gives $A^2 = B^2$, so $A = \pm B$. Since $(n + 1)^d, B \in \mathbb{F}_p$, we have $B^p = B$ while $A^p = (n + 1)^d \Delta^p = -A$. Either sign $A = \pm B$ forces $2B = 0$ in $L$, contradicting $2 \ne 0$ and $(n + 2)B^2 = 2(n + 2)^n \ne 0$.
+\end{proof}
+
+\section{Lean 4 Formalization Architecture and Axiom Audit}\label{sec:lean}
+
+The package \texttt{LHDExtremalGraphs} (\texttt{v2.0.0}, Lean~\texttt{v4.36.0}, Mathlib4 \texttt{fc4f59e5}) comprises ten library modules, a Mathlib-only specification \texttt{Challenge.lean}, a verified solution module \texttt{Solution\allowbreak .lean} (\texttt{comparator\allowbreak .json}), and an axiom audit \texttt{AxiomAudit.lean}. Table~\ref{tab:lean-map} maps all $26$ \texttt{Challenge.lean} declarations to Sections~\ref{sec:meta}--\ref{sec:oeis}.
 
 \begin{table}[htbp]
 \centering
-\caption{Correspondence between paper theorems and Lean~4 declarations (all \texttt{.variants.*} aliases are exported in \texttt{LHDExtremalGraphs/Challenge.lean}).}\label{tab:lean-map}
-\footnotesize
+\caption{Complete correspondence between paper theorems, core proof modules, and the $26$ verified declarations in \texttt{Challenge.lean} / \texttt{Solution.lean} (with shorthand \texttt{conjecture40\_*} suffixes in Section~5).}\label{tab:lean-map}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Paper Result & Core / Export Module & Lean~4 Declaration \\
+Paper Result & Core Module & \texttt{LHDExtremalChallenge} Declaration \\
 \midrule
-Definition~\ref{def:invariants} & \texttt{Defs.lean} & \texttt{path}, \texttt{l}, \texttt{distEven}, \texttt{secondSmallestDegree}, \texttt{sizeRamsey} \\
-Theorem~\ref{thm:wow133-hasc4} & \texttt{WOW133} / \texttt{Challenge} & \texttt{conjecture133.variants.hasC4} \\
-Theorem~\ref{thm:wow133-sos} & \texttt{WOW133} / \texttt{Challenge} & \texttt{conjecture133.variants.c4Free\_sos\_bound} \\
-Theorem~\ref{thm:wow133-rad1} & \texttt{WOW133} / \texttt{Challenge} & \texttt{conjecture133.variants.radius\_le\_one} \\
-Theorem~\ref{thm:wow133-tree} & \texttt{WOW133} / \texttt{Challenge} & \texttt{conjecture133.variants.isTree} \\
-Theorem~\ref{thm:ore} & \texttt{WOW189} / \texttt{Challenge} & \texttt{conjecture189.variants.ore\_traceable} \\
-Theorem~\ref{thm:wow189-diam2} & \texttt{WOW189} / \texttt{Challenge} & \texttt{conjecture189.variants.ediam\_le\_two} \\
-Theorem~\ref{thm:wow189-bip} & \texttt{WOW189} / \texttt{Challenge} & \texttt{conjecture189.variants.isBipartite}, \texttt{.isTree} \\
-Theorem~\ref{thm:wow189-c7} & \texttt{WOW189} / \texttt{Challenge} & \texttt{conjecture189.variants.blowup\_C7\_obstruction} \\
-Theorem~\ref{thm:erdos561} & \texttt{Erdos561} / \texttt{Challenge} & \texttt{Erdos561.erdos\_561.variants.upper} \\
+Meta-Theorem~\ref{mthm:primal} & \texttt{LHDMetaTheory} & \texttt{lhd\_meta\_primal\_transfer} \\
+Meta-Theorem~\ref{mthm:sos} & \texttt{LHDMetaTheory} & \texttt{lhd\_meta\_dual\_fiber\_packing\_sos\_iff} \\
+Meta-Theorem~\ref{mthm:gini} & \texttt{LHDMetaTheory} & \texttt{lhd\_meta\_variational\_gini\_peeling} \\
+Theorem~\ref{thm:wow133-hasc4} & \texttt{WOW133} & \texttt{conjecture133\_hasC4} \\
+Theorem~\ref{thm:wow133-sos} & \texttt{WOW133} & \texttt{c4Free\_averageIndepNeighbors\_sos\_bound} \\
+Theorem~\ref{thm:wow133-rad1} & \texttt{WOW133} & \texttt{conjecture133\_of\_radius\_le\_one} \\
+Theorem~\ref{thm:wow133-tree} & \texttt{WOW133} & \texttt{conjecture133\_of\_isTree} \\
+Theorem~\ref{thm:ore} & \texttt{WOW189} & \texttt{ore\_traceable} \\
+Theorem~\ref{thm:wow189-diam2} & \texttt{WOW189} & \texttt{conjecture189\_of\_ediam\_le\_two} \\
+Theorem~\ref{thm:wow189-bip} & \texttt{WOW189} & \texttt{conjecture189\_of\_isBipartite}, \texttt{conjecture189\_of\_isTree} \\
+Theorem~\ref{thm:wow189-c7} & \texttt{WOW189} & \texttt{conjecture189\_dirac\_ore\_obstruction} \\
+Theorem~\ref{thm:wow40}(a) & \texttt{WOW40} & \texttt{conjecture40\_of\_pathCoverNumber\_le\_one}, \texttt{\_of\_isHamiltonian} \\
+Theorem~\ref{thm:wow40}(b) & \texttt{WOW40} & \texttt{conjecture40\_of\_isTree}, \texttt{conjecture40\_of\_unicyclic} \\
+Theorem~\ref{thm:wow40}(c) & \texttt{WOW40} & \texttt{conjecture40\_of\_bipartite\_pathCover\_le\_diff}, \texttt{\_completeBipartite} \\
+Theorem~\ref{thm:erdos561} & \texttt{Erdos561} & \texttt{erdos\_561\_upper} \\
+Theorem~\ref{thm:erdos719-two} & \texttt{Erdos719} & \texttt{erdos\_719\_two} \\
+Theorem~\ref{thm:erdos719-codim} & \texttt{Erdos719} & \texttt{erdos\_719\_codim\_le\_two} \\
+Theorem~\ref{thm:tree-gini} & \texttt{TreeAsymmetry} & \texttt{tree\_hittingTimeAsymmetry\_eq\_transmissionGini} \\
+Theorem~\ref{thm:path-asymmetry} & \texttt{TreeAsymmetry} & \texttt{pathGraph\_hittingTimeAsymmetry\_closed\_forms} \\
+Theorem~\ref{thm:vd2} & \texttt{TreeAsymmetry} & \texttt{tree\_variational\_two\_leaf\_peeling\_le} \\
+Theorem~\ref{thm:star-asymmetry} & \texttt{TreeAsymmetry} & \texttt{starGraph\_hittingTimeAsymmetry\_le\_pathGraph\_iff} \\
+Theorem~\ref{thm:oeis} & \texttt{OEIS217785} & \texttt{oeis\_a217785\_conjecture\_4\_if\_dir} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Running \texttt{lake env lean AxiomAudit.lean} verifies that every theorem in Table~\ref{tab:lean-map} and root \texttt{Solution.lean} depends exclusively on the standard logical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), and zero user-declared axioms.
+Running \texttt{lake env lean -DwarningAsError=true AxiomAudit.lean} verifies across all $64$ audited declarations ($38$ library theorems plus all $26$ \texttt{Solution.lean} exports) that every proof depends strictly on a subset of \texttt{[propext, Classical.choice, Quot.sound]}, with \texttt{0 sorryAx}, \texttt{0 Lean.ofReduceBool} (\texttt{native\_decide}), and \texttt{0} custom axioms.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{Bollobas1976}
+B.~Bollob\'as,
+\emph{On complete subgraphs of different orders},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{79} (1976), no.~1, 19--24.
 
 \bibitem{BEFRS1978}
 S.~A. Burr, P.~Erd\H{o}s, R.~J. Faudree, C.~C. Rousseau, and R.~H. Schelp,
 \emph{Ramsey-minimal graphs for multiple copies},
- Nederl.\ Akad.\ Wetensch.\ Indag.\ Math.\ \textbf{40} (Proc.\ Ser.\ A \textbf{81}) (1978), no.~2, 187--195.
+Nederl.\ Akad.\ Wetensch.\ Indag.\ Math.\ \textbf{40} (Proc.\ Ser.\ A \textbf{81}) (1978), no.~2, 187--195.
+
+\bibitem{ChenQUARTZ2026}
+Y.~Chen,
+\emph{Lax-Homomorphic Duality and Quotient-Anchored Latent-Space Compilation for Sparse Finite Algebras and Spectral Conjectures},
+Technical Monograph, 2026.
 
 \bibitem{DeLaVinaWOWII}
 E.~DeLaVina,
 \emph{Written on the Wall II: Conjectures of Graffiti.pc},
-University of Houston--Downtown, available at \url{http://cms.dt.uh.edu/faculty/delavinae/research/wowII/}.
+University of Houston--Downtown, \url{http://cms.dt.uh.edu/faculty/delavinae/research/wowII/}.
+
+\bibitem{EGP1966}
+P.~Erd\H{o}s, A.~W. Goodman, and L.~P\'osa,
+\emph{The representation of a graph by set intersections},
+Canad.\ J.\ Math.\ \textbf{18} (1966), 106--112.
 
 \bibitem{DeepMindFC}
 The Formal Conjectures Authors,
@@ -358,7 +517,22 @@ GitHub repository, \url{https://github.com/google-deepmind/formal-conjectures}, 
 \bibitem{MouraUllrich2021}
 L.~de~Moura and S.~Ullrich,
 \emph{The Lean 4 theorem prover and programming language},
-in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science, vol.~12699, Springer, 2021, pp.~625--635.
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput.\ Sci., vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{OEISA217785}
+OEIS Foundation Inc.,
+\emph{The On-Line Encyclopedia of Integer Sequences, Sequence A217785},
+\url{https://oeis.org/A217785}.
+
+\bibitem{Ore1961}
+O.~Ore,
+\emph{Arc coverings of graphs},
+Ann.\ Mat.\ Pura Appl.\ (4) \textbf{55} (1961), 315--321.
+
+\bibitem{TPP2026}
+Y.~Tamura, J.~L. Palacios, and A.~Petojevi\'c,
+\emph{Asymmetry of random walk hitting times on graphs},
+preprint, \texttt{arXiv:2610.05663}, October 2026.
 
 \end{thebibliography}
 
