@@ -1,40 +1,47 @@
-# LHD Extremal Graphs — Lean 4 Formalization (Wave 1)
+# Lax-Homomorphic Duality (`LHD`) — Unified Lean 4 Formalization (`v2.0.0`)
 
-Machine-checked Lean 4 (`v4.36.0` + Mathlib4 `fc4f59e5`) formalization of **Lax-Homomorphic Duality (`LHD`)** extremal graph bounds, structural resolutions, and tight boundary constructions for three open conjecture families in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures):
+Machine-checked Lean 4 (`v4.36.0` + Mathlib4 `fc4f59e5`) formalization establishing **Lax-Homomorphic Duality (`LHD`)** as a unified mathematical discovery and certification framework across **seven pillars** (**26** `Challenge.lean` / `Solution.lean` theorems, **`0 sorry`**, **`0` custom axioms**, **`0 native_decide`**), spanning six open benchmark families in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) and Tamura–Palacios–Petojević's Markov hitting-time asymmetry problem (`arXiv:2610.05663`):
 
-1. **Written on the Wall II — Conjecture 133** (`FormalConjectures/WrittenOnTheWallII/GraphConjecture133.lean`):
-   $$\operatorname{rad}(G) + l(G)^{c_{C_4}(G)} \le \operatorname{path}(G).$$
-   - `conjecture133.variants.hasC4` (`LHDExtremalChallenge.conjecture133_hasC4`): Universal resolution for all nontrivial connected graphs containing a 4-cycle via zero-chord geodesic induced paths.
-   - `conjecture133.variants.c4Free_sos_bound` (`LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound`): Exact rank-1 `LDL^T` Cauchy–Lagrange Sum-of-Squares inequality $n \, l(G)(l(G) - 1) \le n(n - 1) - 2 |E(G)|$ for all $C_4$-free graphs, tight on $K_2, K_3, C_5$ and the Petersen graph (while $C_6$ is tight for Conjecture 133 itself).
-   - `conjecture133.variants.radius_le_one` (`LHDExtremalChallenge.conjecture133_of_radius_le_one`): Universal resolution for all nontrivial connected graphs of radius $\le 1$.
-   - `conjecture133.variants.isTree` (`LHDExtremalChallenge.conjecture133_of_isTree`): Universal resolution for all nontrivial finite trees via diametral midpoint eccentricity.
+## Seven Formalized Pillars
 
-2. **Written on the Wall II — Conjecture 189** (`FormalConjectures/WrittenOnTheWallII/GraphConjecture189.lean`):
-   $$\max_{v \in V(G)} \operatorname{dist}_{\mathrm{even}}(v) \le 1 + \sigma(G) \implies G \text{ has a Hamiltonian path}.$$
-   - `conjecture189.variants.ore_traceable` (`LHDExtremalChallenge.ore_traceable`): Complete Lean 4 formalization of Ore's Hamiltonian Path Theorem via Pósa suffix-reversal and cycle rotation.
-   - `conjecture189.variants.ediam_le_two` (`LHDExtremalChallenge.conjecture189_of_ediam_le_two`): Universal resolution for all nontrivial connected graphs of diameter $\le 2$.
-   - `conjecture189.variants.isBipartite` & `conjecture189.variants.isTree` (`LHDExtremalChallenge.conjecture189_of_isBipartite`, `conjecture189_of_isTree`): Universal resolution for all nontrivial connected bipartite graphs (and trees) via parity rigidity and bipartite Pósa rotation.
-   - `conjecture189.variants.blowup_C7_obstruction` & `conjecture189.variants.dirac_ore_obstruction` (`LHDExtremalChallenge.conjecture189_dirac_ore_obstruction`): Infinite $(3t - 1)$-regular tight boundary family $C_7[K_t]$ ($t \ge 1$) satisfying $\max_v \operatorname{dist}_{\mathrm{even}}(v) = 2t + 1 \le 1 + \sigma$ with unbounded vertex excess $|V| - 2\sigma = t + 2 \to \infty$ over the Dirac/Ore threshold.
+0. **Domain-Independent `LHD` Meta-Theorems I–III** (`LHDExtremalGraphs/LHDMetaTheory.lean`):
+   - **Meta-Theorem I (`lhd_meta_primal_transfer`, `rigidity_lattice_uniqueness`)**: Primal quotient crystallization and lattice uniqueness under rigidity ratio $R = 2\varepsilon / \Delta < 1$.
+   - **Meta-Theorem II (`lhd_meta_dual_fiber_packing_sos_iff`)**: Universal rank-1 Cauchy–Lagrange `LDL^T` fiber-packing Sum-of-Squares bound $|V| \bar{s}(\bar{s} - 1) \le |\Omega|$ with **exact `iff` Steiner equality locus**.
+   - **Meta-Theorem III (`lhd_meta_variational_gini_peeling`)**: Universal `max`-free variational order-statistic Gini peeling bound.
 
-3. **Erdős Problem 561 — Size Ramsey of Star Forests** (`FormalConjectures/ErdosProblems/561.lean`, Burr–Erdős–Faudree–Rousseau–Schelp 1978):
-   - `erdos_561.variants.upper` (`LHDExtremalChallenge.erdos_561_upper`): Constructive primal host-graph upper bound
-     $$\hat{r}\!\left(\bigsqcup_{i < s} K_{1, n_i}, \bigsqcup_{j < t} K_{1, m_j}\right) \le \sum_{k=2}^{s+t} \max_{(i+1)+(j+1)=k} (n_i + m_j - 1)$$
-     via explicit star-forest witness $H = \bigsqcup_{k=2}^{s+t} K_{1, l_k}$ and prefix pigeonhole matching.
+1. **Written on the Wall II — Conjecture 133** (`LHDExtremalGraphs/WOW133.lean`, `GraphConjecture133.lean`):
+   - `conjecture133_hasC4`, `c4Free_averageIndepNeighbors_sos_bound`, `conjecture133_of_radius_le_one`, `conjecture133_of_isTree`.
+
+2. **Written on the Wall II — Conjecture 189** (`LHDExtremalGraphs/WOW189.lean`, `GraphConjecture189.lean`):
+   - `ore_traceable`, `conjecture189_of_ediam_le_two`, `conjecture189_of_isBipartite`, `conjecture189_of_isTree`, and the infinite $(3t-1)$-regular boundary obstruction family $C_7[K_t]$ (`conjecture189_dirac_ore_obstruction`).
+
+3. **Written on the Wall II — Conjecture 40** (`LHDExtremalGraphs/WOW40.lean`, `GraphConjecture40.lean`):
+   - Universal star-forest deficiency bound $b(G) + 2 \le 2 f(G)$ (`b_add_two_le_two_mul_largestInducedForestSize`), leaf-peeling reduction, and unconditional resolutions for traceable graphs (`conjecture40_of_pathCoverNumber_le_one`), Hamiltonian graphs (`conjecture40_of_isHamiltonian`), trees (`conjecture40_of_isTree`), unicyclic graphs $|E| \le |V|$ (`conjecture40_of_unicyclic`), bounded-path-cover bipartite graphs (`conjecture40_of_bipartite_pathCover_le_diff`), and all complete bipartite graphs $K_{m,n}$ (`conjecture40_completeBipartite`).
+
+4. **Erdős Problem 561 & Erdős Problem 719** (`LHDExtremalGraphs/Erdos561.lean`, `LHDExtremalGraphs/Erdos719.lean`):
+   - `erdos_561_upper`: Constructive anti-diagonal star-forest size Ramsey upper bound.
+   - `erdos_719_two` & `erdos_719_codim_le_two`: Unconditional resolutions of Erdős Problem 719 at $r = 2$ (Erdős–Goodman–Pósa 1966 / Bollobás 1976 via $\min_v (d(v) - \nu(H[N(v)])) \le \lfloor n/2 \rfloor$) and for all $r \ge 2, n \le r + 2$.
+
+5. **Tree Hitting-Time Asymmetry (`arXiv:2610.05663`, Section 6)** (`LHDExtremalGraphs/TreeAsymmetry.lean`):
+   - `tree_hittingTimeAsymmetry_eq_transmissionGini`: First-principles Markov harmonic proof of $\mathcal{A}(T) = G(\pi_T)$.
+   - `pathGraph_hittingTimeAsymmetry_closed_forms`: Exact two-leaf peeling step $\mathcal{A}(P_{n+2}) - \mathcal{A}(P_n) = \frac{n(n+1)(n+2)}{3}$ and quartic closed forms for $\mathcal{A}(P_{2m})$ and $\mathcal{A}(P_{2m+1})$.
+   - `tree_variational_two_leaf_peeling_le` & `starGraph_hittingTimeAsymmetry_le_pathGraph_iff`: Universal `VD2` variational two-leaf peeling inequality and unconditional star-vs-path resolution $\mathcal{A}(S_n) \le \mathcal{A}(P_n)$ (`=` iff $n \le 3$).
+
+6. **OEIS A217785 Arithmetic Polynomial Reducibility (`conjecture_4`)** (`LHDExtremalGraphs/OEIS217785.lean`, `OEIS/217785.lean`):
+   - `oeis_a217785_conjecture_4_if_dir`: Unconditional Frobenius–Stickelberger proof that $s_n(x) = \sum_{j=0}^n (j+1) x^j$ is reducible modulo every prime $p$ whenever $n = 8 k (k + 1)$ ($k > 0$).
 
 ## Palomar Registry Surface & Axiom Hygiene
 
 - `Challenge.lean`: Standalone challenge specification importing **only** Mathlib4 modules.
-- `Solution.lean` & `comparator.json`: Verified `0 sorry` solution module discharging all 10 declarations in `Challenge.lean` under `["propext", "Quot.sound", "Classical.choice"]`.
+- `Solution.lean` & `comparator.json`: Verified `0 sorry` solution module discharging all 26 declarations in `Challenge.lean` under `["propext", "Quot.sound", "Classical.choice"]`.
 - `formalization.yaml`: Formalization metadata (`v0.4`).
 
-All theorems compile with **`0 sorry`**, **`0` custom axioms**, and **`0 native_decide`**:
-
 ```bash
-lake build
-lake env lean AxiomAudit.lean
+lake --wfail build LHDExtremalGraphs Challenge Solution
+lake env lean -DwarningAsError=true AxiomAudit.lean
 ```
 
-Companion manuscript: [`paper/main.pdf`](paper/main.pdf) (`paper/main.tex`).
+Flagship manuscript: [`paper/main.pdf`](paper/main.pdf) (`paper/main.tex`).
 
 ## License
 

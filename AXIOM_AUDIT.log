@@ -1,3 +1,9 @@
+'LHDMetaTheory.rigidity_primal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDMetaTheory.rigidity_lattice_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDMetaTheory.dual_rank1_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDMetaTheory.dual_fiber_packing_sos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDMetaTheory.gini_monotone_eq_linear_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDMetaTheory.variational_gini_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WrittenOnTheWallII.GraphConjecture133.conjecture133.variants.hasC4' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -28,7 +34,53 @@
 'WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.dirac_ore_obstruction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.pathCoverNumber_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.isHamiltonian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.completeGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.cycleGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.isTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.unicyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.of_indep_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.bipartite_of_pathCover_le_diff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WrittenOnTheWallII.GraphConjecture40.conjecture40.variants.completeBipartite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Erdos561.erdos_561.variants.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos719.quarter_sq_le_cliqueExtremalNumber_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos719.erdos_719.variants.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos719.erdos_719.variants.codim_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAsymmetry.hittingTimeAsymmetry_tree_eq_transmissionGini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAsymmetry.hittingTimeAsymmetry_pathGraph_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAsymmetry.hittingTimeAsymmetry_pathGraph_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAsymmetry.hittingTimeAsymmetry_pathGraph_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAsymmetry.variational_two_leaf_peeling_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAsymmetry.hittingTimeAsymmetry_eq_pathGraph_of_card_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TreeAsymmetry.hittingTimeAsymmetry_starGraph_lt_pathGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAsymmetry.hittingTimeAsymmetry_starGraph_le_pathGraph_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OeisA217785.conjecture_4.variants.if_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.lhd_meta_primal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.lhd_meta_dual_fiber_packing_sos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.lhd_meta_variational_gini_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LHDExtremalChallenge.conjecture133_hasC4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LHDExtremalChallenge.conjecture133_of_radius_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,3 +91,24 @@
 'LHDExtremalChallenge.conjecture189_of_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LHDExtremalChallenge.conjecture189_dirac_ore_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LHDExtremalChallenge.erdos_561_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture40_of_pathCoverNumber_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture40_of_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture40_of_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture40_of_unicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture40_of_bipartite_pathCover_le_diff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LHDExtremalChallenge.conjecture40_completeBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.erdos_719_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.erdos_719_codim_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.tree_hittingTimeAsymmetry_eq_transmissionGini' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LHDExtremalChallenge.pathGraph_hittingTimeAsymmetry_closed_forms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LHDExtremalChallenge.tree_variational_two_leaf_peeling_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.starGraph_hittingTimeAsymmetry_le_pathGraph_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LHDExtremalChallenge.oeis_a217785_conjecture_4_if_dir' depends on axioms: [propext, Classical.choice, Quot.sound]

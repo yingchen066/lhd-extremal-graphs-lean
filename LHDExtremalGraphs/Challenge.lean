@@ -5,16 +5,25 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LHDExtremalGraphs.Defs
+public import LHDExtremalGraphs.LHDMetaTheory
 public import LHDExtremalGraphs.WOW133
 public import LHDExtremalGraphs.WOW189
+public import LHDExtremalGraphs.WOW40
 public import LHDExtremalGraphs.Erdos561
+public import LHDExtremalGraphs.Erdos719
+public import LHDExtremalGraphs.TreeAsymmetry
+public import LHDExtremalGraphs.OEIS217785
 
 /-!
-# Verbatim Challenge Variant Alignment (`google-deepmind/formal-conjectures`)
+# Verbatim Challenge Variant Alignment (`google-deepmind/formal-conjectures` & `arXiv:2610.05663`)
 
-This module re-exports all main machine-checked theorems in the exact namespaces and
-signatures matching `google-deepmind/formal-conjectures` (`9870f42b`):
+This module re-exports and aggregates all main machine-checked theorems in the exact namespaces
+and signatures matching `google-deepmind/formal-conjectures` (`9870f42b`) and `arXiv:2610.05663`:
 
+0. **`LHDMetaTheory` (Domain-Independent LHD Meta-Theorems I–III)**:
+   - `rigidity_primal_transfer`, `rigidity_primal_lower_bound`, `rigidity_lattice_uniqueness`
+   - `dual_rank1_sos_identity`, `dual_fiber_packing_sos_iff`
+   - `gini_monotone_eq_linear_weights`, `gini_perm_le_monotone`, `variational_gini_diff_le`
 1. **`WrittenOnTheWallII.GraphConjecture133`**:
    - `conjecture133.variants.hasC4`
    - `conjecture133.variants.c4Free_sos_bound`
@@ -27,8 +36,30 @@ signatures matching `google-deepmind/formal-conjectures` (`9870f42b`):
    - `conjecture189.variants.isTree`
    - `conjecture189.variants.blowup_C7_obstruction`
    - `conjecture189.variants.dirac_ore_obstruction`
-3. **`Erdos561`**:
-   - `erdos_561.variants.upper`
+3. **`WrittenOnTheWallII.GraphConjecture40`**:
+   - `conjecture40.variants.pathCoverNumber_le_one`
+   - `conjecture40.variants.isHamiltonian`
+   - `conjecture40.variants.completeGraph`
+   - `conjecture40.variants.cycleGraph`
+   - `conjecture40.variants.isTree`
+   - `conjecture40.variants.unicyclic`
+   - `conjecture40.variants.of_indep_bound`
+   - `conjecture40.variants.bipartite_of_pathCover_le_diff`
+   - `conjecture40.variants.completeBipartite`
+4. **`Erdos561` & `Erdos719`**:
+   - `Erdos561.erdos_561.variants.upper`
+   - `Erdos719.erdos_719.variants.two`
+   - `Erdos719.erdos_719.variants.codim_le_two`
+5. **`TreeAsymmetry` (`arXiv:2610.05663`, Section 6)**:
+   - `hittingTimeAsymmetry_tree_eq_transmissionGini`
+   - `hittingTimeAsymmetry_pathGraph_add_two`, `hittingTimeAsymmetry_pathGraph_even`,
+     `hittingTimeAsymmetry_pathGraph_odd`
+   - `variational_two_leaf_peeling_le`
+   - `hittingTimeAsymmetry_eq_pathGraph_of_card_le_three`,
+     `hittingTimeAsymmetry_starGraph_lt_pathGraph`,
+     `hittingTimeAsymmetry_starGraph_le_pathGraph_iff`
+6. **`OeisA217785`**:
+   - `conjecture_4.variants.if_dir`
 -/
 
 @[expose] public section
