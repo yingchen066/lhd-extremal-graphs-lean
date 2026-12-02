@@ -2,7 +2,9 @@
 Copyright 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import LHDExtremalGraphs.Defs
+module
+
+public import LHDExtremalGraphs.Defs
 
 /-!
 # Pillar 3: Constructive Primal Witness Upper Bound for Erdős Problem 561
@@ -13,6 +15,8 @@ for vertex-disjoint star forests $F_1 = \bigsqcup_{i < s} K_{1, n_i}$ and
 $F_2 = \bigsqcup_{j < t} K_{1, m_j}$ with antitone positive leaf counts,
 $$\hat{r}(F_1, F_2) \le \sum_{k=2}^{s+t} \max_{(i+1)+(j+1)=k} (n_i + m_j - 1).$$
 -/
+
+@[expose] public section
 
 namespace Erdos561
 

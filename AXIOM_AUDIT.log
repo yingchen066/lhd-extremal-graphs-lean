@@ -25,4 +25,17 @@
 'WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.blowup_C7_obstruction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.dirac_ore_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Erdos561.erdos_561.variants.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture133_hasC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture133_of_radius_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture133_of_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.ore_traceable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture189_of_ediam_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture189_of_isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture189_of_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.conjecture189_dirac_ore_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LHDExtremalChallenge.erdos_561_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

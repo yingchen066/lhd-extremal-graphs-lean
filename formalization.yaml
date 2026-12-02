@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lax-Homomorphic Duality for Extremal Graph Conjectures: Exact SOS Certificates, Traceability Regimes, and Star-Forest Size Ramsey Bounds"
+  description: >-
+    Complete Lean 4 (v4.36.0) + Mathlib formalization resolving open structural
+    regimes, sharp Sum-of-Squares extremal bounds, tight boundary constructions,
+    and constructive Ramsey upper bounds across three open conjecture families in
+    Google DeepMind's formal-conjectures benchmark (Written on the Wall II
+    Conjecture 133, Written on the Wall II Conjecture 189, and Erdos Problem 561).
+    Without sorry, native_decide, or custom axioms, we establish:
+    (1) universal geodesic resolution of the C4-containing branch of WOWII
+    Conjecture 133 (rad(G) + 1 <= path(G)) for all connected graphs;
+    (2) a sharp rank-1 Cauchy-Lagrange LDL^T Sum-of-Squares inequality
+    n * l(G) * (l(G) - 1) <= n * (n - 1) - 2 * |E(G)| for all C4-free graphs;
+    (3) universal resolution of WOWII Conjecture 133 for all connected graphs of
+    radius <= 1 and all finite trees;
+    (4) Ore's traceability theorem and universal resolution of WOWII Conjecture
+    189 for all connected graphs of diameter <= 2, all connected bipartite graphs,
+    and all finite trees;
+    (5) an infinite regular family C7[Kt] on 7t vertices satisfying WOWII
+    Conjecture 189's hypothesis max_v dist_even(v) <= 1 + sigma(G) while
+    violating the classical Dirac/Ore threshold by unbounded excess |V| - 2*sigma
+    = t + 2 -> infinity; and
+    (6) the universal constructive anti-diagonal upper bound for Erdos Problem
+    561 on two-color size Ramsey numbers of arbitrary pairs of star forests.
+  authors:
+    - name: "Ying Chen"
+      orcid: "0009-0006-1483-7524"
+      github: "yingchen066"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Ying Chen"
+      orcid: "0009-0006-1483-7524"
+      github: "yingchen066"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C45", "05C55", "05C12", "05C38", "68V20"]
+
+sources:
+  - title: "Lax-Homomorphic Duality for Extremal Graph Conjectures: Machine-Checked SOS Certificates, Traceability Regimes, and Star-Forest Size Ramsey Bounds"
+    authors:
+      - "Ying Chen"
+    id: "https://github.com/yingchen066/lhd-extremal-graphs-lean"
+    type: "original-proof"
+    location: "Companion manuscript paper/main.pdf in yingchen066/lhd-extremal-graphs-lean (December 2026)"
+    relationship: "other"
+    note: >-
+      Applies Lax-Homomorphic Duality (primal witness search + dual rank-1 LDL^T
+      Sum-of-Squares certificates + boundary family distillation) to prove ten
+      machine-checked theorems across WOWII Conjecture 133, WOWII Conjecture 189,
+      and Erdos Problem 561.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/"
+    type: "other"
+    location: "University of Houston-Downtown, Conjectures 133 and 189"
+    relationship: "background"
+    note: "Poses Conjecture 133 on path(G) vs rad(G) + l(G)^{cC4} and Conjecture 189 on Hamiltonian paths from max dist_even(v) <= 1 + sigma(G)."
+  - title: "Arc coverings of graphs"
+    authors:
+      - "Oystein Ore"
+    id: "https://doi.org/10.1007/BF02412090"
+    type: "paper"
+    location: "Annali di Matematica Pura ed Applicata 55 (1961), 315-321"
+    relationship: "background"
+    note: "Classical degree-sum sufficient condition for Hamiltonian paths (traceability) in finite graphs."
+  - title: "Ramsey-minimal graphs for multiple copies"
+    authors:
+      - "Stefan A. Burr"
+      - "Paul Erdős"
+      - "Ralph J. Faudree"
+      - "Cecil C. Rousseau"
+      - "Richard H. Schelp"
+    id: "https://www.erdosproblems.com/561"
+    type: "paper"
+    location: "Nederl. Akad. Wetensch. Indag. Math. 40 (Proc. Ser. A 81) (1978), 187-195"
+    relationship: "background"
+    note: "Poses Erdos Problem 561 on exact two-color size Ramsey numbers of unions of stars."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "adapts"
+    note: >-
+      The ten graph invariant definitions in Challenge.lean and Defs.lean (and
+      helper lemma length_le_path_of_isInducedPath in Defs.lean) are adapted
+      verbatim from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/
+      (Apache-2.0) to ensure exact statement alignment with
+      WrittenOnTheWallII/GraphConjecture133.lean,
+      WrittenOnTheWallII/GraphConjecture189.lean, and ErdosProblems/561.lean.
+
+status:
+  scope: >-
+    Complete formalization without sorry, native_decide, or custom axioms of all
+    ten theorems in Challenge.lean covering WOWII Conjecture 133 (hasC4 branch,
+    sharp C4-free SOS bound, radius <= 1, and trees), WOWII Conjecture 189 (Ore
+    traceability, diameter <= 2, bipartite graphs, trees, and infinite C7[Kt]
+    Dirac/Ore obstruction family), and Erdos Problem 561 (universal constructive
+    star-forest size Ramsey upper bound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-3.1-pro"]
+      framework: "Antigravity + Lean 4.36.0 + Mathlib + NVIDIA H20 LHD Pipeline"
+      tool_setup: >-
+        Lax-Homomorphic Duality primal-dual discovery on NVIDIA H20 GPU coupled
+        with Lean 4 formalization under author direction, verified against
+        Lean's kernel, Comparator, and NanoDa.
+      cost:
+        wall_time: "single-day mathematical discovery, Lean v4.36.0 formalization, and verification"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon macOS workstation + NVIDIA H20 (48 GB) GPU"
+      prompting_notes: "Primal witness search, dual LDL^T SOS distillation, and formal tactic engineering."
+  spend_usd: "subscription-based"
+  notes: >-
+    All theorem statements, definitions, and proof modules were reviewed by the
+    author and checked by Lean 4's kernel and Comparator without sorry or
+    Lean.ofReduceBool.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Ying Chen"
+  notes: >-
+    All graph invariant definitions in Challenge.lean match
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/ character-for-character,
+    and all exported theorems pass mechanical axiom auditing with zero custom axioms.
+
+alignment:
+  namespace: "LHDExtremalChallenge"
+  statements:
+    - source: "Theorem 3.1 (WOWII Conjecture 133, hasC4 branch)"
+      lean: "LHDExtremalChallenge.conjecture133_hasC4"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures.WrittenOnTheWallII.GraphConjecture133 under hasC4."
+    - source: "Theorem 3.3 (Sharp rank-1 SOS bound for C4-free graphs)"
+      lean: "LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves n * l(G) * (l(G) - 1) <= n * (n - 1) - 2 * |E(G)| for all C4-free graphs."
+    - source: "Corollary 3.5 (WOWII Conjecture 133 for radius <= 1)"
+      lean: "LHDExtremalChallenge.conjecture133_of_radius_le_one"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to WOWII Conjecture 133 when rad(G) <= 1."
+    - source: "Corollary 3.5 (WOWII Conjecture 133 for trees)"
+      lean: "LHDExtremalChallenge.conjecture133_of_isTree"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to WOWII Conjecture 133 for all finite trees."
+    - source: "Theorem 4.1 (Ore traceability theorem)"
+      lean: "LHDExtremalChallenge.ore_traceable"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves Hamiltonian path existence when deg(u) + deg(v) >= |V| - 1 for distinct non-adjacent u, v."
+    - source: "Theorem 4.2 (WOWII Conjecture 189 for diameter <= 2)"
+      lean: "LHDExtremalChallenge.conjecture189_of_ediam_le_two"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to WOWII Conjecture 189 when ediam(G) <= 2."
+    - source: "Theorem 4.3 (WOWII Conjecture 189 for connected bipartite graphs)"
+      lean: "LHDExtremalChallenge.conjecture189_of_isBipartite"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to WOWII Conjecture 189 for all connected bipartite graphs."
+    - source: "Corollary 4.4 (WOWII Conjecture 189 for trees)"
+      lean: "LHDExtremalChallenge.conjecture189_of_isTree"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to WOWII Conjecture 189 for all finite trees."
+    - source: "Theorem 4.5 (Infinite tight boundary family C7[Kt] exceeding Dirac/Ore)"
+      lean: "LHDExtremalChallenge.conjecture189_dirac_ore_obstruction"
+      module: "Challenge"
+      status: "proved"
+      note: "Constructs (3t-1)-regular connected graphs on 7t vertices satisfying Conjecture 189's hypothesis with |V| = 2*sigma + (t + 2)."
+    - source: "Theorem 5.1 (Erdos Problem 561 constructive size Ramsey upper bound)"
+      lean: "LHDExtremalChallenge.erdos_561_upper"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves the universal upper bound <= of FormalConjectures.Erdos561.erdos_561."
+
+acknowledgements: "Built atop Mathlib4 by the mathlib Community and aligned with Google DeepMind's formal-conjectures."

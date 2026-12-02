@@ -2,10 +2,12 @@
 Copyright 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import LHDExtremalGraphs.Defs
-import LHDExtremalGraphs.WOW133
-import LHDExtremalGraphs.WOW189
-import LHDExtremalGraphs.Erdos561
+module
+
+public import LHDExtremalGraphs.Defs
+public import LHDExtremalGraphs.WOW133
+public import LHDExtremalGraphs.WOW189
+public import LHDExtremalGraphs.Erdos561
 
 /-!
 # Verbatim Challenge Variant Alignment (`google-deepmind/formal-conjectures`)
@@ -24,9 +26,12 @@ signatures matching `google-deepmind/formal-conjectures` (`9870f42b`):
    - `conjecture189.variants.isBipartite`
    - `conjecture189.variants.isTree`
    - `conjecture189.variants.blowup_C7_obstruction`
+   - `conjecture189.variants.dirac_ore_obstruction`
 3. **`Erdos561`**:
    - `erdos_561.variants.upper`
 -/
+
+@[expose] public section
 
 namespace WrittenOnTheWallII.GraphConjecture133
 
@@ -113,6 +118,18 @@ theorem conjecture189.variants.blowup_C7_obstruction (t : ℕ) (ht : 1 ≤ t) :
       1 + secondSmallestDegree (blowupC7 t) ∧
     Fintype.card (Fin 7 × Fin t) = 2 * secondSmallestDegree (blowupC7 t) + (t + 2) :=
   conjecture189_blowup_C7_obstruction t ht
+
+theorem conjecture189.variants.dirac_ore_obstruction (t : ℕ) (ht : 1 ≤ t) :
+    ∃ (G : SimpleGraph (Fin 7 × Fin t)) (_ : DecidableRel G.Adj),
+      G.Connected ∧
+      (∀ u : Fin 7 × Fin t, G.degree u = 3 * t - 1) ∧
+      secondSmallestDegree G = 3 * t - 1 ∧
+      (∀ u : Fin 7 × Fin t, distEven G u = 2 * t + 1) ∧
+      (Finset.univ.image (distEven G)).max'
+        (Finset.Nonempty.image ⟨((0 : Fin 7), ⟨0, ht⟩), Finset.mem_univ _⟩ _) ≤
+        1 + secondSmallestDegree G ∧
+      Fintype.card (Fin 7 × Fin t) = 2 * secondSmallestDegree G + (t + 2) :=
+  ⟨blowupC7 t, inferInstance, conjecture189_blowup_C7_obstruction t ht⟩
 
 end WrittenOnTheWallII.GraphConjecture189
 

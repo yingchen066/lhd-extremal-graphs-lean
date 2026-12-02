@@ -43,7 +43,7 @@ We apply the \emph{Lax-Homomorphic Duality} (\textsc{LHD}) framework---combining
   \item \textbf{Written on the Wall II, Conjecture 189} ($\max_v \distEven(v) \le 1 + \sigma(G) \Rightarrow G$ traceable): we formalize Ore's traceability theorem and prove Conjecture~189 unconditionally for all connected graphs of diameter at most $2$ and all connected bipartite graphs (including trees). Guided by \textsc{LHD} parity-manifold trajectories, we also construct the infinite $(3t-1)$-regular $7$-cycle clique blow-up family $C_7[K_t]$ ($t \ge 1$), which satisfies $\max_v \distEven(v) = 2t+1 \le 1 + \sigma(G)$ while exhibiting unbounded vertex excess $|V| - 2\sigma(G) = t + 2 \to \infty$ over the classical Dirac--Ore threshold.
   \item \textbf{Erd\H{o}s Problem 561} (Burr--Erd\H{o}s--Faudree--Rousseau--Schelp, 1978): we establish the constructive size-Ramsey upper bound $\hat{r}(F_1, F_2) \le \sum_{k=2}^{s+t} \max_{(i+1)+(j+1)=k}(n_i + m_j - 1)$ for all pairs of star forests via an explicit host star forest and prefix pigeonhole matching.
 \end{enumerate}
-Every theorem in this paper is machine-checked in Lean~4 (\texttt{v4.34.0-rc2} / Mathlib4) with zero \texttt{sorry}s, zero custom axioms, and zero \texttt{native\_decide} calls.
+Every theorem in this paper is machine-checked in Lean~4 (\texttt{v4.36.0} / Mathlib4) with zero \texttt{sorry}s, zero custom axioms, and zero \texttt{native\_decide} calls.
 \end{abstract}
 
 \maketitle
@@ -310,11 +310,13 @@ contradicting $l_{r_0} = d_R(r_0) + d_B(r_0) \le (n_i - 1) + (m_j - 1) = n_i + m
 
 \section{Lean 4 Formalization and Axiom Audit}\label{sec:lean}
 
-The complete formalization is organized in the Lean~4 package \texttt{LHDExtremal\allowbreak Graphs} (toolchain \texttt{v4.34.0-rc2}, Mathlib4 commit \texttt{de2ef682}), with core proofs in \texttt{WOW133.lean}, \texttt{WOW189.lean}, and \texttt{Erdos561.lean} and verbatim benchmark-aligned \texttt{.variants.*} exports in \texttt{Challenge.lean}. Table~\ref{tab:lean-map} maps each paper result to its machine-checked Lean~4 declaration.
+\begin{sloppypar}
+The formalization comprises the Lean~4 package \texttt{LHDExtremalGraphs} (\texttt{v4.36.0}, Mathlib4 \texttt{fc4f59e5}), with core proofs in \texttt{WOW133}, \texttt{WOW189}, and \texttt{Erdos561}, benchmark-aligned \texttt{.variants.*} exports in \texttt{LHDExtremalGraphs/Challenge}, and a Mathlib-only verification surface in \texttt{Challenge.lean} and \texttt{Solution.lean}. Table~\ref{tab:lean-map} maps each result to its Lean~4 declaration.
+\end{sloppypar}
 
 \begin{table}[htbp]
 \centering
-\caption{Correspondence between paper theorems and Lean~4 declarations (all \texttt{.variants.*} aliases are exported in \texttt{Challenge.lean}).}\label{tab:lean-map}
+\caption{Correspondence between paper theorems and Lean~4 declarations (all \texttt{.variants.*} aliases are exported in \texttt{LHDExtremalGraphs/Challenge.lean}).}\label{tab:lean-map}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -334,14 +336,14 @@ Theorem~\ref{thm:erdos561} & \texttt{Erdos561} / \texttt{Challenge} & \texttt{Er
 \end{tabular}
 \end{table}
 
-Running \texttt{lake env lean LHDExtremalGraphs/AxiomAudit.lean} verifies that every theorem in Table~\ref{tab:lean-map} depends exclusively on the standard logical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), and zero user-declared axioms.
+Running \texttt{lake env lean AxiomAudit.lean} verifies that every theorem in Table~\ref{tab:lean-map} and root \texttt{Solution.lean} depends exclusively on the standard logical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), and zero user-declared axioms.
 
 \begin{thebibliography}{9}
 
 \bibitem{BEFRS1978}
 S.~A. Burr, P.~Erd\H{o}s, R.~J. Faudree, C.~C. Rousseau, and R.~H. Schelp,
 \emph{Ramsey-minimal graphs for multiple copies},
- Nederl.\ Akad.\ Wetensch.\ Indag.\ Math.\ \textbf{40} (1978), no.~2, 187--195.
+ Nederl.\ Akad.\ Wetensch.\ Indag.\ Math.\ \textbf{40} (Proc.\ Ser.\ A \textbf{81}) (1978), no.~2, 187--195.
 
 \bibitem{DeLaVinaWOWII}
 E.~DeLaVina,

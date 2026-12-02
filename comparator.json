@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LHDExtremalChallenge.conjecture133_hasC4",
+    "LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound",
+    "LHDExtremalChallenge.conjecture133_of_radius_le_one",
+    "LHDExtremalChallenge.conjecture133_of_isTree",
+    "LHDExtremalChallenge.ore_traceable",
+    "LHDExtremalChallenge.conjecture189_of_ediam_le_two",
+    "LHDExtremalChallenge.conjecture189_of_isBipartite",
+    "LHDExtremalChallenge.conjecture189_of_isTree",
+    "LHDExtremalChallenge.conjecture189_dirac_ore_obstruction",
+    "LHDExtremalChallenge.erdos_561_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

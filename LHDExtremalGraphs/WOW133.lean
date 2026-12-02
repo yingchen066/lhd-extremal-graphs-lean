@@ -2,7 +2,9 @@
 Copyright 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import LHDExtremalGraphs.Defs
+module
+
+public import LHDExtremalGraphs.Defs
 
 /-!
 # Pillar 1: LHD Dual SOS & Geodesic Theory for Written on the Wall II — Conjecture 133
@@ -21,6 +23,8 @@ Using the Lax-Homomorphic Duality (`LHD`) Primal-Dual pipeline:
 3. **Universal Resolution for Radius-1 Graphs (`conjecture133_of_radius_le_one`)** and
    **Universal Resolution for All Trees (`conjecture133_of_isTree`)**.
 -/
+
+@[expose] public section
 
 namespace WrittenOnTheWallII.GraphConjecture133
 

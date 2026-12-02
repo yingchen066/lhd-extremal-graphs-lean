@@ -1,0 +1,40 @@
+{
+  "title": "Lax-Homomorphic Duality for Extremal Graph Conjectures: Machine-Checked SOS Certificates, Traceability Regimes, and Star-Forest Size Ramsey Bounds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-02",
+  "version": "v1.0.0",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Chen, Ying",
+      "affiliation": "Independent Researcher, Wuhan, China",
+      "orcid": "0009-0006-1483-7524"
+    }
+  ],
+  "description": "Complete, sorry-free Lean 4 (v4.36.0) / Mathlib formalization and companion manuscript establishing Lax-Homomorphic Duality (LHD) results across three open conjecture families in Google DeepMind's formal-conjectures benchmark: Written on the Wall II Conjecture 133 (universal hasC4 resolution, sharp rank-1 LDL^T Sum-of-Squares C4-free bound, radius <= 1, and trees), Written on the Wall II Conjecture 189 (Ore traceability, diameter <= 2, bipartite graphs, trees, and the infinite C7[Kt] Dirac/Ore boundary family), and Erdos Problem 561 (universal constructive anti-diagonal star-forest size Ramsey upper bound).",
+  "keywords": [
+    "extremal graph theory",
+    "Lax-Homomorphic Duality",
+    "sum-of-squares",
+    "Hamiltonian path",
+    "size Ramsey number",
+    "Written on the Wall II",
+    "Erdos problems",
+    "formal verification",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/yingchen066/lhd-extremal-graphs-lean",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/google-deepmind/formal-conjectures",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

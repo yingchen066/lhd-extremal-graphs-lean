@@ -1,19 +1,23 @@
 /-
 Copyright 2026 Ying Chen. All rights reserved.
+Portions adapted from google-deepmind/formal-conjectures
+(Copyright 2025-2026 The Formal Conjectures Authors).
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Copy
-import Mathlib.Combinatorics.SimpleGraph.Diam
-import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
-import Mathlib.Data.Multiset.Sort
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Copy
+public import Mathlib.Combinatorics.SimpleGraph.Diam
+public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
+public import Mathlib.Data.Multiset.Sort
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Exact Definitions Aligned with `google-deepmind/formal-conjectures`
@@ -24,6 +28,8 @@ This module reproduces the exact graph-invariant definitions from
 `LHDExtremalGraphs` is definitionally and structurally aligned with
 `google-deepmind/formal-conjectures`.
 -/
+
+@[expose] public section
 
 namespace SimpleGraph
 
@@ -38,6 +44,7 @@ def isInducedPath (G : SimpleGraph α) (l : List α) : Prop :=
 
 /-- The path number of a graph: the number of vertices of a largest induced path of `G`. -/
 noncomputable def path (G : SimpleGraph α) : ℕ :=
+  open scoped Classical in
   let induced_paths := Finset.univ.filter (fun s : Finset α =>
     ∃ l : List α, l.toFinset = s ∧ isInducedPath G l)
   (induced_paths.image Finset.card).max.getD 0

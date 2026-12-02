@@ -2,9 +2,11 @@
 Copyright 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import LHDExtremalGraphs.Defs
-import LHDExtremalGraphs.WOW133
-import Mathlib.Combinatorics.SimpleGraph.Bipartite
+module
+
+public import LHDExtremalGraphs.Defs
+public import LHDExtremalGraphs.WOW133
+public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 
 /-!
 # Pillar 2: Structural & Boundary Theory for Written on the Wall II — Conjecture 189
@@ -29,6 +31,8 @@ In this module we prove five machine-checked results:
    $\max_v \operatorname{dist}_{\mathrm{even}}(v) = 2t + 1 \le 3t = 1 + \sigma$, while exhibiting
    unbounded vertex excess $|V| - 2\sigma = t + 2 \to \infty$ over the Dirac/Ore threshold.
 -/
+
+@[expose] public section
 
 namespace WrittenOnTheWallII.GraphConjecture189
 
