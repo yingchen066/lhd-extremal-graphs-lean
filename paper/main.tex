@@ -7,6 +7,7 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\raggedbottom
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{metatheorem}[theorem]{Meta-Theorem}
@@ -33,7 +34,7 @@ Markov Asymmetry, and Arithmetic Reducibility:\\
 Unified Primal--Dual Certification in Lean 4}
 
 \author{Ying Chen}
-\date{December 2, 2026}
+\date{December 3, 2026}
 
 \subjclass[2020]{Primary 05C35, 68V20; Secondary 05C45, 05C55, 05C65, 60J10, 11C08}
 \keywords{Lax-Homomorphic Duality, Written on the Wall II, Erd\H{o}s problems, sum-of-squares certificates, hypergraph clique decomposition, random-walk hitting times, polynomial reducibility, Lean 4 formalization}
@@ -41,12 +42,12 @@ Unified Primal--Dual Certification in Lean 4}
 \begin{document}
 
 \begin{abstract}
-We develop \emph{Lax-Homomorphic Duality} (\textsc{LHD}) as a domain-independent mathematical discovery and formal certification theory that pairs smooth primal manifold probing with exact algebraic dual certificates across extremal graph theory, hypergraph decomposition, Markov random-walk asymmetry, and arithmetic polynomial reducibility. First, we formalize three abstract \textsc{LHD} meta-theorems: (I) \emph{Primal Quotient Rigidity Transfer and Lattice Uniqueness} under bounded lax defect; (II) a \emph{Universal Rank-One Cauchy--Lagrange SOS Fiber-Packing Theorem} with an exact \emph{if-and-only-if} Steiner equality-locus characterization; and (III) a \emph{Universal Max-Free Variational Order-Statistic Gini Peeling Theorem} that eliminates rank-inversion obstructions under discrete perturbations. Instantiating these three principles yields \textbf{26 machine-checked theorems} spanning six open problem families in the DeepMind \texttt{formal-conjectures} benchmark and Tamura--Palacios--Petojevi\'c's random-walk hitting-time asymmetry problem (\texttt{arXiv:2610.05663}):
+We develop \emph{Lax-Homomorphic Duality} (\textsc{LHD}) as a domain-independent mathematical discovery and formal certification theory that pairs smooth primal manifold probing with exact algebraic dual certificates across extremal graph theory, hypergraph decomposition, Markov random-walk asymmetry, and arithmetic polynomial reducibility. First, we formalize three abstract \textsc{LHD} meta-theorems: (I) \emph{Primal Quotient Rigidity Transfer and Lattice Uniqueness} under bounded lax defect; (II) a \emph{Universal Rank-One Cauchy--Lagrange SOS Fiber-Packing Theorem} with an exact \emph{if-and-only-if} equal-fiber partition criterion; and (III) a \emph{Universal Max-Free Variational Order-Statistic Gini Peeling Theorem} that eliminates rank-inversion obstructions under discrete perturbations. Instantiating these principles yields \textbf{26 machine-checked theorems} combining formalizations and independent proofs of foundational results with original theorems spanning six problem families in the DeepMind \texttt{formal-conjectures} benchmark and Tamura--Palacios--Petojevi\'c's random-walk hitting-time asymmetry problem (\texttt{arXiv:2610.05663}):
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-  \item \textbf{Written on the Wall II, Conjectures 133, 189, and 40}: universal resolutions of Conjecture~133 for $C_4$-containing graphs, radius-$\le 1$ graphs, and trees, plus the sharp $C_4$-free \textsc{SOS} bound $n\,l(G)(l(G)-1) \le n(n-1) - 2|E(G)|$; Ore traceability, universal resolutions of Conjecture~189 for diameter-$\le 2$ and bipartite graphs, and the infinite $(3t-1)$-regular $C_7[K_t]$ Dirac--Ore obstruction family; and universal resolutions of Conjecture~40 for traceable graphs, Hamiltonian graphs, trees, unicyclic graphs ($|E| \le |V|$), bounded-path-cover bipartite graphs, and all complete bipartite graphs $K_{m,n}$.
-  \item \textbf{Erd\H{o}s Problems 561 and 719}: the constructive anti-diagonal size-Ramsey upper bound for arbitrary pairs of star forests (Erd\H{o}s~561), and unconditional resolutions of Erd\H{o}s~719 for all graphs ($r = 2$, Erd\H{o}s--Goodman--P\'osa / Bollob\'as) and across all uniformities $r \ge 2$ in the low-codimension regime $n \le r + 2$.
-  \item \textbf{Tree Hitting-Time Asymmetry (\texttt{arXiv:2610.05663})}: a first-principles Markov harmonic proof of $\mathcal{A}(T) = G(\pi_T)$, exact two-leaf peeling recurrences and quartic closed forms for $\mathcal{A}(P_n)$, the universal variational two-leaf peeling bound (\textsc{VD2}), and unconditional extremality on low-order trees ($n \le 3$) and all star trees $S_n$.
-  \item \textbf{OEIS A217785, Conjecture 4}: an unconditional Frobenius--Stickelberger proof showing that $s_n(X) = \sum_{j=0}^n (j+1)X^j$ is reducible modulo every prime $p$ whenever $n = 8k(k+1)$ ($k > 0$).
+  \item \textbf{Written on the Wall II, Conjectures 133, 189, and 40}: original resolutions of Conjecture~133 for $C_4$-containing graphs, radius-$\le 1$ graphs, and trees, plus the sharp $C_4$-free \textsc{SOS} bound $n\,l(G)(l(G)-1) \le n(n-1) - 2|E(G)|$; a formalization of Ore's traceability theorem, original resolutions of Conjecture~189 for diameter-$\le 2$ and bipartite graphs, and the explicit $(3t-1)$-regular $C_7[K_t]$ Dirac--Ore obstruction family; and original resolutions of Conjecture~40 for traceable graphs, Hamiltonian graphs, trees, unicyclic graphs ($|E| \le |V|$), bounded-path-cover bipartite graphs, and all complete bipartite graphs $K_{m,n}$.
+  \item \textbf{Erd\H{o}s Problems 561 and 719}: formalization of the Burr--Erd\H{o}s--Faudree--Rousseau--Schelp constructive star-forest size-Ramsey upper bound (Erd\H{o}s~561), an independent link-matching proof of the classical graph case $r = 2$ (Erd\H{o}s--Goodman--P\'osa 1966 / Bollob\'as 1976), and an original unconditional resolution of Erd\H{o}s~719 across all uniformities $r \ge 2$ in the low-codimension regime $n \le r + 2$.
+  \item \textbf{Tree Hitting-Time Asymmetry (\texttt{arXiv:2610.05663})}: a self-contained first-principles Markov harmonic proof of $\mathcal{A}(T) = G(\pi_T)$, an inductive two-leaf peeling proof of Tamura--Palacios--Petojevi\'c's quartic formulas for $\mathcal{A}(P_n)$, the new universal variational two-leaf peeling bound (\textsc{VD2}), and an unconditional comparison on low-order trees ($n \le 3$) and all star trees $S_n$ ($\mathcal{A}(S_n) \le \mathcal{A}(P_n)$, with equality iff $n \le 3$).
+  \item \textbf{OEIS A217785, Conjecture 4}: an original unconditional Frobenius--Stickelberger proof showing that $s_n(X) = \sum_{j=0}^n (j+1)X^j$ is reducible modulo every prime $p$ whenever $n = 8k(k+1)$ ($k > 0$).
 \end{enumerate}
 Every definition, lemma, and theorem is verified end-to-end in Lean~4 (\texttt{v4.36.0} / Mathlib4) with zero \texttt{sorry}s, zero \texttt{native\_decide} calls, and zero custom axioms.
 \end{abstract}
@@ -62,7 +63,7 @@ Originating in fault-tolerant neural algebra and quotient-anchored latent-space 
   \item \textbf{Primal Quotient Crystallization.} A discrete candidate space $\mathcal{M}$ (graphs, hypergraph decompositions, edge colorings, or trees) of lattice separation $\Delta > 0$ is lifted along a quotient projection $Q : \Theta \to \mathcal{M}$ to a smooth manifold $\Theta$ equipped with a surrogate functional $\Phi : \Theta \to \mathbb{R}$ of bounded lax defect $|\Phi(\theta) - I(Q(\theta))| \le \varepsilon$. Gradient trajectories on GPU accelerators either certify primal witnesses whenever $\Phi(\theta) > \varepsilon$ (Meta-Theorem~\ref{mthm:primal}) or collapse onto the \emph{tight equality locus} where dual slack vanishes.
   \item \textbf{Dual Algebraic and Variational Certification.} Rather than formalizing floating-point trajectories, \textsc{LHD} extracts the exact algebraic obstruction governing the crystallized equality locus through three universal mechanisms:
   \begin{itemize}[leftmargin=1.5em]
-    \item \emph{Rank-one Cauchy--Lagrange SOS fiber packing} (Meta-Theorem~\ref{mthm:sos}), converting pairwise-disjoint local configuration fibers into global quadratic bounds whose equality locus is an exact Steiner partition;
+    \item \emph{Rank-one Cauchy--Lagrange SOS fiber packing} (Meta-Theorem~\ref{mthm:sos}), converting pairwise-disjoint local configuration fibers into global quadratic bounds whose equality locus is an exact equal-fiber partition;
     \item \emph{Max-free variational order-statistic Gini peeling} (Meta-Theorem~\ref{mthm:gini}), which linearizes pairwise absolute-difference functionals $G(\pi) = \frac{1}{2}\sum_{u,v}|\pi(u)-\pi(v)|$ via rearrangement duality so inductive deletions avoid rank-inversion case splits; and
     \item \emph{Frobenius--Stickelberger discriminant duality} (Section~\ref{sec:oeis}), where parity mismatch between Frobenius action on a Vandermonde product ($A^p = -A$) and a rational square root ($B^p = B$) forces universal modular reducibility across all primes $p$.
   \end{itemize}
@@ -114,7 +115,7 @@ Let $Q : \Theta \to \mathcal{M}$ project a parameter space $\Theta$ onto a discr
 Part~(i) follows immediately from $\Phi(\theta) - I(Q(\theta)) \le |\Phi(\theta) - I(Q(\theta))| \le \varepsilon$. For~(ii), if $x \ne y$, then $\Delta \le d(x, y) \le \varepsilon_1 + \varepsilon_2 < \Delta$, a contradiction.
 \end{proof}
 
-\begin{metatheorem}[Dual Fiber-Packing Rank-One \textsc{SOS} and Exact Steiner Equality Locus]\label{mthm:sos}
+\begin{metatheorem}[Dual Fiber-Packing Rank-One \textsc{SOS} and Equal-Fiber Partition Criterion]\label{mthm:sos}
 Let $V$ be a nonempty finite index set of cardinality $n = |V|$, let $\Omega$ be a finite ambient capacity set, let $P : V \to \mathcal{P}_{\mathrm{fin}}(\beta)$ be a family of pairwise-disjoint subsets $P_v \subseteq \Omega$, and let $s : V \to \mathbb{R}$ satisfy $|P_v| = s_v(s_v - 1)$ for every $v \in V$. Setting $\bar{s} \coloneqq \frac{1}{n}\sum_{v \in V} s_v$, we have
 \begin{equation}\label{eq:meta-sos}
   n\,\bar{s}(\bar{s} - 1) \;\le\; |\Omega|,
@@ -248,7 +249,7 @@ If $|A| = m + 1, |B| = m$ ($\sigma(G) = m$), all but at most one vertex $a_* \in
 \end{proof}
 
 \begin{theorem}[{Infinite Tight Boundary Family $C_7[K_t]$}]\label{thm:wow189-c7}
-For every $t \ge 1$, the $7$-cycle clique blow-up $G_t = C_7[K_t]$ on $\mathbb{Z}_7 \times \mathrm{Fin}\,t$ ($7t$ vertices) is connected and $(3t - 1)$-regular with $\sigma(G_t) = 3t - 1$, satisfies $\distEven(G_t, u) = 2t + 1 \le 3t = 1 + \sigma(G_t)$ for every vertex $u$, and exceeds the Dirac--Ore threshold by $|V(G_t)| - 2\sigma(G_t) = t + 2 \to +\infty$.
+For every $t \ge 1$, the $7$-cycle clique blow-up $G_t = C_7[K_t]$ on $\mathrm{Fin}\,7 \times \mathrm{Fin}\,t$ ($7t$ vertices), characterized explicitly by adjacency $G_t.\mathrm{Adj}(u,v)$ $\iff u \ne v \wedge (u_1 = v_1 \vee u_1 + 1 = v_1 \vee v_1 + 1 = u_1)$, is connected and $(3t - 1)$-regular with $\sigma(G_t) = 3t - 1$, satisfies $\distEven(G_t, u) = 2t + 1 \le 3t = 1 + \sigma(G_t)$ for every vertex $u$, and exceeds the Dirac--Ore threshold by $|V(G_t)| - 2\sigma(G_t) = t + 2 \to +\infty$.
 \end{theorem}
 
 \begin{proof}
@@ -304,7 +305,7 @@ Theorem~\ref{thm:wow40}(c) explains precisely where $1$-star bounds stop: joinin
 \subsection{Erd\H{o}s Problem 561}
 For nonincreasing positive leaf sequences $n : \mathrm{Fin}\,s \to \mathbb{N}$ and $m : \mathrm{Fin}\,t \to \mathbb{N}$, write $F(s, n) = \bigsqcup_{i < s} K_{1, n_i}$.
 
-\begin{theorem}[Constructive Size-Ramsey Upper Bound for Star Forests]\label{thm:erdos561}
+\begin{theorem}[Constructive Size-Ramsey Upper Bound for Star Forests~\cite{BEFRS1978}]\label{thm:erdos561}
 For all $s, t \ge 1$ and antitone positive sequences $n : \mathrm{Fin}\,s \to \mathbb{N}$ and $m : \mathrm{Fin}\,t \to \mathbb{N}$,
 \[
   \hat{r}\bigl(F(s, n), F(t, m)\bigr)
@@ -355,19 +356,19 @@ For a finite connected graph $G = (V, E)$, let $E_u T_v$ satisfy the first-step 
 \]
 asking in Section~6 whether $\mathcal{A}(T) \le \mathcal{A}(P_n)$ holds for all $n$-vertex trees $T$ with equality iff $T \cong P_n$.
 
-\begin{theorem}[First-Principles Tree Asymmetry Reduction]\label{thm:tree-gini}
+\begin{theorem}[First-Principles Tree Asymmetry Reduction~\cite{TPP2026}]\label{thm:tree-gini}
 On every finite tree $T = (V, E)$ of order $n = |V|$, the Markov harmonic equations admit the unique solution $E_u T_v = (n - 1)\dist_T(u, v) + \pi_T(v) - \pi_T(u)$, where $\pi_T(u) \coloneqq \sum_{x \in V} \dist_T(u, x)$. Consequently,
 \begin{equation}\label{eq:tree-gini}
   \mathcal{A}(T) = G(\pi_T) \coloneqq \frac{1}{2} \sum_{u \in V} \sum_{v \in V} |\pi_T(u) - \pi_T(v)|,
 \end{equation}
-and $\mathcal{A}(T)$ is invariant under graph isomorphism.
+and $\mathcal{A}(T)$ is invariant under graph isomorphism (cf.\ Tamura--Palacios--Petojevi\'c~\cite{TPP2026}, derived there via effective resistance and Tetali's formula).
 \end{theorem}
 
 \begin{proof}
 Uniqueness on any connected graph follows from the discrete maximum principle: if $\delta(u) = H_1(u, v) - H_2(u, v)$ attained a strictly positive maximum $\delta(u_0) > 0$ ($u_0 \ne v$), harmonic averaging would propagate $\delta = \delta(u_0)$ along a walk to $v$, contradicting $\delta(v) = 0$. On a tree $T$, for any $u \ne x$, unique-path acyclicity gives a unique neighbor $w_0 \sim u$ with $\dist_T(w_0, x) = \dist_T(u, x) - 1$ while all other $\deg_T(u) - 1$ neighbors satisfy $\dist_T(w, x) = \dist_T(u, x) + 1$, so $\sum_{w \sim u}(\dist_T(w, x) - \dist_T(u, x)) = \deg_T(u) - 2$ (and $+\deg_T(u)$ when $x = u$). Summing over $x \in V$ verifies the harmonic step equation for $(n - 1)\dist_T(u, v) + \pi_T(v) - \pi_T(u)$. Subtracting $E_v T_u$ cancels $(n - 1)\dist_T(u, v)$, giving $|E_u T_v - E_v T_u| = 2|\pi_T(u) - \pi_T(v)|$ and~\eqref{eq:tree-gini}.
 \end{proof}
 
-\begin{theorem}[Exact Two-Leaf Peeling Recurrence and Quartic Closed Forms on $P_n$]\label{thm:path-asymmetry}
+\begin{theorem}[Two-Leaf Peeling Recurrence and Quartic Closed Forms on $P_n$~\cite{TPP2026}]\label{thm:path-asymmetry}
 On the path graph $P_n = \mathrm{pathGraph}\,n$, $\pi_{P_n}(i) = i^2 - (n - 1)i + \frac{n(n-1)}{2}$ for $0 \le i < n$. Moreover:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
   \item For every $n \ge 1$, $\mathcal{A}(P_{n+2}) - \mathcal{A}(P_n) = \dfrac{n(n + 1)(n + 2)}{3} = 2\binom{n+2}{3}$.
@@ -392,8 +393,8 @@ Let $T = (V, E)$ be a finite tree on $n = |V| \ge 3$ vertices, let $u_0 \ne v_0$
 No simple path in $T$ between vertices of $S$ can pass through a degree-$1$ vertex $u_0$ or $v_0$ internally, so $T[S]$ is connected, acyclic, and isometric in $T$, with $\pi_T(y) - \pi_{T[S]}(y) = \dist_T(y, u_0) + \dist_T(y, v_0)$ for all $y \in S$. Splitting $G(\pi_T)$ across $\{u_0, v_0\} \sqcup S$ and applying Meta-Theorem~\ref{mthm:gini}(ii) to $\pi_T|_S$ and $\pi_{T[S]}$ establishes the bound.
 \end{proof}
 
-\begin{theorem}[Unconditional Resolution on Low-Order Trees and All Star Trees]\label{thm:star-asymmetry}
-For every finite tree $T$ on $n = |V| \le 3$ vertices, $T \cong P_n$ and $\mathcal{A}(T) = \mathcal{A}(P_n)$. For every finite type $V$ and every center $r \in V$, the star tree $S_n = \mathrm{starGraph}\,r$ ($n = |V|$) satisfies $\mathcal{A}(S_n) = (n - 1)(n - 2)$ ($n \ge 2$) and
+\begin{theorem}[Star vs.\ Path Asymmetry Comparison (extending~\cite{TPP2026})]\label{thm:star-asymmetry}
+For every finite tree $T$ on $n = |V| \le 3$ vertices, $T \cong P_n$ and $\mathcal{A}(T) = \mathcal{A}(P_n)$. For every finite type $V$ and every center $r \in V$, the star tree $S_n = \mathrm{starGraph}\,r$ ($n = |V|$) satisfies $\mathcal{A}(S_n) = (n - 1)(n - 2)$ ($n \ge 2$, matching~\cite[Theorem~4.3]{TPP2026}) and
 \[
   \mathcal{A}(S_n) \;\le\; \mathcal{A}(P_n), \qquad \text{with equality if and only if } n \le 3.
 \]
@@ -530,8 +531,8 @@ O.~Ore,
 Ann.\ Mat.\ Pura Appl.\ (4) \textbf{55} (1961), 315--321.
 
 \bibitem{TPP2026}
-Y.~Tamura, J.~L. Palacios, and A.~Petojevi\'c,
-\emph{Asymmetry of random walk hitting times on graphs},
+S.~Tamura, J.~L. Palacios, and A.~Petojevi\'c,
+\emph{A decomposition of the hitting time index using the Kirchhoff index and an asymmetry term},
 preprint, \texttt{arXiv:2610.05663}, October 2026.
 
 \end{thebibliography}

@@ -4,32 +4,34 @@ version: "v0.4"
 project:
   name: "Lax-Homomorphic Duality for Extremal Combinatorics, Markov Asymmetry, and Arithmetic Reducibility: Unified Primal-Dual Certification in Lean 4"
   description: >-
-    Complete Lean 4 (v4.36.0) + Mathlib formalization establishing Lax-Homomorphic
-    Duality (LHD) as a unified mathematical discovery and certification framework
-    with 26 machine-checked headline theorems across seven pillars, six open
-    conjecture families in Google DeepMind's formal-conjectures benchmark, and
-    Tamura-Palacios-Petojevic's tree hitting-time asymmetry problem (arXiv:2610.05663):
+    Complete Lean 4 (v4.36.0) + Mathlib formalization (26 machine-checked
+    theorems in Challenge.lean/Solution.lean across seven pillars) pairing
+    formalizations and independent proofs of prior literature results with
+    original theorems first presented in the companion manuscript
+    paper/main.pdf:
     (0) Domain-independent LHD Meta-Theorems 2.1-2.3 (primal quotient rigidity
-    transfer, dual rank-1 LDL^T fiber-packing SOS with exact iff Steiner equality
-    locus, and universal max-free variational Gini peeling);
-    (1) WOWII Conjecture 133 (universal C4-containing resolution, sharp C4-free
-    rank-1 SOS bound, radius <= 1, and all finite trees);
-    (2) WOWII Conjecture 189 (Ore traceability, diameter <= 2, bipartite graphs,
-    trees, and the infinite C7[Kt] Dirac/Ore boundary obstruction family);
-    (3) WOWII Conjecture 40 (universal star-forest bound b(G) + 2 <= 2*f(G) and
-    unconditional resolutions for traceable graphs, Hamiltonian graphs, trees,
-    unicyclic graphs |E| <= |V|, bounded-path-cover bipartite graphs, and all
-    complete bipartite graphs K_{m,n});
-    (4) Erdos Problem 561 (constructive anti-diagonal star-forest size Ramsey
-    upper bound) and Erdos Problem 719 (unconditional graph case r = 2 of
-    Erdos-Goodman-Posa / Bollobas and low-codimension hypergraph regime n <= r + 2
-    for all r >= 2);
-    (5) Tree Hitting-Time Asymmetry (arXiv:2610.05663: first-principles Markov
-    proof that A(T) = G(pi_T), exact quartic closed forms and two-leaf peeling
-    recurrence for P_n, universal VD2 variational two-leaf peeling bound, and
-    unconditional resolution for n <= 3 and all star trees S_n); and
-    (6) OEIS A217785 Conjecture 4 (unconditional Frobenius-Stickelberger proof
-    that polyS(n) is reducible modulo every prime p for all n = 8*k*(k + 1), k > 0).
+    transfer, dual rank-1 LDL^T fiber-packing SOS with an exact iff
+    equal-fiber partition criterion, and universal max-free variational Gini
+    peeling);
+    (1) WOWII Conjecture 133 (original C4-containing resolution, C4-free SOS
+    bound, radius <= 1, and all finite trees);
+    (2) WOWII Conjecture 189 (formalization of Ore 1961 traceability, plus
+    original resolutions for diameter <= 2, bipartite graphs, trees, and the
+    explicit C7[Kt] blow-up family exceeding 2*sigma(G) by t + 2);
+    (3) WOWII Conjecture 40 (original universal bound b(G) + 2 <= 2*f(G) and
+    resolutions for traceable, Hamiltonian, tree, unicyclic |E| <= |V|,
+    bounded-path-cover bipartite graphs, and complete bipartite graphs K_{m,n});
+    (4) Erdos Problem 561 (formalizing Burr-Erdos-Faudree-Rousseau-Schelp 1978
+    star-forest size Ramsey upper bound) and Erdos Problem 719 (independent
+    link-matching proof of the graph case r = 2 of Erdos-Goodman-Posa 1966 /
+    Bollobas 1976, plus original low-codimension theorem n <= r + 2 for all
+    r >= 2);
+    (5) Tree Hitting-Time Asymmetry (arXiv:2610.05663: self-contained
+    first-principles Markov proof of A(T) = G(pi_T) and two-leaf recurrence for
+    Tamura-Palacios-Petojevic's path formulas A(P_n), plus original VD2
+    variational two-leaf peeling bound and star-vs-path inequality A(S_n) <= A(P_n));
+    and (6) OEIS A217785 Conjecture 4 (original Frobenius-Stickelberger proof
+    of universal mod-p reducibility at n = 8*k*(k + 1), k > 0).
   authors:
     - "Ying Chen"
   license: "Apache-2.0"
@@ -45,13 +47,21 @@ sources:
     authors:
       - "Ying Chen"
     id: "https://github.com/yingchen066/lhd-extremal-graphs-lean"
-    type: "original-proof"
+    type: "other"
     location: "Companion manuscript paper/main.pdf in yingchen066/lhd-extremal-graphs-lean (v2.0.0, December 2026)"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
-      Establishes LHD Meta-Theorems 2.1-2.3 and proves 26 machine-checked theorems
-      spanning WOWII Conjectures 133, 189, and 40, Erdos Problems 561 and 719,
-      Tree Hitting-Time Asymmetry (arXiv:2610.05663), and OEIS A217785 Conjecture 4.
+      Unpublished companion manuscript by the formalization author presenting the
+      mathematical development formalized in Challenge.lean/Solution.lean.
+      Original results first presented in paper/main.pdf are Meta-Theorems
+      2.1-2.3, WOWII Conjecture 133 theorems (Theorems 3.2-3.5), WOWII
+      Conjecture 189 theorems for ediam <= 2, bipartite/tree graphs, and C7[Kt]
+      (Theorems 4.3-4.5), WOWII Conjecture 40 theorems (Theorems 5.2(a)-(c)),
+      Erdos 719 low-codimension n <= r + 2 (Theorem 6.3), the VD2 peeling bound
+      and star-vs-path bound (Theorems 7.3-7.4), and OEIS A217785 Conjecture 4
+      backward reducibility (Theorem 8.1); previously published theorems in the
+      bundle (Ore 1961, BEFRS 1978, Erdos-Goodman-Posa 1966 / Bollobas 1976, and
+      known path/star identities in arXiv:2610.05663) are cited below.
   - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
     authors:
       - "Ermelinda DeLaVina"
@@ -66,8 +76,8 @@ sources:
     id: "https://doi.org/10.1007/BF02412090"
     type: "paper"
     location: "Annali di Matematica Pura ed Applicata 55 (1961), 315-321"
-    relationship: "background"
-    note: "Classical degree-sum sufficient condition for Hamiltonian paths in finite graphs."
+    relationship: "formalizes"
+    note: "ore_traceable formalizes Ore's 1961 degree-sum traceability theorem via Posa suffix-reversal rotation."
   - title: "The representation of a graph by set intersections"
     authors:
       - "Paul Erdős"
@@ -76,8 +86,21 @@ sources:
     id: "https://doi.org/10.4153/CJM-1966-014-3"
     type: "paper"
     location: "Canadian Journal of Mathematics 18 (1966), 106-112"
+    relationship: "independently-proves"
+    note: >-
+      Establishes clique/triangle decomposition of finite graphs into at most
+      floor(n^2/4) pieces (r = 2 case of Erdos Problem 719). erdos_719_two
+      independently proves this classical theorem via minimum-degree link
+      matching min_v (d(v) - nu(H[N(v)])) <= floor(n/2) and an explicit
+      complete bipartite Turan witness.
+  - title: "On complete subgraphs of different orders"
+    authors:
+      - "Béla Bollobás"
+    id: "https://doi.org/10.1017/S0305004100052063"
+    type: "paper"
+    location: "Mathematical Proceedings of the Cambridge Philosophical Society 79 (1976), 19-24"
     relationship: "background"
-    note: "Establishes edge-triangle decomposition of finite graphs into at most floor(n^2/4) cliques (r = 2 case of Erdos Problem 719)."
+    note: "Generalized Turan decomposition setting covering the r = 2 graph theorem proved unconditionally in erdos_719_two."
   - title: "Ramsey-minimal graphs for multiple copies"
     authors:
       - "Stefan A. Burr"
@@ -88,18 +111,23 @@ sources:
     id: "https://www.erdosproblems.com/561"
     type: "paper"
     location: "Nederl. Akad. Wetensch. Indag. Math. 40 (Proc. Ser. A 81) (1978), 187-195"
-    relationship: "background"
-    note: "Poses Erdos Problem 561 on two-color size Ramsey numbers of star forests."
-  - title: "Asymmetry of random walk hitting times on graphs"
+    relationship: "formalizes"
+    note: "Poses Erdos Problem 561 on star-forest size Ramsey numbers; erdos_561_upper formalizes the constructive host star-forest upper bound F(s + t - 1, l)."
+  - title: "A Decomposition of the Hitting Time Index Using the Kirchhoff Index and an Asymmetry Term"
     authors:
-      - "Y. Tamura"
-      - "J. L. Palacios"
-      - "A. Petojević"
+      - "Shunya Tamura"
+      - "José Luis Palacios"
+      - "Aleksandar Petojević"
     id: "https://arxiv.org/abs/2610.05663"
     type: "paper"
-    location: "arXiv:2610.05663, Section 6 (October 2026)"
-    relationship: "background"
-    note: "Introduces hitting-time asymmetry A(G) and poses the path-maximizer problem on finite trees."
+    location: "arXiv:2610.05663, Sections 3-6 (October 2026)"
+    relationship: "independently-proves"
+    note: >-
+      Introduces hitting-time asymmetry A(G), establishes A(T) >= (n-1)(n-2) =
+      A(S_n) and the closed forms A(P_n) via effective resistance, and poses
+      A(T) <= A(P_n) in Section 6. Our formalization independently proves
+      A(T) = G(pi_T) and A(P_n) directly from first-principles Markov harmonic
+      equations via two-leaf peeling, and adds VD2 peeling and A(S_n) <= A(P_n).
   - title: "OEIS Sequence A217785"
     authors:
       - "The OEIS Foundation"
@@ -169,11 +197,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Certifies 0 < I(Q theta) whenever |Phi theta - I(Q theta)| <= eps < Phi theta."
-    - source: "Meta-Theorem 2.2 (Dual Fiber-Packing SOS & Steiner Equality Locus)"
+    - source: "Meta-Theorem 2.2 (Dual Fiber-Packing SOS & Equal-Fiber Partition Criterion)"
       lean: "LHDExtremalChallenge.lhd_meta_dual_fiber_packing_sos_iff"
       module: "Challenge"
       status: "proved"
-      note: "Proves n * sBar * (sBar - 1) <= |Omega| with iff equality characterization."
+      note: "Proves n * sBar * (sBar - 1) <= |Omega| with iff equal-fiber partition characterization (s v = sBar and biUnion P = Omega)."
     - source: "Meta-Theorem 2.3 (Universal Max-Free Variational Gini Peeling)"
       lean: "LHDExtremalChallenge.lhd_meta_variational_gini_peeling"
       module: "Challenge"
@@ -203,7 +231,7 @@ alignment:
       lean: "LHDExtremalChallenge.ore_traceable"
       module: "Challenge"
       status: "proved"
-      note: "Proves Hamiltonian path existence from Ore's degree-sum condition."
+      note: "Formalizes Ore (1961): Hamiltonian path existence from degree-sum >= |V| - 1 for non-adjacent vertices."
     - source: "Theorem 4.3 (WOWII Conjecture 189 for diameter <= 2)"
       lean: "LHDExtremalChallenge.conjecture189_of_ediam_le_two"
       module: "Challenge"
@@ -223,7 +251,7 @@ alignment:
       lean: "LHDExtremalChallenge.conjecture189_dirac_ore_obstruction"
       module: "Challenge"
       status: "proved"
-      note: "Constructs (3t-1)-regular graphs on 7t vertices with |V| = 2*sigma + (t + 2)."
+      note: "Constructs the explicit C7[Kt] blow-up (G.Adj u v <-> u != v and cycDist7 <= 1), (3t-1)-regular on 7t vertices with |V| = 2*sigma + (t + 2)."
     - source: "Theorem 5.2(a) (WOWII Conjecture 40 for traceable graphs)"
       lean: "LHDExtremalChallenge.conjecture40_of_pathCoverNumber_le_one"
       module: "Challenge"
@@ -258,12 +286,12 @@ alignment:
       lean: "LHDExtremalChallenge.erdos_561_upper"
       module: "Challenge"
       status: "proved"
-      note: "Proves the universal upper bound <= of FormalConjectures.Erdos561.erdos_561."
+      note: "Formalizes the Burr-Erdos-Faudree-Rousseau-Schelp (1978) constructive <= upper bound of FormalConjectures.Erdos561.erdos_561."
     - source: "Theorem 6.2 (Erdos Problem 719, graph case r = 2)"
       lean: "LHDExtremalChallenge.erdos_719_two"
       module: "Challenge"
       status: "proved"
-      note: "Exact match to FormalConjectures.Erdos719.erdos_719 at uniformity r = 2."
+      note: "Independently proves the classical EGP 1966 / Bollobas 1976 graph case of FormalConjectures.Erdos719.erdos_719 at uniformity r = 2."
     - source: "Theorem 6.3 (Erdos Problem 719, low-codimension regime n <= r + 2)"
       lean: "LHDExtremalChallenge.erdos_719_codim_le_two"
       module: "Challenge"
@@ -273,12 +301,12 @@ alignment:
       lean: "LHDExtremalChallenge.tree_hittingTimeAsymmetry_eq_transmissionGini"
       module: "Challenge"
       status: "proved"
-      note: "Proves A(T) = G(pi_T) from first-principles Markov harmonic hitting-time equations."
+      note: "Independently proves A(T) = G(pi_T) directly from first-principles Markov harmonic equations (cf. Tamura-Palacios-Petojevic 2026)."
     - source: "Theorem 7.2 (Exact two-leaf recurrence and quartic closed forms for A(P_n))"
       lean: "LHDExtremalChallenge.pathGraph_hittingTimeAsymmetry_closed_forms"
       module: "Challenge"
       status: "proved"
-      note: "Establishes A(P_{n+2}) - A(P_n) = n(n+1)(n+2)/3 and even/odd quartic formulas."
+      note: "Establishes A(P_{n+2}) - A(P_n) = n(n+1)(n+2)/3 and gives a recursive proof of Tamura-Palacios-Petojevic's even/odd quartic formulas."
     - source: "Theorem 7.3 (Universal VD2 variational two-leaf peeling bound)"
       lean: "LHDExtremalChallenge.tree_variational_two_leaf_peeling_le"
       module: "Challenge"

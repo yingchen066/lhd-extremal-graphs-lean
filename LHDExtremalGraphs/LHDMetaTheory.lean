@@ -29,14 +29,14 @@ hypergraph decomposition, Markov hitting-time asymmetry, and arithmetic polynomi
      `Δ > 0`, two discrete candidates within `ε₁, ε₂` of a common continuous point with
      `ε₁ + ε₂ < Δ` (in particular when the rigidity ratio `R = 2ε / Δ < 1`) coincide uniquely.
 
-2. **Meta-Theorem II — Dual Fiber-Packing Rank-1 `LDL^T` SOS & Exact Steiner Equality Locus**:
+2. **Meta-Theorem II — Dual Fiber-Packing Rank-1 `LDL^T` SOS & Equal-Fiber Partition Criterion**:
    - `dual_rank1_sos_identity`: exact Cauchy–Lagrange rank-1 `LDL^T` identity over any
      commutative ring `R`.
    - `dual_fiber_packing_sos_iff`: whenever pairwise-disjoint local configuration fibers
      `P : V → Finset β` pack inside an ambient finite capacity set `Ω` with quadratic local cost
      `((P v).card : ℝ) = s v * (s v - 1)`, the global average `s̄ = (∑ v, s v) / |V|` satisfies
      `|V| * s̄ * (s̄ - 1) ≤ |Ω|`, with **equality if and only if** `s v = s̄` is constant across
-     all `v ∈ V` and `Finset.univ.biUnion P = Ω` (exact Steiner partition of `Ω`).
+     all `v ∈ V` and `Finset.univ.biUnion P = Ω` (exact equal-fiber partition of `Ω`).
 
 3. **Meta-Theorem III — Variational Order-Statistic Duality & `Max`-Free Gini Peeling**:
    - `gini_monotone_eq_linear_weights`: for any monotone tuple `x : Fin m → ℝ`, the pairwise
@@ -91,7 +91,7 @@ theorem rigidity_lattice_uniqueness {M : Type*} (d : M → M → ℝ) (Δ : ℝ)
 
 end PrimalRigidity
 
-/-! ## Meta-Theorem II: Dual Rank-1 `LDL^T` Packing-SOS & Exact Steiner Equality Locus -/
+/-! ## Meta-Theorem II: Dual Rank-1 `LDL^T` Packing-SOS & Equal-Fiber Partition Criterion -/
 
 section DualPackingSOS
 
@@ -120,13 +120,13 @@ lemma sum_sq_eq_zero_iff {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
   · intro hall
     exact Finset.sum_eq_zero fun v hv => by simp [hall v hv]
 
-/-- **Universal Dual Fiber-Packing SOS Meta-Theorem with Exact `iff` Steiner Equality Locus**:
+/-- **Universal Dual Fiber-Packing SOS Meta-Theorem with Equal-Fiber Partition Criterion**:
 Let `P : V → Finset β` be pairwise-disjoint subsets of an ambient capacity Finset `Ω` with
 quadratic local cardinalities `((P v).card : ℝ) = s v * (s v - 1)` on a nonempty finite index
 type `V`. Writing `s̄ = (∑ v, s v) / |V|`, we have:
 1. `|V| * s̄ * (s̄ - 1) ≤ |Ω|`, and
 2. Equality holds **if and only if** `s v = s̄` for every `v : V` **and**
-   `Finset.univ.biUnion P = Ω`. -/
+   `Finset.univ.biUnion P = Ω` (an equal-fiber partition of `Ω`). -/
 theorem dual_fiber_packing_sos_iff {V β : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     [DecidableEq β] (Ω : Finset β) (P : V → Finset β) (s : V → ℝ)
     (h_sub : ∀ v : V, P v ⊆ Ω)

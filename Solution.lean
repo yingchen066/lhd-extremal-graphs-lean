@@ -412,6 +412,8 @@ theorem conjecture189_of_isTree (G : SimpleGraph α) [DecidableRel G.Adj]
 omit [Fintype α] [DecidableEq α] [Nontrivial α] in
 theorem conjecture189_dirac_ore_obstruction (t : ℕ) (ht : 1 ≤ t) :
     ∃ (G : SimpleGraph (Fin 7 × Fin t)) (_ : DecidableRel G.Adj),
+      (∀ u v : Fin 7 × Fin t, G.Adj u v ↔
+        u ≠ v ∧ (u.1 = v.1 ∨ u.1 + 1 = v.1 ∨ v.1 + 1 = u.1)) ∧
       G.Connected ∧
       (∀ u : Fin 7 × Fin t, G.degree u = 3 * t - 1) ∧
       secondSmallestDegree G = 3 * t - 1 ∧
@@ -420,10 +422,10 @@ theorem conjecture189_dirac_ore_obstruction (t : ℕ) (ht : 1 ≤ t) :
         (Finset.Nonempty.image ⟨((0 : Fin 7), ⟨0, ht⟩), Finset.mem_univ _⟩ _) ≤
         1 + secondSmallestDegree G ∧
       Fintype.card (Fin 7 × Fin t) = 2 * secondSmallestDegree G + (t + 2) := by
-  obtain ⟨G, hDec, hConn, hDeg, hSec, hDist, hMax, hCard⟩ :=
+  obtain ⟨G, hDec, hAdj, hConn, hDeg, hSec, hDist, hMax, hCard⟩ :=
     WrittenOnTheWallII.GraphConjecture189.conjecture189.variants.dirac_ore_obstruction t ht
   let _ : DecidableRel G.Adj := hDec
-  refine ⟨G, hDec, hConn, hDeg, ?_, ?_, ?_, ?_⟩
+  refine ⟨G, hDec, hAdj, hConn, hDeg, ?_, ?_, ?_, ?_⟩
   · simpa only [secondSmallestDegree_eq G] using hSec
   · intro u
     simpa only [distEven_eq G] using hDist u

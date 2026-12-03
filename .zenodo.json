@@ -2,7 +2,7 @@
   "title": "Lax-Homomorphic Duality for Extremal Combinatorics, Markov Asymmetry, and Arithmetic Reducibility: Unified Primal-Dual Certification in Lean 4",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-02",
+  "publication_date": "2026-12-03",
   "version": "v2.0.0",
   "license": "Apache-2.0",
   "creators": [
@@ -12,7 +12,7 @@
       "orcid": "0009-0006-1483-7524"
     }
   ],
-  "description": "Complete, sorry-free Lean 4 (v4.36.0) / Mathlib formalization and flagship manuscript establishing Lax-Homomorphic Duality (LHD) across seven pillars (26 Challenge/Solution theorems): domain-independent LHD Meta-Theorems I-III, Written on the Wall II Conjectures 133, 189, and 40, Erdos Problems 561 and 719, Tree Hitting-Time Asymmetry (arXiv:2610.05663), and OEIS A217785 Conjecture 4.",
+  "description": "Complete, sorry-free Lean 4 (v4.36.0) / Mathlib formalization and companion manuscript combining formalizations and independent proofs of foundational theorems (Ore 1961, BEFRS 1978 upper bound, Erdos-Goodman-Posa 1966 / Bollobas 1976, and Tamura-Palacios-Petojevic 2026 path/star asymmetry) with original Lax-Homomorphic Duality (LHD) theorems across seven pillars (26 Challenge/Solution theorems): LHD Meta-Theorems I-III, Written on the Wall II Conjectures 133, 189, and 40, Erdos Problems 561 and 719, Tree Hitting-Time Asymmetry (arXiv:2610.05663), and OEIS A217785 Conjecture 4.",
   "keywords": [
     "Lax-Homomorphic Duality",
     "extremal combinatorics",
