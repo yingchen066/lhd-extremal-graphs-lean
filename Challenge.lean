@@ -32,9 +32,10 @@ public import Mathlib.Order.Lattice.Nat
 
 /-!
 # Unified Challenge Surface: Lax-Homomorphic Duality (`LHD`, 26 Theorems Across 7 Pillars)
-Self-contained Mathlib-only specification covering LHD Meta-Theorems I–III, WOWII Conjectures
-133, 189, and 40, Erdős Problems 561 and 719, Tree Hitting-Time Asymmetry (`arXiv:2610.05663`),
-and OEIS A217785 Conjecture 4 (`google-deepmind/formal-conjectures`).
+Self-contained Mathlib-only specification formalizing/independently proving classical theorems
+(Ore 1961, BEFRS 1978 upper bound, EGP 1966 / Bollobás 1976, and TPP 2026 path formulas) alongside
+original LHD Meta-Theorems I–III (equal-fiber partition criterion), WOWII 133/189/40 resolutions,
+explicit `C_7[K_t]` obstruction, `n ≤ r+2` Erdős 719, `VD2` peeling, and OEIS A217785 Conjecture 4.
 -/
 
 @[expose] public section
@@ -189,6 +190,7 @@ theorem conjecture189_of_isTree (G : SimpleGraph α) [DecidableRel G.Adj] (hT : 
 omit [Fintype α] [DecidableEq α] [Nontrivial α] in
 theorem conjecture189_dirac_ore_obstruction (t : ℕ) (ht : 1 ≤ t) :
     ∃ (G : SimpleGraph (Fin 7 × Fin t)) (_ : DecidableRel G.Adj),
+      (∀ u v : Fin 7 × Fin t, G.Adj u v ↔ u ≠ v ∧ (u.1 = v.1 ∨ u.1 + 1 = v.1 ∨ v.1 + 1 = u.1)) ∧
       G.Connected ∧ (∀ u : Fin 7 × Fin t, G.degree u = 3 * t - 1) ∧
       secondSmallestDegree G = 3 * t - 1 ∧ (∀ u : Fin 7 × Fin t, distEven G u = 2 * t + 1) ∧
       (Finset.univ.image (distEven G)).max'

@@ -152,6 +152,8 @@ theorem conjecture189.variants.blowup_C7_obstruction (t : ℕ) (ht : 1 ≤ t) :
 
 theorem conjecture189.variants.dirac_ore_obstruction (t : ℕ) (ht : 1 ≤ t) :
     ∃ (G : SimpleGraph (Fin 7 × Fin t)) (_ : DecidableRel G.Adj),
+      (∀ u v : Fin 7 × Fin t, G.Adj u v ↔
+        u ≠ v ∧ (u.1 = v.1 ∨ u.1 + 1 = v.1 ∨ v.1 + 1 = u.1)) ∧
       G.Connected ∧
       (∀ u : Fin 7 × Fin t, G.degree u = 3 * t - 1) ∧
       secondSmallestDegree G = 3 * t - 1 ∧
@@ -160,7 +162,10 @@ theorem conjecture189.variants.dirac_ore_obstruction (t : ℕ) (ht : 1 ≤ t) :
         (Finset.Nonempty.image ⟨((0 : Fin 7), ⟨0, ht⟩), Finset.mem_univ _⟩ _) ≤
         1 + secondSmallestDegree G ∧
       Fintype.card (Fin 7 × Fin t) = 2 * secondSmallestDegree G + (t + 2) :=
-  ⟨blowupC7 t, inferInstance, conjecture189_blowup_C7_obstruction t ht⟩
+  ⟨blowupC7 t, inferInstance, fun u v =>
+    ⟨fun h => ⟨h.1, (cycDist7_le_one_iff u.1 v.1).mp h.2⟩,
+     fun ⟨hne, hrel⟩ => ⟨hne, (cycDist7_le_one_iff u.1 v.1).mpr hrel⟩⟩,
+    conjecture189_blowup_C7_obstruction t ht⟩
 
 end WrittenOnTheWallII.GraphConjecture189
 
