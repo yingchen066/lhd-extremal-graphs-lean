@@ -78,9 +78,6 @@
  Classical.choice,
  Quot.sound]
 'OeisA217785.conjecture_4.variants.if_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LHDExtremalChallenge.lhd_meta_primal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LHDExtremalChallenge.lhd_meta_dual_fiber_packing_sos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LHDExtremalChallenge.lhd_meta_variational_gini_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LHDExtremalChallenge.conjecture133_hasC4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LHDExtremalChallenge.conjecture133_of_radius_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,9 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "LHDExtremalChallenge.lhd_meta_primal_transfer",
-    "LHDExtremalChallenge.lhd_meta_dual_fiber_packing_sos_iff",
-    "LHDExtremalChallenge.lhd_meta_variational_gini_peeling",
     "LHDExtremalChallenge.conjecture133_hasC4",
     "LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound",
     "LHDExtremalChallenge.conjecture133_of_radius_le_one",

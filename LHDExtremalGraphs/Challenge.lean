@@ -20,7 +20,7 @@ public import LHDExtremalGraphs.OEIS217785
 This module re-exports and aggregates all main machine-checked theorems in the exact namespaces
 and signatures matching `google-deepmind/formal-conjectures` (`9870f42b`) and `arXiv:2610.05663`:
 
-0. **`LHDMetaTheory` (Domain-Independent LHD Meta-Theorems I–III)**:
+0. **`LHDMetaTheory` (Internal Algebraic & Variational Helper Lemmas)**:
    - `rigidity_primal_transfer`, `rigidity_primal_lower_bound`, `rigidity_lattice_uniqueness`
    - `dual_rank1_sos_identity`, `dual_fiber_packing_sos_iff`
    - `gini_monotone_eq_linear_weights`, `gini_perm_le_monotone`, `variational_gini_diff_le`

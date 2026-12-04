@@ -32,9 +32,9 @@ public import Mathlib.Order.Lattice.Nat
 public import LHDExtremalGraphs
 
 /-!
-# Verified Solution for `Challenge.lean` (`v2.0.0`)
+# Verified Solution for `Challenge.lean` (`23` Theorems)
 
-Discharges all **26** headline theorems in `Challenge.lean` from `LHDExtremalGraphs` using
+Discharges all **23** theorems in `Challenge.lean` from `LHDExtremalGraphs` using
 exclusively Lean 4's three foundational axioms `[propext, Quot.sound, Classical.choice]`.
 -/
 
@@ -303,33 +303,7 @@ end Bridge
 
 section MainTheorems
 
-/-! ### Pillar 0: Domain-Independent LHD Meta-Theorems I–III -/
-
-theorem lhd_meta_primal_transfer {Θ M : Type*} (Q : Θ → M) (I : M → ℝ) (Φ : Θ → ℝ)
-    (θ : Θ) (ε : ℝ) (h_defect : |Φ θ - I (Q θ)| ≤ ε) (h_margin : ε < Φ θ) :
-    0 < I (Q θ) :=
-  LHDMetaTheory.rigidity_primal_transfer Q I Φ θ ε h_defect h_margin
-
-theorem lhd_meta_dual_fiber_packing_sos_iff {V β : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
-    [DecidableEq β] (Ω : Finset β) (P : V → Finset β) (s : V → ℝ)
-    (h_sub : ∀ v : V, P v ⊆ Ω)
-    (h_disj : (Set.univ : Set V).PairwiseDisjoint P)
-    (h_quad : ∀ v : V, ((P v).card : ℝ) = s v * (s v - 1)) :
-    let n : ℝ := Fintype.card V
-    let sBar : ℝ := (∑ v : V, s v) / n
-    (n * sBar * (sBar - 1) ≤ (Ω.card : ℝ)) ∧
-      (n * sBar * (sBar - 1) = (Ω.card : ℝ) ↔
-        (∀ v : V, s v = sBar) ∧ Finset.univ.biUnion P = Ω) :=
-  LHDMetaTheory.dual_fiber_packing_sos_iff Ω P s h_sub h_disj h_quad
-
-theorem lhd_meta_variational_gini_peeling {V : Type*} [Fintype V] (π π' : V → ℝ)
-    (e₀ : Fin (Fintype.card V) ≃ V) (he₀ : Monotone (fun i => π (e₀ i))) :
-    pairwiseGini π - pairwiseGini π' ≤
-      ∑ j : Fin (Fintype.card V), giniWeight (Fintype.card V) j * (π (e₀ j) - π' (e₀ j)) := by
-  simp only [pairwiseGini_eq, giniWeight_eq]
-  exact LHDMetaTheory.variational_gini_diff_le π π' e₀ he₀
-
-/-! ### Pillars 1 & 2: WOWII Conjectures 133 & 189 and Erdős 561 -/
+/-! ### Domains 1 & 2: WOWII Conjectures 133 & 189 and Erdős 561 -/
 
 section Wave1GraphTheorems
 

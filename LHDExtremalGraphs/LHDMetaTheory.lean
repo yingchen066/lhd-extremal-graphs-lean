@@ -14,39 +14,23 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
 /-!
-# General Meta-Theorems of Lax-Homomorphic Duality (`LHD`) for Discrete Extremal Problems
+# Internal Algebraic and Variational Helper Lemmas (`LHDMetaTheory`)
 
-This module formalizes the three domain-independent structural principles of
-**Lax-Homomorphic Duality (`LHD`)** that unify primal witness discovery, dual Sum-of-Squares
-(`SOS`) certification, and variational order-statistic peeling across extremal graph theory,
-hypergraph decomposition, Markov hitting-time asymmetry, and arithmetic polynomial reducibility:
+This module provides internal elementary algebraic and order-statistic building blocks imported
+by `WOW133` and `TreeAsymmetry` (not exported as standalone theorems in `Challenge.lean` /
+`comparator.json`):
 
-1. **Meta-Theorem I — Primal Quotient Crystallization & Rigidity Uniqueness**:
-   - `rigidity_primal_transfer`: if a continuous lax lift `Φ : Θ → ℝ` approximates a discrete
-     objective `I : M → ℝ` along projection `Q : Θ → M` within lax defect
-     `|Φ θ - I (Q θ)| ≤ ε`, then strict primal margin `ε < Φ θ` certifies `0 < I (Q θ)`.
-   - `rigidity_lattice_uniqueness`: in any discrete space `(M, d)` of minimum lattice separation
-     `Δ > 0`, two discrete candidates within `ε₁, ε₂` of a common continuous point with
-     `ε₁ + ε₂ < Δ` (in particular when the rigidity ratio `R = 2ε / Δ < 1`) coincide uniquely.
-
-2. **Meta-Theorem II — Dual Fiber-Packing Rank-1 `LDL^T` SOS & Equal-Fiber Partition Criterion**:
-   - `dual_rank1_sos_identity`: exact Cauchy–Lagrange rank-1 `LDL^T` identity over any
-     commutative ring `R`.
-   - `dual_fiber_packing_sos_iff`: whenever pairwise-disjoint local configuration fibers
-     `P : V → Finset β` pack inside an ambient finite capacity set `Ω` with quadratic local cost
-     `((P v).card : ℝ) = s v * (s v - 1)`, the global average `s̄ = (∑ v, s v) / |V|` satisfies
-     `|V| * s̄ * (s̄ - 1) ≤ |Ω|`, with **equality if and only if** `s v = s̄` is constant across
-     all `v ∈ V` and `Finset.univ.biUnion P = Ω` (exact equal-fiber partition of `Ω`).
-
-3. **Meta-Theorem III — Variational Order-Statistic Duality & `Max`-Free Gini Peeling**:
-   - `gini_monotone_eq_linear_weights`: for any monotone tuple `x : Fin m → ℝ`, the pairwise
-     asymmetry (Gini) functional `1/2 * ∑ i, ∑ j, |x i - x j|` equals the linear pairing
-     `∑ j : Fin m, (2 * j - (m - 1)) * x j`.
-   - `gini_perm_le_monotone`: for any monotone `x : Fin m → ℝ` and permutation `σ : Perm (Fin m)`,
-     `∑ j, (2 * j - (m - 1)) * x (σ j) ≤ ∑ j, (2 * j - (m - 1)) * x j`.
-   - `variational_gini_diff_le`: universal `max`-free variational peeling inequality bounding
-     `G(π) - G(π')` by evaluating the inner dual at any `π`-sorted bijection `e₀ : Fin m ≃ V`,
-     bypassing potential rank inversions between `π` and `π'`.
+1. **Error-Margin Bounds**:
+   - `rigidity_primal_transfer`, `rigidity_primal_lower_bound`, `rigidity_lattice_uniqueness`:
+     basic absolute-value / triangle-inequality bounds for discrete approximations.
+2. **Fiber-Packing Variance Identity**:
+   - `dual_rank1_sos_identity`: Cauchy–Lagrange variance identity over any commutative ring `R`.
+   - `dual_fiber_packing_sos_iff`: variance inequality combined with disjoint finite-set counting
+     for `P : V → Finset β` inside `Ω`, with exact equal-fiber partition characterization.
+3. **Order-Statistic Gini Peeling**:
+   - `gini_monotone_eq_linear_weights`, `gini_perm_le_monotone`, `variational_gini_diff_le`:
+     Hardy–Littlewood–Pólya rearrangement bounds linearizing `pairwiseGini π - pairwiseGini π'`
+     at a fixed sorting equivalence `e₀ : Fin |V| ≃ V`.
 -/
 
 @[expose] public section
@@ -56,7 +40,7 @@ namespace LHDMetaTheory
 open Finset
 open scoped BigOperators Classical
 
-/-! ## Meta-Theorem I: Primal Quotient Crystallization & Rigidity Uniqueness -/
+/-! ## Section 1: Basic Error-Margin Helpers -/
 
 section PrimalRigidity
 
@@ -91,7 +75,7 @@ theorem rigidity_lattice_uniqueness {M : Type*} (d : M → M → ℝ) (Δ : ℝ)
 
 end PrimalRigidity
 
-/-! ## Meta-Theorem II: Dual Rank-1 `LDL^T` Packing-SOS & Equal-Fiber Partition Criterion -/
+/-! ## Section 2: Fiber-Packing Variance Identity & Equal-Fiber Partition Helper -/
 
 section DualPackingSOS
 
@@ -120,7 +104,7 @@ lemma sum_sq_eq_zero_iff {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
   · intro hall
     exact Finset.sum_eq_zero fun v hv => by simp [hall v hv]
 
-/-- **Universal Dual Fiber-Packing SOS Meta-Theorem with Equal-Fiber Partition Criterion**:
+/-- **Dual Fiber-Packing Variance Helper with Equal-Fiber Partition Criterion**:
 Let `P : V → Finset β` be pairwise-disjoint subsets of an ambient capacity Finset `Ω` with
 quadratic local cardinalities `((P v).card : ℝ) = s v * (s v - 1)` on a nonempty finite index
 type `V`. Writing `s̄ = (∑ v, s v) / |V|`, we have:
@@ -237,7 +221,7 @@ theorem dual_fiber_packing_sos_iff {V β : Type*} [Fintype V] [DecidableEq V] [N
 
 end DualPackingSOS
 
-/-! ## Meta-Theorem III: Variational Order-Statistic Duality & `Max`-Free Gini Peeling -/
+/-! ## Section 3: Variational Order-Statistic Rearrangement & `Max`-Free Gini Peeling Helpers -/
 
 section VariationalGiniPeeling
 
@@ -323,7 +307,7 @@ lemma exists_monotone_equiv {V : Type*} [Fintype V] (π : V → ℝ) :
   let p : Equiv.Perm (Fin (Fintype.card V)) := Tuple.sort (fun i => π (e₀ i))
   exact ⟨p.trans e₀, Tuple.monotone_sort (fun i => π (e₀ i))⟩
 
-/-- **Universal `Max`-Free Variational Gini Peeling Meta-Theorem**:
+/-- **Variational Gini Peeling Helper**:
 For any two potentials `π, π' : V → ℝ` on a finite type `V` and any sorting equivalence
 `e₀ : Fin |V| ≃ V` with `Monotone (fun i => π (e₀ i))`,
 `pairwiseGini π - pairwiseGini π' ≤ ∑ j, giniWeight |V| j * (π (e₀ j) - π' (e₀ j))`. -/

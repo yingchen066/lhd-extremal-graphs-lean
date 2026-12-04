@@ -31,11 +31,12 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Order.Lattice.Nat
 
 /-!
-# Unified Challenge Surface: Lax-Homomorphic Duality (`LHD`, 26 Theorems Across 7 Pillars)
-Self-contained Mathlib-only specification formalizing/independently proving classical theorems
-(Ore 1961, BEFRS 1978 upper bound, EGP 1966 / Bollobás 1976, and TPP 2026 path formulas) alongside
-original LHD Meta-Theorems I–III (equal-fiber partition criterion), WOWII 133/189/40 resolutions,
-explicit `C_7[K_t]` obstruction, `n ≤ r+2` Erdős 719, `VD2` peeling, and OEIS A217785 Conjecture 4.
+# Challenge Specification: 23 Theorems Across Six Combinatorial & Number-Theoretic Domains
+Self-contained Mathlib-only specification of 23 theorems spanning WOWII Conjectures 133, 189, and 40,
+Erdős Problems 561 and 719, Tree Hitting-Time Asymmetry (`arXiv:2610.05663`), and OEIS A217785
+Conjecture 4 (`google-deepmind/formal-conjectures`). Formalizes/independently proves Ore (1961),
+BEFRS (1978) upper bound, EGP (1966) / Bollobás (1976), and TPP (2026) path formulas; mathematical
+novelty of remaining self-contained proofs relative to uninspected literature is unknown.
 -/
 
 @[expose] public section
@@ -126,22 +127,6 @@ noncomputable def polyS (n : ℕ) : Polynomial ℤ :=
 end Definitions
 
 section MainTheorems
-theorem lhd_meta_primal_transfer {Θ M : Type*} (Q : Θ → M) (I : M → ℝ) (Φ : Θ → ℝ)
-    (θ : Θ) (ε : ℝ) (h_defect : |Φ θ - I (Q θ)| ≤ ε) (h_margin : ε < Φ θ) :
-    0 < I (Q θ) := sorry
-theorem lhd_meta_dual_fiber_packing_sos_iff {V β : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
-    [DecidableEq β] (Ω : Finset β) (P : V → Finset β) (s : V → ℝ)
-    (h_sub : ∀ v : V, P v ⊆ Ω) (h_disj : (Set.univ : Set V).PairwiseDisjoint P)
-    (h_quad : ∀ v : V, ((P v).card : ℝ) = s v * (s v - 1)) :
-    let n : ℝ := Fintype.card V
-    let sBar : ℝ := (∑ v : V, s v) / n
-    (n * sBar * (sBar - 1) ≤ (Ω.card : ℝ)) ∧
-      (n * sBar * (sBar - 1) = (Ω.card : ℝ) ↔
-        (∀ v : V, s v = sBar) ∧ Finset.univ.biUnion P = Ω) := sorry
-theorem lhd_meta_variational_gini_peeling {V : Type*} [Fintype V] (π π' : V → ℝ)
-    (e₀ : Fin (Fintype.card V) ≃ V) (he₀ : Monotone (fun i => π (e₀ i))) :
-    pairwiseGini π - pairwiseGini π' ≤
-      ∑ j : Fin (Fintype.card V), giniWeight (Fintype.card V) j * (π (e₀ j) - π' (e₀ j)) := sorry
 
 section Wave1GraphTheorems
 variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
