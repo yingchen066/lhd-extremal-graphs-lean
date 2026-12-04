@@ -19,8 +19,8 @@ $$\mathcal{A}(G) := \frac{1}{2} \sum_{\{u, v\} \subseteq V(G)} |E_u T_v - E_v T_
 and asked whether every finite tree $T$ on $n \ge 2$ vertices satisfies $\mathcal{A}(T) \le \mathcal{A}(P_n)$
 with equality if and only if $T \cong P_n$.
 
-Using **Meta-Theorem III (`LHDMetaTheory.variational_gini_diff_le`)** and first-principles Markov
-harmonic equations, this module establishes:
+Using the internal variational rearrangement helper `LHDMetaTheory.variational_gini_diff_le` and
+first-principles Markov harmonic equations, this module establishes:
 1. **`hittingTimeAsymmetry_tree_eq_transmissionGini` (Lemma 1)**: Direct first-principles proof
    from `IsMarkovHittingTime` (without external probability axioms) that on every finite tree `T`,
    $E_u T_v = (|V| - 1) d_T(u, v) + \pi_T(v) - \pi_T(u)$ and $\mathcal{A}(T) = G(\pi_T)$.

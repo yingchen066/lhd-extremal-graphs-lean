@@ -8,11 +8,11 @@ public import LHDExtremalGraphs
 public import Solution
 
 /-!
-# Axiom Audit for `LHDExtremalGraphs` and `Solution` (`v2.0.0`)
+# Axiom Audit for `LHDExtremalGraphs` and `Solution` (`23` Challenge Theorems)
 
-Verifies that every exported theorem across all 7 pillars (`26` Challenge/Solution theorems +
-library variants) depends solely on standard Lean 4 logical axioms
-(`[propext, Classical.choice, Quot.sound]`):
+Verifies that every exported theorem across all six problem domains (`23` Challenge/Solution
+theorems plus internal library helpers and variants) depends solely on standard Lean 4 logical
+axioms (`[propext, Classical.choice, Quot.sound]`):
 - `0 sorryAx`
 - `0 Lean.ofReduceBool` / `0 Lean.trustCompiler` (`0 native_decide`)
 - `0` custom axioms
@@ -20,7 +20,7 @@ library variants) depends solely on standard Lean 4 logical axioms
 
 @[expose] public section
 
--- Pillar 0: LHD Meta-Theorems
+-- Internal Helper Lemmas: LHDMetaTheory (used internally by TreeAsymmetry)
 #print axioms LHDMetaTheory.rigidity_primal_transfer
 #print axioms LHDMetaTheory.rigidity_lattice_uniqueness
 #print axioms LHDMetaTheory.dual_rank1_sos_identity
@@ -72,10 +72,7 @@ library variants) depends solely on standard Lean 4 logical axioms
 -- Pillar 6: OEIS A217785 (conjecture_4)
 #print axioms OeisA217785.conjecture_4.variants.if_dir
 
--- All 26 Root Solution Declarations
-#print axioms LHDExtremalChallenge.lhd_meta_primal_transfer
-#print axioms LHDExtremalChallenge.lhd_meta_dual_fiber_packing_sos_iff
-#print axioms LHDExtremalChallenge.lhd_meta_variational_gini_peeling
+-- All 23 Root Solution Declarations
 #print axioms LHDExtremalChallenge.conjecture133_hasC4
 #print axioms LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound
 #print axioms LHDExtremalChallenge.conjecture133_of_radius_le_one

@@ -2,36 +2,40 @@
 version: "v0.4"
 
 project:
-  name: "Lax-Homomorphic Duality for Extremal Combinatorics, Markov Asymmetry, and Arithmetic Reducibility: Unified Primal-Dual Certification in Lean 4"
+  name: "Formalized Results on Written on the Wall II, Erdos Problems 561 and 719, Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4"
   description: >-
-    Complete Lean 4 (v4.36.0) + Mathlib formalization (26 machine-checked
-    theorems in Challenge.lean/Solution.lean across seven pillars) pairing
-    formalizations and independent proofs of prior literature results with
-    original theorems first presented in the companion manuscript
-    paper/main.pdf:
-    (0) Domain-independent LHD Meta-Theorems 2.1-2.3 (primal quotient rigidity
-    transfer, dual rank-1 LDL^T fiber-packing SOS with an exact iff
-    equal-fiber partition criterion, and universal max-free variational Gini
-    peeling);
-    (1) WOWII Conjecture 133 (original C4-containing resolution, C4-free SOS
-    bound, radius <= 1, and all finite trees);
-    (2) WOWII Conjecture 189 (formalization of Ore 1961 traceability, plus
-    original resolutions for diameter <= 2, bipartite graphs, trees, and the
-    explicit C7[Kt] blow-up family exceeding 2*sigma(G) by t + 2);
-    (3) WOWII Conjecture 40 (original universal bound b(G) + 2 <= 2*f(G) and
-    resolutions for traceable, Hamiltonian, tree, unicyclic |E| <= |V|,
+    Machine-checked Lean 4 (v4.36.0) + Mathlib formalization of 23 theorems in
+    Challenge.lean/Solution.lean across six combinatorial and number-theoretic
+    domains:
+    (1) WOWII Conjecture 133 (C4-containing resolution, sharp C4-free
+    fiber-packing SOS bound, radius <= 1, and all finite trees);
+    (2) WOWII Conjecture 189 (formalizing Ore 1961 traceability, plus
+    resolutions for diameter <= 2, bipartite graphs, trees, and the explicit
+    (3t-1)-regular C7[Kt] blow-up family exceeding 2*sigma(G) by t + 2);
+    (3) WOWII Conjecture 40 (universal star-forest bound b(G) + 2 <= 2*f(G)
+    and resolutions for traceable, Hamiltonian, tree, unicyclic |E| <= |V|,
     bounded-path-cover bipartite graphs, and complete bipartite graphs K_{m,n});
-    (4) Erdos Problem 561 (formalizing Burr-Erdos-Faudree-Rousseau-Schelp 1978
-    star-forest size Ramsey upper bound) and Erdos Problem 719 (independent
-    link-matching proof of the graph case r = 2 of Erdos-Goodman-Posa 1966 /
-    Bollobas 1976, plus original low-codimension theorem n <= r + 2 for all
-    r >= 2);
+    (4) Erdos Problem 561 (formalizing the Burr-Erdos-Faudree-Rousseau-Schelp
+    1978 constructive star-forest size Ramsey upper bound) and Erdos Problem 719
+    (independent link-matching proof of the classical graph case r = 2 of
+    Erdos-Goodman-Posa 1966 / Bollobas 1976, plus the low-codimension regime
+    n <= r + 2 for all r >= 2);
     (5) Tree Hitting-Time Asymmetry (arXiv:2610.05663: self-contained
-    first-principles Markov proof of A(T) = G(pi_T) and two-leaf recurrence for
-    Tamura-Palacios-Petojevic's path formulas A(P_n), plus original VD2
-    variational two-leaf peeling bound and star-vs-path inequality A(S_n) <= A(P_n));
-    and (6) OEIS A217785 Conjecture 4 (original Frobenius-Stickelberger proof
+    first-principles Markov harmonic proof of A(T) = G(pi_T) and two-leaf
+    peeling recurrence for Tamura-Palacios-Petojevic's path formulas A(P_n),
+    together with a variational two-leaf peeling inequality VD2 and star-vs-path
+    comparison A(S_n) <= A(P_n) with equality iff n <= 3); and
+    (6) OEIS A217785 Conjecture 4 (unconditional Frobenius-Stickelberger proof
     of universal mod-p reducibility at n = 8*k*(k + 1), k > 0).
+    Literature provenance is recorded per theorem in sources. Remaining
+    partial resolutions and constructions outside the attributed prior theorems
+    are formalized from self-contained proofs in paper/main.pdf; no exhaustive
+    search across the broader combinatorics or number-theory literature was
+    conducted beyond the cited benchmark entries and primary references, so
+    mathematical novelty relative to uninspected literature is unknown and not
+    claimed. Internal algebraic and rearrangement helper lemmas in
+    LHDMetaTheory.lean remain private proof infrastructure and are omitted from
+    Challenge.lean and comparator.json.
   authors:
     - "Ying Chen"
   license: "Apache-2.0"
@@ -43,25 +47,26 @@ classification:
   msc2020: ["05C35", "05C45", "05C55", "05C65", "60J10", "11C08", "68V20"]
 
 sources:
-  - title: "Lax-Homomorphic Duality for Extremal Combinatorics, Markov Asymmetry, and Arithmetic Reducibility: Unified Primal-Dual Certification in Lean 4"
+  - title: "Formalized Results on Written on the Wall II, Erdos Problems 561 and 719, Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4"
     authors:
       - "Ying Chen"
     id: "https://github.com/yingchen066/lhd-extremal-graphs-lean"
     type: "other"
-    location: "Companion manuscript paper/main.pdf in yingchen066/lhd-extremal-graphs-lean (v2.0.0, December 2026)"
+    location: "Unpublished companion manuscript paper/main.pdf in yingchen066/lhd-extremal-graphs-lean (v2.0.0, December 2026)"
     relationship: "formalizes"
     note: >-
-      Unpublished companion manuscript by the formalization author presenting the
-      mathematical development formalized in Challenge.lean/Solution.lean.
-      Original results first presented in paper/main.pdf are Meta-Theorems
-      2.1-2.3, WOWII Conjecture 133 theorems (Theorems 3.2-3.5), WOWII
-      Conjecture 189 theorems for ediam <= 2, bipartite/tree graphs, and C7[Kt]
-      (Theorems 4.3-4.5), WOWII Conjecture 40 theorems (Theorems 5.2(a)-(c)),
-      Erdos 719 low-codimension n <= r + 2 (Theorem 6.3), the VD2 peeling bound
-      and star-vs-path bound (Theorems 7.3-7.4), and OEIS A217785 Conjecture 4
-      backward reducibility (Theorem 8.1); previously published theorems in the
-      bundle (Ore 1961, BEFRS 1978, Erdos-Goodman-Posa 1966 / Bollobas 1976, and
-      known path/star identities in arXiv:2610.05663) are cited below.
+      Unpublished companion manuscript by the formalization author supplying the
+      self-contained proofs formalized across the 23 Challenge/Solution theorems
+      (and internal helper lemmas in LHDMetaTheory.lean, which are not exported
+      in Challenge.lean). Published theorems included in the selection (Ore
+      1961, BEFRS 1978 upper bound, EGP 1966 / Bollobas 1976, and known
+      path/star identities in arXiv:2610.05663) are attributed individually below.
+      For the remaining unattributed results (WOWII 133/189/40 partial classes,
+      C7[Kt] blow-up family, Erdos 719 n <= r + 2, VD2 peeling bound,
+      star-vs-path comparison, and OEIS A217785 backward reducibility), no
+      exhaustive literature search was performed beyond the cited benchmark
+      entries and references; accordingly, strict novelty over uninspected
+      literature is unknown and not claimed.
   - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
     authors:
       - "Ermelinda DeLaVina"
@@ -125,9 +130,10 @@ sources:
     note: >-
       Introduces hitting-time asymmetry A(G), establishes A(T) >= (n-1)(n-2) =
       A(S_n) and the closed forms A(P_n) via effective resistance, and poses
-      A(T) <= A(P_n) in Section 6. Our formalization independently proves
-      A(T) = G(pi_T) and A(P_n) directly from first-principles Markov harmonic
-      equations via two-leaf peeling, and adds VD2 peeling and A(S_n) <= A(P_n).
+      A(T) <= A(P_n) in Section 6. Our formalization independently derives
+      A(T) = G(pi_T) and A(P_n) from first-principles Markov harmonic equations
+      via two-leaf peeling, and formalizes the VD2 peeling inequality and
+      explicit star-vs-path comparison A(S_n) <= A(P_n).
   - title: "OEIS Sequence A217785"
     authors:
       - "The OEIS Foundation"
@@ -150,9 +156,9 @@ related_formalizations:
 status:
   scope: >-
     Complete formalization without sorry, native_decide, or custom axioms of all
-    26 headline theorems in Challenge.lean spanning LHD Meta-Theorems 2.1-2.3,
-    WOWII Conjectures 133, 189, and 40, Erdos Problems 561 and 719, Tree
-    Hitting-Time Asymmetry (arXiv:2610.05663), and OEIS A217785 Conjecture 4.
+    23 theorems in Challenge.lean spanning WOWII Conjectures 133, 189, and 40,
+    Erdos Problems 561 and 719, Tree Hitting-Time Asymmetry (arXiv:2610.05663),
+    and OEIS A217785 Conjecture 4.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -161,19 +167,18 @@ automation:
   methods:
     - method: "agent"
       models: ["gemini-3.1-pro"]
-      framework: "Antigravity + Lean 4.36.0 + Mathlib + NVIDIA H20 LHD Pipeline"
+      framework: "Antigravity + Lean 4.36.0 + Mathlib + NVIDIA H20 Pipeline"
       tool_setup: >-
-        Lax-Homomorphic Duality primal-dual discovery coupled with Lean 4.36.0
-        formalization under author direction, verified against Lean's kernel,
-        Comparator, and NanoDa.
+        Continuous heuristic search and Lean 4.36.0 formalization under author
+        direction, verified against Lean's kernel, Comparator, and NanoDa.
       cost:
-        wall_time: "two-wave mathematical discovery, Lean v4.36.0 formalization, and verification"
+        wall_time: "two-wave mathematical exploration, Lean v4.36.0 formalization, and verification"
         spend_usd: "subscription-based"
         hardware: "Apple Silicon macOS workstation + NVIDIA H20 (48 GB) GPU"
-      prompting_notes: "Primal witness search, dual LDL^T SOS & Frobenius-Stickelberger distillation, variational Gini peeling, and formal tactic engineering."
+      prompting_notes: "Primal witness search, variance/rearrangement and Frobenius-Stickelberger proof engineering, and formal tactic verification."
   spend_usd: "subscription-based"
   notes: >-
-    All 26 Challenge/Solution theorem statements, definitions, and proof modules
+    All 23 Challenge/Solution theorem statements, definitions, and proof modules
     were reviewed by the author and checked by Lean 4's kernel and Comparator
     without sorry or Lean.ofReduceBool.
 
@@ -186,33 +191,18 @@ review:
     - "Ying Chen"
   notes: >-
     All benchmark invariant definitions in Challenge.lean match
-    google-deepmind/formal-conjectures character-for-character, and all 64 audited
+    google-deepmind/formal-conjectures character-for-character, and all 61 audited
     declarations in AxiomAudit.lean depend strictly on [propext, Classical.choice, Quot.sound].
 
 alignment:
   namespace: "LHDExtremalChallenge"
   statements:
-    - source: "Meta-Theorem 2.1 (Primal Quotient Rigidity Transfer)"
-      lean: "LHDExtremalChallenge.lhd_meta_primal_transfer"
-      module: "Challenge"
-      status: "proved"
-      note: "Certifies 0 < I(Q theta) whenever |Phi theta - I(Q theta)| <= eps < Phi theta."
-    - source: "Meta-Theorem 2.2 (Dual Fiber-Packing SOS & Equal-Fiber Partition Criterion)"
-      lean: "LHDExtremalChallenge.lhd_meta_dual_fiber_packing_sos_iff"
-      module: "Challenge"
-      status: "proved"
-      note: "Proves n * sBar * (sBar - 1) <= |Omega| with iff equal-fiber partition characterization (s v = sBar and biUnion P = Omega)."
-    - source: "Meta-Theorem 2.3 (Universal Max-Free Variational Gini Peeling)"
-      lean: "LHDExtremalChallenge.lhd_meta_variational_gini_peeling"
-      module: "Challenge"
-      status: "proved"
-      note: "Bounds pairwiseGini pi - pairwiseGini pi' via a single pi-sorted equivalence."
     - source: "Theorem 3.2 (WOWII Conjecture 133, hasC4 branch)"
       lean: "LHDExtremalChallenge.conjecture133_hasC4"
       module: "Challenge"
       status: "proved"
       note: "Exact match to FormalConjectures.WrittenOnTheWallII.GraphConjecture133 under hasC4."
-    - source: "Theorem 3.3 (Sharp rank-1 SOS bound for C4-free graphs)"
+    - source: "Theorem 3.3 (Quadratic fiber-packing bound for C4-free graphs)"
       lean: "LHDExtremalChallenge.c4Free_averageIndepNeighbors_sos_bound"
       module: "Challenge"
       status: "proved"
@@ -247,7 +237,7 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Exact match to WOWII Conjecture 189 for all finite trees."
-    - source: "Theorem 4.5 (Infinite tight boundary family C7[Kt])"
+    - source: "Theorem 4.5 (Infinite C7[Kt] blow-up family)"
       lean: "LHDExtremalChallenge.conjecture189_dirac_ore_obstruction"
       module: "Challenge"
       status: "proved"
@@ -307,12 +297,12 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Establishes A(P_{n+2}) - A(P_n) = n(n+1)(n+2)/3 and gives a recursive proof of Tamura-Palacios-Petojevic's even/odd quartic formulas."
-    - source: "Theorem 7.3 (Universal VD2 variational two-leaf peeling bound)"
+    - source: "Theorem 7.3 (VD2 variational two-leaf peeling bound)"
       lean: "LHDExtremalChallenge.tree_variational_two_leaf_peeling_le"
       module: "Challenge"
       status: "proved"
-      note: "Bounds A(T) - A(T - {u0, v0}) via isometric leaf deletion and variational Gini peeling."
-    - source: "Theorem 7.4 (Unconditional star vs. path asymmetry bound)"
+      note: "Bounds A(T) - A(T - {u0, v0}) via isometric leaf deletion and rearrangement-based Gini peeling."
+    - source: "Theorem 7.4 (Star vs. path asymmetry bound)"
       lean: "LHDExtremalChallenge.starGraph_hittingTimeAsymmetry_le_pathGraph_iff"
       module: "Challenge"
       status: "proved"
